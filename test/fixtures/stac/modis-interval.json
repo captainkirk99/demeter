@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "stac_extensions": [],
+  "id": "synthetic-modis-interval",
+  "collection": "modis-09A1-061",
+  "geometry": {"type": "Polygon", "coordinates": [[[-97.51, 38.49], [-97.49, 38.49], [-97.49, 38.51], [-97.51, 38.51], [-97.51, 38.49]]]},
+  "bbox": [-97.51, 38.49, -97.49, 38.51],
+  "properties": {
+    "datetime": null,
+    "start_datetime": "2026-11-01T00:00:00Z",
+    "end_datetime": "2026-11-08T23:59:59Z",
+    "platform": "aqua"
+  },
+  "assets": {
+    "sur_refl_b01": {
+      "href": "https://modiseuwest.blob.core.windows.net/modis-061/synthetic.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": ["data"],
+      "raster:bands": [{"data_type": "int16", "scale": 0.0001, "nodata": -28672}]
+    }
+  },
+  "links": []
+}

@@ -1,4 +1,6 @@
-# PDS4 Skill
+# PDS4 External Reference
+
+Demeter applicability: planetary science archives are not Demeter's committed Earth-observation sources. NEP reader designs, source paths, APIs, and build requirements below describe another project, not Demeter. Use format facts as external reference only.
 
 ## Overview
 

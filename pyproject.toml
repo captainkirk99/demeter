@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demeter-crop-health"
+version = "0.2.0.dev0"
+description = "Public satellite catalog and asset-access experiments for Demeter"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+authors = [{name = "Edward Hartnett, Intelligent Data Design, Inc."}]
+dependencies = [
+  "pystac-client==0.9.0",
+  "planetary-computer==1.0.0",
+  "rasterio==1.4.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "build==1.3.0", "setuptools==80.9.0"]
+
+[project.scripts]
+demeter-stac = "demeter.stac.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"demeter.stac" = ["data/*.geojson"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "-m 'not live'"
+markers = ["live: opt-in real catalog and raster checks (requires network)"]

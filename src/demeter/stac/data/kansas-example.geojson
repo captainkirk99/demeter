@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Kansas public example area",
+    "provenance": "Synthetic public-area rectangle; not a registered account field or crop ground truth"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[-97.51, 38.49], [-97.49, 38.49], [-97.49, 38.51], [-97.51, 38.51], [-97.51, 38.49]]]
+  }
+}

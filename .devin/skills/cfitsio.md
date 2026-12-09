@@ -1,4 +1,6 @@
-# CFITSIO — Reading FITS Files for NetCDF Presentation
+# CFITSIO External Reference
+
+Demeter applicability: FITS astronomy data and NetCDF dispatch plugins are outside the committed satellite-ingestion scope. NEP examples, paths, APIs, and build requirements below belong to another project. Library-version claims require fresh verification.
 
 ## Overview
 

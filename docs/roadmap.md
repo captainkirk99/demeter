@@ -1,4 +1,4 @@
-# Roadmap for Demeter - Global Crop Health Based on Public Data
+# Roadmap for Demeter - Global Crop Health, Flood, and Fire Monitoring Based on Public Data
 
 ## Version 0.1 - Getting Started
 
@@ -9,8 +9,12 @@ Plan: [docs/plan/v0.1-sprint1-basic-docs-and-project-goals.md](plan/v0.1-sprint1
 ## Version 0.2 - Data Ingestion Spike
 
 ### Sprint 1 - STAC Query Prototype
-- Python client that queries Planetary Computer and Earth Search STAC for scenes intersecting a fixed polygon.
-- Verify Sentinel-2, Landsat C2, and MODIS collections, band lists, and asset access; measure observed latency from pass to catalog availability.
+- Build an installable Python query/probe CLI for one public example polygon: Sentinel-2 L2A and Landsat 8/9 C2 L2 on Planetary Computer and Earth Search; two MODIS reflectance products on Planetary Computer.
+- Inventory bands, quality metadata, observation windows, and access constraints; verify bounded reflectance/quality raster reads without paid fallback.
+- Collect seven days of 15-minute first-seen observations; report publication bounds, outages, censoring, and MODIS composite-product lag separately.
+- Add offline Python 3.12/3.13 PR tests and a manually triggered live smoke job; document evidence and the v0.3 handoff.
+- Out of scope: Copernicus/Sentinel-1 (sprint 2), Clay chips/embeddings (v0.3), MODIS fusion (v0.8), and production ingestion (v0.9).
+Plan: [docs/plan/v0.2-sprint1-stac-query-prototype.md](plan/v0.2-sprint1-stac-query-prototype.md)
 
 ### Sprint 2 - Copernicus Data Space Access
 - Credentials and quota check for Copernicus Data Space Ecosystem; pull a Sentinel-1 GRD scene.
@@ -26,14 +30,14 @@ Plan: [docs/plan/v0.1-sprint1-basic-docs-and-project-goals.md](plan/v0.1-sprint1
 - Define the per-field observation schema (timestamp, sensor, scene ID, embedding, quality flags).
 - Pick storage: Postgres + pgvector vs binary column; write migration and a small ingest/query test harness.
 
-## Version 0.4 - Crop Health Baseline
+## Version 0.4 - Change Detection Baseline (Crop Health, Flood, Fire)
 
 ### Sprint 1 - Change Detection
 - Build rolling per-field baseline statistics over embedding time series.
-- Implement a detector that flags significant change; validate against NDVI on known events (drought, flood) over test fields.
+- Implement detectors that flag significant change across three event families: vegetation-condition change, flooding, and fire; validate against NDVI, water/flood indices, and SWIR burn indices on known events (drought, flood, wildfire) over test fields.
 
 ### Sprint 2 - Alert Semantics
-- Define what an alert says (plain-language change summary) and suppression rules (one alert per field per pass, dedup of repeated changes).
+- Define what an alert says (plain-language change summary with the detected event family: crop health, flood, or fire) and suppression rules (one alert per field per pass, dedup of repeated changes).
 - Precision target: alerts correspond to real, visible change in validation set.
 
 ## Version 0.5 - Field-Selection Web UI
@@ -64,7 +68,7 @@ Plan: [docs/plan/v0.1-sprint1-basic-docs-and-project-goals.md](plan/v0.1-sprint1
 ## Version 0.8 - Multi-Sensor Accuracy
 
 ### Sprint 1 - Validation
-- Broad validation over diverse fields/regions/crop types; tune thresholds; measure false-alert rate.
+- Broad validation over diverse fields/regions/crop types, including documented flood and fire events; tune thresholds; measure false-alert rate per event family.
 
 ### Sprint 2 - MODIS Gap-Filling
 - Use daily MODIS passes for context and baseline support between Sentinel revisits.

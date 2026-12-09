@@ -1,13 +1,15 @@
 ---
 name: nxcdf
-description: Working on the nxCDF backend in src/nxcdf/ — the clean-room NetCDF-4/HDF5 rewrite delivered as a NEP UDF slot-9 expansion pack. Covers dispatch table wiring, per-file/per-group/per-var state, hidden marker attributes, compatibility modes, new atomic types, and the ELOG/EBAIL diagnostics conventions.
+description: External nxCDF backend reference only. Demeter does not implement nxCDF or its native plugin APIs; consult only for an explicitly relevant external-dependency investigation.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-11-10"
 ---
 
-# nxCDF Skill
+# nxCDF External Reference
+
+Demeter applicability: nxCDF is an external project, not a Demeter backend. All NEP source paths, build commands, API conventions, and release claims below are historical reference only. Do not apply them to this repository or introduce nxCDF without an approved Demeter requirement.
 
 This skill covers the nxCDF backend: a clean-room rewrite of netcdf-c's `libhdf5/` backend, implemented in `src/nxcdf/` and delivered as a User Defined Format (UDF) expansion pack occupying netcdf-c UDF slot 9 (`NC_UDF9`). Use it when reading, modifying, or debugging any code under `src/nxcdf/`, or when reasoning about HDF5 storage behavior of nxCDF files.
 

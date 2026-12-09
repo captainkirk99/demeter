@@ -48,7 +48,7 @@ Rules for writing technical prose in Ed's voice, derived from his own sections o
 ## What Ed Does NOT Do
 
 - No exclamation points in prose (they appear only in program output strings like `*** SUCCESS`).
-- No marketing language: "powerful," "robust," "seamless," "cutting-edge," "state-of-the-art." The one exception is descriptive bullets for NEP features aimed at a promotional audience — but even then the language stays functional.
+- No marketing language: "powerful," "robust," "seamless," "cutting-edge," "state-of-the-art." The one exception is descriptive bullets for Demeter features aimed at a promotional audience — but even then the language stays functional.
 - No hedging chains: "it may be possible that," "one might consider," "in some cases."
 - No restating the question before answering it.
 - No sycophantic acknowledgment of the reader: "Great question," "As you may know," "Hopefully this helps."

@@ -9,6 +9,8 @@ allowed-tools:
 
 # NetCDF filters and compression
 
+Demeter applicability: this is external-library reference material. NEP-specific conventions and plugin/build paths below do not apply to Demeter. Use this only for an approved NetCDF-related task and reverify claims against the actual dependency version.
+
 Reference for NetCDF-C (4.10.x, `main` at 4.10.2-development) and
 NetCDF-Fortran (4.6.4+), focused on filters and compression. Everything
 below was checked against source. When a detail matters, re-verify it in

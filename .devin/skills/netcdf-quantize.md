@@ -1,5 +1,7 @@
 # NetCDF Compression with Quantization
 
+Demeter applicability: this is external-library reference material. NEP-specific APIs and conventions below do not apply to Demeter. Quantization is not part of the approved STAC metadata and raster-access spike.
+
 ## Overview
 
 Quantization is a **lossy pre-filter** that zeroes excess bits of the floating-point significand before lossless compression (e.g. DEFLATE/zlib). It dramatically improves compression ratios at the cost of controlled, bounded precision loss.

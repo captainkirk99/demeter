@@ -6,13 +6,13 @@ Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 **FOR IMMEDIATE RELEASE**
 
-**Demeter Turns Free Satellite Data Into Free Crop Health Alerts for Every Farmer on Earth**
+**Demeter Turns Free Satellite Data Into Free Crop Health, Flood, and Fire Alerts for Every Farmer on Earth**
 
-*Intelligent Data Design, Inc. today announced Demeter, a free web service that watches any field on Earth from orbit and emails the farmer when crop health changes.*
+*Intelligent Data Design, Inc. today announced Demeter, a free web service that watches any field on Earth from orbit and emails the farmer when crop health changes, water floods the field, or fire burns it.*
 
 Every five days, on average, a public satellite passes over every farm on Earth. Sentinel-2 sees leaf chlorophyll at 10-meter resolution. Sentinel-1 sees through clouds with radar. Landsat adds a 50-year historical baseline. Until now, turning that firehose of public data into an answer to a simple question — *"how is my field doing?"* — required a remote-sensing specialist and a computing budget.
 
-Demeter closes that gap. A farmer visits the website, draws their field on a map, and enters an email address. From then on, each new satellite pass over that field is processed by Clay v1.5, an open Earth-observation foundation model that converts raw imagery into a compact mathematical fingerprint of the land. Demeter compares each pass to the field's baseline and emails the farmer when something changes: stress from drought, disease, pests, or flooding, often days before it is visible from the ground.
+Demeter closes that gap. A farmer visits the website, draws their field on a map, and enters an email address. From then on, each new satellite pass over that field is processed by Clay v1.5, an open Earth-observation foundation model that converts raw imagery into a compact mathematical fingerprint of the land. Demeter compares each pass to the field's baseline and emails the farmer when something changes: stress from drought, disease, or pests, standing water from flooding, or the burn signature of a fire — often days before it is visible from the ground.
 
 The service is free, supported by advertising. It works anywhere on Earth, for any crop, using only public data from ESA and NASA missions — no drones, no sensors, no subscriptions.
 
@@ -39,8 +39,11 @@ Yes. Demeter is crop-agnostic. It measures vegetation condition relative to your
 **Does it work outside the United States?**
 Yes. Sentinel and Landsat coverage is global, and the product is designed for the whole Earth from day one.
 
-**What exactly is a "crop health" alert?**
-An email telling you that the satellite signature of your field changed significantly versus its baseline — for example a drop in greenness consistent with water stress — with a link to view the field and the imagery behind the alert.
+**What exactly is an alert?**
+An email telling you that the satellite signature of your field changed significantly versus its baseline — for example a drop in greenness consistent with water stress, new standing water consistent with flooding, or the char and thermal signature of a recent burn — with a link to view the field and the imagery behind the alert.
+
+**Can Demeter warn me about floods or wildfires?**
+It can tell you when your field's signature shows flooding or fire effects, including Sentinel-1 radar detection of floodwater through clouds. It is not an emergency-warning system: alerts arrive after a usable satellite pass, not in real time, so it supplements rather than replaces local warnings.
 
 **Who owns my field data?**
 You do. Your field boundaries are used only to fetch and process imagery for your account.
@@ -60,7 +63,7 @@ Public STAC APIs — Microsoft Planetary Computer and Earth Search on AWS — pl
 Advertising on the website. Possible later revenue (API access, enterprise dashboards) is out of scope for 1.0.
 
 **What is the biggest technical risk?**
-Turning embeddings into a reliable "health changed" signal that does not spam farmers with false alarms. That is why a dedicated sprint (v0.4) builds and validates the change-detection baseline before the notification pipeline ships.
+Turning embeddings into a reliable "field changed" signal that does not spam farmers with false alarms. That is why a dedicated sprint (v0.4) builds and validates the change-detection baseline before the notification pipeline ships.
 
 **Who are the competitors?**
 Commercial precision-ag platforms (e.g., EOS Data Analytics, Planet subscriptions) sell similar monitoring for a fee. Demeter's differentiation is free access, crop-agnostic operation, and zero hardware.
@@ -74,4 +77,4 @@ True — Sentinel Hub EO Browser and similar tools let specialists look at image
 Sentinel-1 SAR provides cloud-independent coverage, and alerts degrade gracefully to "no usable observation this pass" rather than silence or false alarms.
 
 **"Foundation model embeddings are not a health index."**
-Correct — embeddings are the intermediate representation. The crop-health signal is a change-detection layer on top, validated against known vegetation indices (NDVI et al.) during v0.4 and v0.8.
+Correct — embeddings are the intermediate representation. The alert signal is a change-detection layer on top, validated against known vegetation indices (NDVI et al.) for crop health and water/burn indices for flood and fire during v0.4 and v0.8.

@@ -1,13 +1,15 @@
 ---
 name: pdb-legacy
-description: Understanding the legacy Protein Data Bank (PDB) fixed-column text format for macromolecular structures, its record types, and how it relates to the modern PDBx/mmCIF format. Use this together with the mmcif skill when implementing a NEP reader for protein structure files.
+description: External legacy Protein Data Bank format reference. Molecular-structure readers are outside Demeter's committed satellite-ingestion scope.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-07-29"
 ---
 
-# Legacy PDB Format Skill
+# Legacy PDB External Reference
+
+Demeter applicability: molecular-structure formats are outside the committed satellite-ingestion scope. NEP reader designs, source paths, APIs, tests, and build options below describe another project, not Demeter. Use format facts as external reference only.
 
 This skill covers the legacy **Protein Data Bank (PDB)** fixed-column text
 format used to distribute experimentally determined macromolecular

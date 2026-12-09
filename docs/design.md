@@ -53,7 +53,7 @@ Clay v1.5 is a ViT-L/8 masked autoencoder conditioned on band wavelengths and gr
 - Weights: `huggingface.co/made-with-clay/Clay`, file `v1.5/clay-v1.5.ckpt`, SHA-256 `21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604edf7f531d4798d0`.
 - Loading: `ClayMAEModule.load_from_checkpoint("clay-v1.5.ckpt")`, then `model.encoder(chips, timestamps, wavelengths)` per the Clay quickstart.
 
-Embeddings are the intermediate representation. The crop-health signal is a separate change-detection layer over a field's embedding time series (built in v0.4), validated against classic indices like NDVI. This doc does not specify the detector algorithm — v0.4's plan will.
+Embeddings are the intermediate representation. The alert signal is a separate change-detection layer over a field's embedding time series (built in v0.4) covering three event families: vegetation-condition change (crop health), flooding (new standing water), and fire (burn/thermal signature). It is validated against classic indices like NDVI for health, water indices and SAR backscatter for flood, and SWIR burn indices for fire. This doc does not specify the detector algorithms — v0.4's plan will.
 
 ## Storage
 
@@ -79,10 +79,10 @@ Email only for 1.0. **[Provisional: SMTP via a transactional provider or self-ho
 
 | Mission | Type | Resolution | Revisit | Notes |
 |---|---|---|---|---|
-| Sentinel-1 | C-band SAR (VV, VH) | 10 m | 6–12 d | Cloud-independent; Clay-supported |
-| Sentinel-2 | Optical MSI, 10+ bands | 10–20 m | 5 d | Primary health signal |
-| Landsat 8/9 | Optical, 6–11 bands | 30 m | 8 d combined | Historical baseline to 2013+ |
-| MODIS (Terra/Aqua) | Optical, 7+ bands | 500 m | Daily | Context, gap-filling |
+| Sentinel-1 | C-band SAR (VV, VH) | 10 m | 6–12 d | Cloud-independent; key flood signal; Clay-supported |
+| Sentinel-2 | Optical MSI, 10+ bands | 10–20 m | 5 d | Primary health signal; SWIR bands for burn mapping |
+| Landsat 8/9 | Optical, 6–11 bands | 30 m | 8 d combined | Historical baseline to 2013+; SWIR for burn scars |
+| MODIS (Terra/Aqua) | Optical, 7+ bands | 500 m | Daily | Context, gap-filling; daily flood/fire context |
 
 ### Evaluated later (not committed)
 

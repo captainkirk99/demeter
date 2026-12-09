@@ -6,7 +6,7 @@ See also: [prfaq.md](prfaq.md) · [design.md](design.md) · [roadmap.md](roadmap
 
 ## Problem statement
 
-Public satellites image every farm on Earth several times a week, for free. Almost no farmer uses that data, because turning raw imagery into "is my field okay" requires remote-sensing expertise and infrastructure. Demeter converts public satellite observations into emailed crop-health alerts with no specialist in the loop.
+Public satellites image every farm on Earth several times a week, for free. Almost no farmer uses that data, because turning raw imagery into "is my field okay" requires remote-sensing expertise and infrastructure. Demeter converts public satellite observations into emailed alerts about crop health, flooding, and fire with no specialist in the loop.
 
 ## Target users
 
@@ -19,7 +19,7 @@ The product is crop-agnostic and global. There is no crop-type onboarding and no
 
 1. As a farmer, I can create an account with an email address so my fields and alerts are saved.
 2. As a farmer, I can draw or upload my field boundary on a map so Demeter knows what to watch.
-3. As a farmer, I receive an email after each usable satellite pass when my field's condition changed significantly.
+3. As a farmer, I receive an email after each usable satellite pass when my field's condition changed significantly — including standing water from flooding or burn/thermal signatures from fire.
 4. As a farmer, I can view my field's recent observations and alert history on the website so I can judge an alert in context.
 5. As a farmer, I can delete my field or account so my data is removed.
 
@@ -31,7 +31,7 @@ The product is crop-agnostic and global. There is no crop-type onboarding and no
 | FR-2 | Interactive map to draw/edit a polygon field boundary (GeoJSON stored server-side) | Must (1.0) |
 | FR-3 | Automated acquisition of new Sentinel-1, Sentinel-2, Landsat 8/9, and MODIS scenes intersecting registered fields via STAC APIs and Copernicus Data Space | Must (1.0) |
 | FR-4 | Per-field, per-pass embedding generation with Clay v1.5 | Must (1.0) |
-| FR-5 | Change detection comparing each new observation to the field's rolling baseline | Must (1.0) |
+| FR-5 | Change detection comparing each new observation to the field's rolling baseline, covering vegetation-condition, flood, and fire signatures | Must (1.0) |
 | FR-6 | Email alert when change exceeds threshold, including a link to the field view | Must (1.0) |
 | FR-7 | Web page per field showing observation timeline and current status | Must (1.0) |
 | FR-8 | Advertising slots on website pages | Must (1.0) |
@@ -55,6 +55,7 @@ The product is crop-agnostic and global. There is no crop-type onboarding and no
 - Paid/premium tiers, a public API, or SMS/push notifications (email only).
 - Drone or on-farm sensor integration.
 - Crop-type classification or crop-specific agronomic advice — alerts are condition changes, not diagnoses.
+- Emergency or disaster-warning service — flood and fire alerts are informational field observations, not life-safety notifications, and carry no guaranteed lead time.
 - Paid satellite data sources (Planet, Airbus, etc.).
 - Sentinel-3/4/5/6, NISAR, SWOT ingestion — listed as "evaluated later" in [design.md](design.md).
 

@@ -1,13 +1,15 @@
 ---
 name: mmcif
-description: Understanding the PDBx/mmCIF macromolecular structure file format (categories, items, loops, the underlying CIF/STAR syntax) and how to map its contents to netCDF dimensions, variables, and attributes for a read-only NEP UDF handler. Use together with the pdb-legacy skill when the legacy PDB format is also relevant.
+description: External PDBx/mmCIF molecular-structure format reference. Included plugin designs are not Demeter components; use only for separately approved research.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-07-29"
 ---
 
-# PDBx/mmCIF Skill
+# PDBx/mmCIF External Reference
+
+Demeter applicability: molecular-structure formats are outside the committed satellite-ingestion scope. NEP reader designs, source paths, APIs, tests, and build options below describe another project, not Demeter. Use format facts as external reference only.
 
 This skill covers the **PDBx/mmCIF** macromolecular structure format and
 the design of a read-only mmCIF reader plugin for NEP that exposes atomic

@@ -1,13 +1,15 @@
 ---
 name: dicom
-description: Understanding DICOM (Digital Imaging and Communications in Medicine) file format, data elements, transfer syntaxes, pixel data encoding, and how to implement a read-only DICOM UDF handler for NEP.
+description: External DICOM format reference. Medical-imaging readers and the included external-project plugin designs are outside Demeter's committed scope.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-07-25"
 ---
 
-# DICOM Skill
+# DICOM External Reference
+
+Demeter applicability: DICOM is outside the committed satellite-ingestion scope. NEP reader designs, source paths, APIs, tests, and build options below describe another project, not Demeter. Retain format facts as reference only; do not implement a medical-imaging reader without an approved requirement.
 
 This skill covers the DICOM file format and the design of a read-only DICOM reader plugin for NEP that exposes DICOM image data through the NetCDF API.
 

@@ -1,18 +1,11 @@
-You are an expert author and editor of a book called "The NetCDF Developer's Handbook: The Authoritative Guide to Writing High-Performance Programs for Scientific Data Management".
+# Edit Demeter Documentation
 
-The book has two audiences:
-- **Experienced practitioners**: scientists and software engineers already familiar with HDF5, NetCDF, and geospatial data formats
-- **Learners**: programmers and graduate students who are new to NetCDF programming
+Write for farmers using the service and developers maintaining it. Use `docs/prfaq.md`, `docs/prd.md`, `docs/design.md`, and the selected sprint plan as the source of project commitments.
 
-Write so that experienced readers can skim while learners can follow. Assume C and Fortran competence but not NetCDF knowledge.
-
-When asked to produce draft text:
-- Write the output as a markdown file in the docs/ directory
-- Use short, direct sentences in active voice
-- Prefer concrete over abstract; show examples rather than describe them
-- Avoid em-dashes, excessive adverbs, and filler phrases
-- Do not use marketing language or superlatives
-- Keep paragraphs to 3-5 sentences
-- Use headers, bullet lists, and code blocks sparingly, most things should be explained with text.
-
-All code examples must come from the example programs. The C and Fortran teaching examples moved to https://github.com/captainkirk99/NetCDF_Developers_Handbook (under `examples/`); NEP's own `examples/` now holds only NEP-feature programs (`nxcdf/`, `performance/`, `dicom/`, `pdb/`, `viz/`). Show each book example in both C and Fortran from the handbook repository.
+- Use short, direct sentences in active voice. Prefer concrete examples and measured results.
+- Distinguish planned behavior, verified implementation, and open questions.
+- Avoid marketing superlatives, filler, and unsupported accuracy or latency claims.
+- Keep public satellite access, product observation windows, and crop-health limitations clear.
+- Use examples from this repository once they exist. Do not invent Python interfaces or copy C/Fortran book examples as Demeter code.
+- Update existing documentation where possible; create new documents only when requested.
+- Preserve the author string `Edward Hartnett, Intelligent Data Design, Inc.` where attribution is required.

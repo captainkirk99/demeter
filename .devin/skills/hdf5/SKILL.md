@@ -1,13 +1,15 @@
 ---
 name: hdf5
-description: Understanding HDF5 storage features used by nxCDF, including Superblock v3, float16, compound types, reference types, bitfield types, and HDF5 2.1.1 small floating-point types.
+description: External HDF5 storage-format reference, including types and superblocks. nxCDF-specific implementation guidance does not apply to Demeter.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-08-22"
 ---
 
-# HDF5 Skill
+# HDF5 External Reference
+
+Demeter applicability: nxCDF and NEP are external projects. Their implementation paths, APIs, build requirements, and release history below do not describe Demeter. Use HDF5 facts only when the selected Demeter dependency or dataset requires them, and reverify version-specific claims.
 
 This skill covers the HDF5 features that nxCDF depends on: Superblock v3, the half-precision float16 datatype, compound types, HDF5 reference types, bitfield types, and the small floating-point types added in HDF5 2.1.1. It is intended to guide implementation of the nxCDF rewrite of netcdf-c's `libhdf5/` backend.
 

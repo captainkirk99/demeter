@@ -1,4 +1,6 @@
-# NCEPLIBS-g2c Library
+# NCEPLIBS-g2c External Reference
+
+Demeter applicability: GRIB decoding is not in the committed STAC ingestion spike. NEP examples, paths, dependencies, and APIs below belong to another project. Use library facts only for a separately approved requirement.
 
 ## Overview
 

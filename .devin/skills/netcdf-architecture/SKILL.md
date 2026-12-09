@@ -7,7 +7,9 @@ metadata:
   date: "2026-01-14"
 ---
 
-# NetCDF-C Architecture Skill
+# NetCDF-C External Architecture Reference
+
+Demeter applicability: NetCDF-C and NEP are external projects, not this repository. Dispatch tables, UDFs, native builds, source paths, and interfaces below must not be treated as Demeter implementations. Consult only when researching a relevant external dependency.
 
 This skill provides comprehensive knowledge of the NetCDF-C library architecture to help you navigate, understand, and modify the codebase effectively.
 

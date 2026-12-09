@@ -7,7 +7,9 @@ metadata:
   date: "2026-01-19"
 ---
 
-# OPeNDAP Skill
+# OPeNDAP External Reference
+
+Demeter applicability: the committed ingestion interfaces are STAC and Copernicus Data Space, not OPeNDAP. NEP-specific examples and paths below are external references, not Demeter components. Adding another access protocol requires approved scope.
 
 This skill provides comprehensive knowledge of OPeNDAP to help you access, serve, and work with remote scientific data effectively.
 

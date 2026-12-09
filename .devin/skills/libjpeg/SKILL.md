@@ -1,13 +1,15 @@
 ---
 name: libjpeg
-description: Using libjpeg / libjpeg-turbo for 8-bit JPEG decompression from memory, with build-system detection and error handling suitable for NEP UDF readers.
+description: External libjpeg and libjpeg-turbo C API reference. Consult only when an approved Demeter task requires this dependency, not as a project build convention.
 metadata:
   author: netcdf-analysis
   version: "1.0"
   date: "2026-07-25"
 ---
 
-# libjpeg Skill
+# libjpeg External Reference
+
+Demeter applicability: this is an external C-library reference, not a required Demeter dependency. NEP UDF examples and build/error conventions below belong to another project. Use only for an approved task that actually requires this library.
 
 This skill covers the IJG/libjpeg-turbo C API for decompressing 8-bit JPEG
 images from an in-memory buffer. It is intended for NEP UDF handlers that need

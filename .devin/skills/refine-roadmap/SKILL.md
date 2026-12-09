@@ -1,7 +1,7 @@
 ---
 name: refine-roadmap
-description: Turn one sprint of docs/roadmap.md into a researched, decision-complete plan in docs/plan/ and tighten the roadmap entry
-argument-hint: "<version> sprint <N>   e.g. v1.1.0 sprint 2"
+description: Turn one Demeter roadmap sprint into a researched, decision-complete plan and refine its roadmap entry without implementing it.
+argument-hint: "<version> sprint <N> e.g. v0.2 sprint 1"
 triggers:
   - user
 allowed-tools:
@@ -10,118 +10,56 @@ allowed-tools:
   - glob
 ---
 
-Refine the sprint named in the arguments (for example `v1.1.0 sprint 2`).
-If the version or sprint is missing or does not match a heading in
-`docs/roadmap.md`, list the versions and sprints that exist and stop.
+# Refine a Demeter Sprint
 
-This skill plans. It does not implement anything.
+Match the requested version and sprint to headings in `docs/roadmap.md`, accepting an optional `v` prefix. If either argument is missing or unmatched, list existing versions and sprints and stop. Do not silently pick a sprint.
 
-## 1. Research
+This skill plans only. Do not implement, create GitHub issues, post comments, commit, or push.
 
-Do this before asking any questions, so the questions cover real
-decisions and not facts you could have looked up.
+## 1. Research before questions
 
-- Read `docs/roadmap.md`. Note the sprint's text, the other sprints in
-  the same version, and any later versions that depend on it.
-- Read every existing plan in `docs/plan/`, especially earlier sprints
-  of the same version. Carry over their decisions, their "Out of scope"
-  items aimed at this sprint, and any notes that hand work to this sprint.
-- For each GitHub issue the sprint references, run
-  `gh issue view <n> --repo Intelligent-Data-Design-Inc/NEP --comments`.
-  If that prints nothing, use
-  `gh issue view <n> --repo Intelligent-Data-Design-Inc/NEP --json title,body,comments`.
-  Record the title, the reported problem, and any proposed fix.
-- Read the code, build files, tests, CI workflows, and docs the sprint
-  will touch. Record what exists now, with file paths.
-- If the sprint involves NetCDF or HDF5 filters, plugins, chunking, or
-  quantization, invoke the `netcdf` skill and check every filter ID and
-  API claim against it and the installed `netcdf_filter.h`.
-- Check the tools and versions the work needs (compilers, doxygen, CMake,
-  libraries) and whether `ubuntu-latest` CI provides them.
-- Read the Spack recipe `spack/repos/spack_repo/nep/packages/nep/package.py`,
-  the CI environment `spack/ci/spack.yaml`, `.github/workflows/spack.yml`
-  and `docs/spack.md`. Note which of the sprint's
-  changes the recipe would have to follow: new or renamed CMake options
-  or cache paths, new or changed dependencies and minimum versions, new
-  plugins or installed files, install-layout changes, and test
-  requirements such as plugin directories.
-- If the sprint touches the conda package, read `conda/recipe/`,
-  `.github/workflows/conda.yml` and `docs/conda-plan.md`, and check
-  the state of `conda-forge/nep-feedstock` and its open PRs with `gh`.
+- Read `docs/roadmap.md`, including the selected version's other sprints and later dependencies.
+- Read `docs/design.md`, `docs/prd.md`, `docs/prfaq.md`, and every existing plan in `docs/plan/`. Carry forward accepted decisions, deferred scope, and handoff notes.
+- Resolve the repository from `git remote -v` (currently `captainkirk99/demeter`). For every linked issue run `gh issue view <n> --repo <owner/repo> --comments`; if empty, use `--json title,body,comments`. Record title, problem, discussion, and proposed fix. Follow the slow-network rule; do not query an unrelated repository.
+- Inspect source, packaging, tests, workflows, and docs that will be touched. State when these do not exist rather than inferring a build system from copied instructions.
+- For STAC work, verify collection IDs, provider-specific band/asset mappings, platform restrictions, pagination, time semantics, coverage, licensing, quality metadata, and signing/access constraints. Distinguish catalog access from readable imagery and public metadata from free pixel access.
+- Invoke relevant sensor or data-format skills. Treat references to external libraries or other projects as reference material, not Demeter implementations. Verify API claims against current dependencies and authoritative specifications.
+- Check required Python/tool versions and installed dependencies. Inspect the current GitHub runner image and explicitly select Python in CI. Native compilers, CMake, Doxygen, NetCDF/HDF5 plugins, Spack, and conda are not default Demeter requirements.
+- If packaging exists or the sprint adds it, inspect its actual files and follow through on changed dependencies, Python versions, entry points, installed files, and test data. Apply Spack/conda checks only if Demeter actually has or is adding those packages; never query another project's feedstock.
+- Mark unverified claims as open questions. Record paths for repository facts and dates/sources for external observations. Never present historical plan claims as current verification.
 
-Mark anything you could not verify as an open question, not a fact.
+## 2. Ask all clarifying questions together
 
-## 2. Ask clarifying questions
+Present 3–5 numbered questions in a single message, each with 2–4 lettered answers. Mark one answer **(Recommended)** and give a one-line reason. Ask only about decisions affecting scope, interface names, behavior, compatibility, tests, CI, or release impact—not facts research settled.
 
-Present all questions at once, in a single message. Never ask questions
-one at a time, and never use an interactive tool or prompt that delivers
-questions sequentially — Ed sees and answers the whole set together.
-
-Ask 3-5 questions. Number them. Give each one 2-4 lettered
-multiple-choice answers and mark one as **(Recommended)** with a
-one-line reason, so Ed can reply with just the letters (for example
-`1a 2b 3a`) or accept all recommendations at once.
-
-Ask only about decisions that change the plan: scope, interfaces and
-names, behavior changes, compatibility, test strategy, CI, and release
-impact. Do not ask about anything the research already settled.
-
-Wait for one reply to the whole set before writing anything.
+Do not use an interactive tool that delivers questions sequentially. Wait for one reply to the whole set before writing files. Ed may accept all recommendations at once.
 
 ## 3. Write the plan
 
-Create `docs/plan/<version>-sprint<N>-<slug>.md`, where `<slug>` is a
-short kebab-case form of the sprint title (for example
-`v1.1.0-sprint1-documentation.md`). Use these sections, in this order:
+Create `docs/plan/<version>-sprint<N>-<slug>.md`, with a short kebab-case title slug. Use these sections in order:
 
-1. `# <Version> Sprint <N>: <Title>`, then
-   `Source: docs/roadmap.md, "<version heading> / Sprint <N>".`
-2. **Goal**: one paragraph on the result, not the steps.
-3. **Decisions**: a table of topic and decision, including Ed's answers.
-4. **Current state (<today's date>)**: verified facts with file paths.
-5. **Work items**: numbered subsections. Each names the files to change,
-   the exact interfaces (function names, signatures, CMake options, file
-   names), and the tricky cases. Leave no choices open for the
-   implementer.
-6. **Verification**: exact commands, the tests to add or change, and
-   what has to pass locally and in CI.
-7. **Out of scope**: what this sprint does not do, and which sprint or
-   version handles it.
+1. `# <Version> Sprint <N>: <Title>` and `Source: docs/roadmap.md, "<version heading> / Sprint <N>".`
+2. **Goal**: one paragraph describing the result, not steps.
+3. **Decisions**: topic/decision table including Ed's answers.
+4. **Current state (<today's date>)**: verified facts with paths; external evidence, limitations, and open questions clearly labeled.
+5. **Work items**: numbered subsections naming exact files, function signatures, CLI flags, schemas, dependencies, tricky cases, and ownership. Make implementation choices explicit rather than leaving a menu to the implementer.
+6. **Verification**: exact installation and test commands, tests to add/change, local and CI gates, and separate live-service checks. Do not claim unavailable commands already work.
+7. **Out of scope**: exclusions with owning sprint/version, or explicit unscheduled backlog ownership.
 
-Project conventions the plan must follow:
+Conventions:
 
-- Author string: `Edward Hartnett, Intelligent Data Design, Inc.`
-  (`@author` in Doxygen, plain `Author:` in test code). Test code under
-  `test/` uses plain comments, never Doxygen markup.
-- New public functions need full Doxygen blocks in the installed header.
-- Every change keeps `ctest` passing and the docs build warning-free.
-- If the sprint changes a name, signature, or behavior that is already
-  documented, the plan includes updating those docs.
-- If the sprint changes anything the Spack recipe depends on (CMake
-  options, dependencies, minimum versions, installed files, plugin
-  directories), the plan includes a work item that updates the overlay
-  recipe. That item says whether the change needs a new variant, a
-  `depends_on` change, or a version-gated `when=` condition, so older
-  release versions in the recipe still build. Its Verification runs
-  `spack audit packages nep`, `spack spec`, and upstream's
-  style checks (`ruff format --diff`, `ruff check --no-fix` and
-  `vermin`, as in the `style` job of `.github/workflows/spack.yml`),
-  and expects the `style` and `spack` CI jobs to pass. If the change
-  also has to reach `spack/spack-packages`, the plan says it ships in
-  the next version-bump PR, following "Updating the upstream PR" in
-  `docs/spack.md`. If the sprint
-  changes nothing the recipe depends on, the plan's Current state says
-  so in one line.
+- Author: `Edward Hartnett, Intelligent Data Design, Inc.` Use plain attribution comments in Python tests, not Doxygen.
+- Document Python public interfaces with docstrings and CLI usage. Do not require installed C headers or invent C/Fortran APIs.
+- Keep existing tests passing and any configured documentation build warning-free. Where no suite/docs build exists, say so and specify the appropriate verification introduced by this sprint.
+- Update documentation for every changed documented name, signature, dependency, or behavior.
+- Separate deterministic offline tests from live integration checks. Do not make external availability a hidden requirement for pull-request CI.
+- Never retain credentials, private field boundaries, or signed asset URLs in fixtures, output, logs, or committed evidence.
+- If packaging depends on a changed interface or dependency, include exact recipe/metadata and CI changes, including version gating where older releases remain supported. If no packaging is affected, say so in Current state.
 
-## 4. Update the roadmap
+## 4. Refine the roadmap
 
-In `docs/roadmap.md`, replace the sprint's text with a short, refined
-summary of 3-8 lines: the scope as decided and the items now out of
-scope. Then add a line `Plan: [docs/plan/<file>](plan/<file>)`. Do not
-edit other sprints, except to add an item this sprint moved out of
-scope to the sprint that now owns it.
+Replace only the selected sprint's text with a 3–8-line summary of accepted scope and exclusions, followed by `Plan: [docs/plan/<file>](plan/<file>)`. Other sprints change only to receive work explicitly moved out of this sprint. Keep the detailed interfaces in the plan, not the roadmap.
 
-## 5. Stop
+## 5. Verify and stop
 
-Reply with the plan path, a 3-5 line summary, and any open questions
-left. Do not implement, commit, or push.
+Check links, heading/filename consistency, decision coverage, and the diff. Report the plan path, a 3–5-line summary, and remaining open questions. Do not implement, commit, or push.
