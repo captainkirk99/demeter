@@ -1,0 +1,32 @@
+Python Library Documentation: module demeter.stac.cds in demeter.stac
+
+NNAAMMEE
+    demeter.stac.cds - Copernicus Data Space Ecosystem credentials, IW filtering, and S3 raster access.
+
+FFUUNNCCTTIIOONNSS
+    ccrreeddeennttiiaallss__aavvaaiillaabbllee() -> bool
+        Return True when both CDSE S3 credential environment variables are set.
+
+        Catalog search is anonymous and works without credentials; bounded raster
+        reads over the eodata S3 endpoint require a free registered account.
+
+    iiss__iiww__ggrrdd(item) -> bool
+        Return True for Sentinel-1 IW GRD items using CDSE STAC properties.
+
+    ss33__ccrreeddeennttiiaallss()
+        Expose the CDSE keys as AWS_* env vars for the duration of a read.
+
+        GDAL derives credentials from process environment variables (rasterio.Env
+        refuses AWS credential keys); they are restored afterwards.
+
+    ss33__eennvv() -> dict
+        GDAL config options for the CDSE eodata S3 endpoint (no credentials).
+
+DDAATTAA
+    AACCCCEESSSS__KKEEYY__EENNVV = 'CDSE_S3_ACCESS_KEY'
+    CCDDSSEE__SS33__EENNDDPPOOIINNTT = 'eodata.dataspace.copernicus.eu'
+    SSEECCRREETT__KKEEYY__EENNVV = 'CDSE_S3_SECRET_KEY'
+
+FFIILLEE
+    demeter/stac/cds.py
+

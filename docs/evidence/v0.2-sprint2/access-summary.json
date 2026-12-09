@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-09T21:33:25.275024Z",
+  "route": "copernicus-dataspace / sentinel-1-grd",
+  "mode": "anonymous (no CDSE_S3_* credentials set)",
+  "catalog_status": "ok",
+  "items_returned": 3,
+  "probed_item": "S1D_IW_GRDH_1SDV_20261129T002844_20261129T002909_005675_00AE58_3D5D_COG",
+  "asset_results": [
+    {
+      "asset_key": "vv",
+      "status": "access_blocked",
+      "error_code": "missing_cdse_credentials",
+      "error_message": "CDSE S3 credentials are not configured; catalog access stays anonymous"
+    },
+    {
+      "asset_key": "vh",
+      "status": "access_blocked",
+      "error_code": "missing_cdse_credentials",
+      "error_message": "CDSE S3 credentials are not configured; catalog access stays anonymous"
+    }
+  ]
+}

@@ -40,6 +40,8 @@ def validate_asset_url(provider: str, url: str) -> None:
         raise ServiceError('untrusted_asset_url')
     if provider == 'planetary-computer':
         valid = parts.scheme == 'https' and host.endswith('.blob.core.windows.net')
+    elif provider == 'copernicus-dataspace':
+        valid = parts.scheme == 's3' and host == 'eodata'
     elif provider == 'earth-search':
         valid = ((parts.scheme == 's3' and host == 'usgs-landsat') or
                  (parts.scheme == 'https' and host in {

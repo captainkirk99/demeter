@@ -1,0 +1,44 @@
+Python Library Documentation: module demeter.stac.catalog in demeter.stac
+
+NNAAMMEE
+    demeter.stac.catalog - Query the fixed public AOI and preserve provider-specific metadata.
+
+FFUUNNCCTTIIOONNSS
+    nnoorrmmaalliizzee__iitteemm(
+        provider: str,
+        item: pystac.item.Item,
+        *,
+        observed_at: datetime.datetime,
+        collection_metadata: dict | None = None
+    ) -> dict
+        Normalize one item without fetching links or retaining signed URLs.
+
+        Collection metadata optionally supplies license and item-assets defaults.
+        Missing scale, nodata, wavelengths, and timestamps remain null.
+
+    qquueerryy__ccaattaalloogg(
+        provider: str,
+        collection: str,
+        *,
+        start,
+        end,
+        max_items: int = 5000
+    ) -> dict
+        Search all pages for one configured route, reporting partial results honestly.
+
+        Datetimes must be aware and ordered. The safety cap counts raw items before
+        platform filtering/deduplication; reaching it always marks the query incomplete.
+
+    sseeaarrcchh__aallll(*, start, end) -> list[dict]
+        Search all configured routes independently, retaining each success or failure.
+
+    wwrriittee__mmaanniiffeesstt(results: list[dict], destination: pathlib._local.Path) -> None
+        Atomically write schema-1 results and the fixed public experiment context.
+
+DDAATTAA
+    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
+
+FFIILLEE
+    demeter/stac/catalog.py
+

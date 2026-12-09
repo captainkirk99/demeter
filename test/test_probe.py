@@ -45,7 +45,7 @@ def test_sign_before_read_and_metadata_scaling(monkeypatch):
         calls.append('sign')
         return href + '?sig=TEST_SECRET'
 
-    def read(href):
+    def read(href, env=None):
         calls.append('read')
         assert href.endswith('?sig=TEST_SECRET')
         return {'shape': [32, 32], 'scale': 1, 'offset': 0}
@@ -61,7 +61,7 @@ def test_sign_before_read_and_metadata_scaling(monkeypatch):
 def test_anonymous_s3_no_fallback_and_redacted_errors(monkeypatch):
     calls = []
 
-    def denied(href):
+    def denied(href, env=None):
         calls.append(href)
         raise RasterioIOError('HTTP 403 https://example.org/x?sig=TEST_SECRET')
 
@@ -75,7 +75,7 @@ def test_anonymous_s3_no_fallback_and_redacted_errors(monkeypatch):
 
 
 def test_requester_pays_is_blocked_not_a_retryable_read_error(monkeypatch):
-    def denied(href):
+    def denied(href, env=None):
         raise RasterioIOError('Anonymous users cannot invoke requests against Requester Pays buckets. Please authenticate.')
 
     monkeypatch.setattr(probe, '_read_window', denied)
@@ -87,7 +87,7 @@ def test_requester_pays_is_blocked_not_a_retryable_read_error(monkeypatch):
 def test_transient_raster_attempts_and_terminal_404(monkeypatch):
     calls, waits = [], []
 
-    def fail(href):
+    def fail(href, env=None):
         calls.append(href)
         raise RasterioIOError('HTTP 503')
 
@@ -142,3 +142,38 @@ def test_signing_uses_bounded_io_not_sdk_settings(monkeypatch):
 
     monkeypatch.setattr(probe, 'BoundedIO', IO)
     assert probe._sign(asset()['href']).endswith('?sig=TEST_SECRET')
+
+
+def test_cdse_missing_credentials_is_blocked(monkeypatch):
+    monkeypatch.delenv('CDSE_S3_ACCESS_KEY', raising=False)
+    monkeypatch.delenv('CDSE_S3_SECRET_KEY', raising=False)
+    cdse_asset = asset('s3://eodata/Sentinel-1/x-cog.tiff')
+    result = probe._probe_one('copernicus-dataspace', 'vv', cdse_asset)
+    assert result['status'] == 'access_blocked'
+    assert result['error_code'] == 'missing_cdse_credentials'
+
+
+def test_cdse_credentialed_read_uses_s3_env(monkeypatch):
+    monkeypatch.setenv('CDSE_S3_ACCESS_KEY', 'TESTKEY')
+    monkeypatch.setenv('CDSE_S3_SECRET_KEY', 'TESTSECRET')
+    seen = {}
+
+    def read(href, env=None):
+        seen['href'] = href
+        seen['env'] = env
+        return {'shape': [32, 32]}
+
+    monkeypatch.setattr(probe, '_read_window', read)
+    result = probe._probe_one('copernicus-dataspace', 'vv', asset('s3://eodata/Sentinel-1/x-cog.tiff'))
+    assert result['status'] == 'readable'
+    assert seen['env']['AWS_S3_ENDPOINT'] == 'eodata.dataspace.copernicus.eu'
+    assert seen['env']['AWS_NO_SIGN_REQUEST'] == 'NO'
+    dumped = json.dumps(result)
+    assert 'TESTKEY' not in dumped and 'TESTSECRET' not in dumped
+
+
+def test_cdse_asset_url_validation():
+    validate_asset_url('copernicus-dataspace', 's3://eodata/Sentinel-1/x-cog.tiff')
+    for href in ('https://eodata/x.tif', 's3://other-bucket/x.tif', 's3://u:p@eodata/x.tif'):
+        with pytest.raises(ServiceError):
+            validate_asset_url('copernicus-dataspace', href)

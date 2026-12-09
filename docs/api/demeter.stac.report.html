@@ -1,0 +1,21 @@
+Python Library Documentation: module demeter.stac.report in demeter.stac
+
+NNAAMMEE
+    demeter.stac.report - Conservative timing bounds and explicit monitoring-coverage accounting.
+
+FFUUNNCCTTIIOONNSS
+    bbuuiilldd__rreeppoorrtt(state_path: pathlib._local.Path) -> dict
+        Report per-route first-seen bounds; never equate composite lag to pass latency.
+
+        Coverage requires a seven-day window with >=90% occupied 15-minute slots,
+        separately for all routes. Three trailing failed polls flag persistent failure.
+        No-sample statistics are null rather than a claimed zero latency.
+
+DDAATTAA
+    CCAAMMPPAAIIGGNN__SSEECCOONNDDSS = 604800
+    IINNTTEERRVVAALL = 900
+    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+
+FFIILLEE
+    demeter/stac/report.py
+

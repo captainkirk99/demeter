@@ -21,6 +21,19 @@ def test_markdown_links():
     assert not errors, '\n'.join(errors)
 
 
+def test_api_index_lists_modules_and_commands():
+    index = ROOT / 'docs/api/index.html'
+    assert index.exists(), 'docs/api/index.html missing; run tools/build_pydoc.py'
+    text = index.read_text()
+    for module in sorted((ROOT / 'src/demeter/stac').glob('*.py')):
+        if module.stem == '__init__':
+            continue
+        name = f'demeter.stac.{module.stem}'
+        assert name in text, name
+    for command in ('search', 'probe', 'watch', 'report', 's1-chip-check'):
+        assert command in text, command
+
+
 def test_committed_evidence_and_fixtures_are_unsigned():
     for directory in ('docs/evidence/v0.2-sprint1', 'test/fixtures/stac'):
         for path in (ROOT / directory).glob('*.json'):

@@ -1,0 +1,519 @@
+Python Library Documentation: module demeter.stac.schema in demeter.stac
+
+NNAAMMEE
+    demeter.stac.schema - Shared schema-1 records, fixed experiment configuration, and safe serialization.
+
+CCLLAASSSSEESS
+    builtins.dict(builtins.object)
+        AssetRecord
+        CatalogResult
+        ItemRecord
+
+    class AAsssseettRReeccoorrdd(builtins.dict)
+     |  Normalized per-asset metadata persisted in a manifest item.
+     |
+     |  Method resolution order:
+     |      AssetRecord
+     |      builtins.dict
+     |      builtins.object
+     |
+     |  Data descriptors defined here:
+     |
+     |  ____ddiicctt____
+     |      dictionary for instance variables
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |
+     |  ____aannnnoottaattiioonnss____ = {'href': <class 'str'>, 'key': <class 'str'>, 'proje...
+     |
+     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'href', 'key', 'projection', 'roles', 't...
+     |
+     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
+     |
+     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
+     |
+     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
+     |
+     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'href', 'key', 'projection', 'roles', '...
+     |
+     |  ____ttoottaall____ = True
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from builtins.dict:
+     |
+     |  ____ccoonnttaaiinnss____(self, key, /)
+     |      True if the dictionary has the specified key, else False.
+     |
+     |  ____ddeelliitteemm____(self, key, /)
+     |      Delete self[key].
+     |
+     |  ____eeqq____(self, value, /)
+     |      Return self==value.
+     |
+     |  ____ggee____(self, value, /)
+     |      Return self>=value.
+     |
+     |  ____ggeettaattttrriibbuuttee____(self, name, /)
+     |      Return getattr(self, name).
+     |
+     |  ____ggeettiitteemm____(self, key, /)
+     |      Return self[key].
+     |
+     |  ____ggtt____(self, value, /)
+     |      Return self>value.
+     |
+     |  ____iinniitt____(self, /, *args, **kwargs)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |
+     |  ____iioorr____(self, value, /)
+     |      Return self|=value.
+     |
+     |  ____iitteerr____(self, /)
+     |      Implement iter(self).
+     |
+     |  ____llee____(self, value, /)
+     |      Return self<=value.
+     |
+     |  ____lleenn____(self, /)
+     |      Return len(self).
+     |
+     |  ____lltt____(self, value, /)
+     |      Return self<value.
+     |
+     |  ____nnee____(self, value, /)
+     |      Return self!=value.
+     |
+     |  ____oorr____(self, value, /)
+     |      Return self|value.
+     |
+     |  ____rreepprr____(self, /)
+     |      Return repr(self).
+     |
+     |  ____rreevveerrsseedd____(self, /)
+     |      Return a reverse iterator over the dict keys.
+     |
+     |  ____rroorr____(self, value, /)
+     |      Return value|self.
+     |
+     |  ____sseettiitteemm____(self, key, value, /)
+     |      Set self[key] to value.
+     |
+     |  ____ssiizzeeooff____(self, /)
+     |      Return the size of the dict in memory, in bytes.
+     |
+     |  cclleeaarr(self, /)
+     |      Remove all items from the dict.
+     |
+     |  ccooppyy(self, /)
+     |      Return a shallow copy of the dict.
+     |
+     |  ggeett(self, key, default=None, /)
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  iitteemmss(self, /)
+     |      Return a set-like object providing a view on the dict's items.
+     |
+     |  kkeeyyss(self, /)
+     |      Return a set-like object providing a view on the dict's keys.
+     |
+     |  ppoopp(self, key, default=<unrepresentable>, /)
+     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+     |
+     |      If the key is not found, return the default if given; otherwise,
+     |      raise a KeyError.
+     |
+     |  ppooppiitteemm(self, /)
+     |      Remove and return a (key, value) pair as a 2-tuple.
+     |
+     |      Pairs are returned in LIFO (last-in, first-out) order.
+     |      Raises KeyError if the dict is empty.
+     |
+     |  sseettddeeffaauulltt(self, key, default=None, /)
+     |      Insert key with a value of default if key is not in the dictionary.
+     |
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  uuppddaattee(...)
+     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
+     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
+     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+     |      In either case, this is followed by: for k in F:  D[k] = F[k]
+     |
+     |  vvaalluueess(self, /)
+     |      Return an object providing a view on the dict's values.
+     |
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from builtins.dict:
+     |
+     |  ____ccllaassss__ggeettiitteemm____(object, /)
+     |      See PEP 585
+     |
+     |  ffrroommkkeeyyss(iterable, value=None, /)
+     |      Create a new dictionary with keys from iterable and values set to value.
+     |
+     |  ----------------------------------------------------------------------
+     |  Static methods inherited from builtins.dict:
+     |
+     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
+     |      Create and return a new object.  See help(type) for accurate signature.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes inherited from builtins.dict:
+     |
+     |  ____hhaasshh____ = None
+
+    class CCaattaallooggRReessuulltt(builtins.dict)
+     |  Result of one provider/collection search: items plus status and errors.
+     |
+     |  Method resolution order:
+     |      CatalogResult
+     |      builtins.dict
+     |      builtins.object
+     |
+     |  Data descriptors defined here:
+     |
+     |  ____ddiicctt____
+     |      dictionary for instance variables
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |
+     |  ____aannnnoottaattiioonnss____ = {'collection': <class 'str'>, 'collection_metadata':...
+     |
+     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'collection', 'collection_metadata', 'co...
+     |
+     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
+     |
+     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
+     |
+     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
+     |
+     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'collection', 'collection_metadata', 'c...
+     |
+     |  ____ttoottaall____ = True
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from builtins.dict:
+     |
+     |  ____ccoonnttaaiinnss____(self, key, /)
+     |      True if the dictionary has the specified key, else False.
+     |
+     |  ____ddeelliitteemm____(self, key, /)
+     |      Delete self[key].
+     |
+     |  ____eeqq____(self, value, /)
+     |      Return self==value.
+     |
+     |  ____ggee____(self, value, /)
+     |      Return self>=value.
+     |
+     |  ____ggeettaattttrriibbuuttee____(self, name, /)
+     |      Return getattr(self, name).
+     |
+     |  ____ggeettiitteemm____(self, key, /)
+     |      Return self[key].
+     |
+     |  ____ggtt____(self, value, /)
+     |      Return self>value.
+     |
+     |  ____iinniitt____(self, /, *args, **kwargs)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |
+     |  ____iioorr____(self, value, /)
+     |      Return self|=value.
+     |
+     |  ____iitteerr____(self, /)
+     |      Implement iter(self).
+     |
+     |  ____llee____(self, value, /)
+     |      Return self<=value.
+     |
+     |  ____lleenn____(self, /)
+     |      Return len(self).
+     |
+     |  ____lltt____(self, value, /)
+     |      Return self<value.
+     |
+     |  ____nnee____(self, value, /)
+     |      Return self!=value.
+     |
+     |  ____oorr____(self, value, /)
+     |      Return self|value.
+     |
+     |  ____rreepprr____(self, /)
+     |      Return repr(self).
+     |
+     |  ____rreevveerrsseedd____(self, /)
+     |      Return a reverse iterator over the dict keys.
+     |
+     |  ____rroorr____(self, value, /)
+     |      Return value|self.
+     |
+     |  ____sseettiitteemm____(self, key, value, /)
+     |      Set self[key] to value.
+     |
+     |  ____ssiizzeeooff____(self, /)
+     |      Return the size of the dict in memory, in bytes.
+     |
+     |  cclleeaarr(self, /)
+     |      Remove all items from the dict.
+     |
+     |  ccooppyy(self, /)
+     |      Return a shallow copy of the dict.
+     |
+     |  ggeett(self, key, default=None, /)
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  iitteemmss(self, /)
+     |      Return a set-like object providing a view on the dict's items.
+     |
+     |  kkeeyyss(self, /)
+     |      Return a set-like object providing a view on the dict's keys.
+     |
+     |  ppoopp(self, key, default=<unrepresentable>, /)
+     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+     |
+     |      If the key is not found, return the default if given; otherwise,
+     |      raise a KeyError.
+     |
+     |  ppooppiitteemm(self, /)
+     |      Remove and return a (key, value) pair as a 2-tuple.
+     |
+     |      Pairs are returned in LIFO (last-in, first-out) order.
+     |      Raises KeyError if the dict is empty.
+     |
+     |  sseettddeeffaauulltt(self, key, default=None, /)
+     |      Insert key with a value of default if key is not in the dictionary.
+     |
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  uuppddaattee(...)
+     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
+     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
+     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+     |      In either case, this is followed by: for k in F:  D[k] = F[k]
+     |
+     |  vvaalluueess(self, /)
+     |      Return an object providing a view on the dict's values.
+     |
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from builtins.dict:
+     |
+     |  ____ccllaassss__ggeettiitteemm____(object, /)
+     |      See PEP 585
+     |
+     |  ffrroommkkeeyyss(iterable, value=None, /)
+     |      Create a new dictionary with keys from iterable and values set to value.
+     |
+     |  ----------------------------------------------------------------------
+     |  Static methods inherited from builtins.dict:
+     |
+     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
+     |      Create and return a new object.  See help(type) for accurate signature.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes inherited from builtins.dict:
+     |
+     |  ____hhaasshh____ = None
+
+    class IItteemmRReeccoorrdd(builtins.dict)
+     |  Normalized STAC item: unsigned metadata only, never signed URLs.
+     |
+     |  Method resolution order:
+     |      ItemRecord
+     |      builtins.dict
+     |      builtins.object
+     |
+     |  Data descriptors defined here:
+     |
+     |  ____ddiicctt____
+     |      dictionary for instance variables
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |
+     |  ____aannnnoottaattiioonnss____ = {'assets': dict[str, demeter.stac.schema.AssetRecord...
+     |
+     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'assets', 'bbox', 'collection', 'created...
+     |
+     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
+     |
+     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
+     |
+     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
+     |
+     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'assets', 'bbox', 'collection', 'create...
+     |
+     |  ____ttoottaall____ = True
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from builtins.dict:
+     |
+     |  ____ccoonnttaaiinnss____(self, key, /)
+     |      True if the dictionary has the specified key, else False.
+     |
+     |  ____ddeelliitteemm____(self, key, /)
+     |      Delete self[key].
+     |
+     |  ____eeqq____(self, value, /)
+     |      Return self==value.
+     |
+     |  ____ggee____(self, value, /)
+     |      Return self>=value.
+     |
+     |  ____ggeettaattttrriibbuuttee____(self, name, /)
+     |      Return getattr(self, name).
+     |
+     |  ____ggeettiitteemm____(self, key, /)
+     |      Return self[key].
+     |
+     |  ____ggtt____(self, value, /)
+     |      Return self>value.
+     |
+     |  ____iinniitt____(self, /, *args, **kwargs)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |
+     |  ____iioorr____(self, value, /)
+     |      Return self|=value.
+     |
+     |  ____iitteerr____(self, /)
+     |      Implement iter(self).
+     |
+     |  ____llee____(self, value, /)
+     |      Return self<=value.
+     |
+     |  ____lleenn____(self, /)
+     |      Return len(self).
+     |
+     |  ____lltt____(self, value, /)
+     |      Return self<value.
+     |
+     |  ____nnee____(self, value, /)
+     |      Return self!=value.
+     |
+     |  ____oorr____(self, value, /)
+     |      Return self|value.
+     |
+     |  ____rreepprr____(self, /)
+     |      Return repr(self).
+     |
+     |  ____rreevveerrsseedd____(self, /)
+     |      Return a reverse iterator over the dict keys.
+     |
+     |  ____rroorr____(self, value, /)
+     |      Return value|self.
+     |
+     |  ____sseettiitteemm____(self, key, value, /)
+     |      Set self[key] to value.
+     |
+     |  ____ssiizzeeooff____(self, /)
+     |      Return the size of the dict in memory, in bytes.
+     |
+     |  cclleeaarr(self, /)
+     |      Remove all items from the dict.
+     |
+     |  ccooppyy(self, /)
+     |      Return a shallow copy of the dict.
+     |
+     |  ggeett(self, key, default=None, /)
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  iitteemmss(self, /)
+     |      Return a set-like object providing a view on the dict's items.
+     |
+     |  kkeeyyss(self, /)
+     |      Return a set-like object providing a view on the dict's keys.
+     |
+     |  ppoopp(self, key, default=<unrepresentable>, /)
+     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
+     |
+     |      If the key is not found, return the default if given; otherwise,
+     |      raise a KeyError.
+     |
+     |  ppooppiitteemm(self, /)
+     |      Remove and return a (key, value) pair as a 2-tuple.
+     |
+     |      Pairs are returned in LIFO (last-in, first-out) order.
+     |      Raises KeyError if the dict is empty.
+     |
+     |  sseettddeeffaauulltt(self, key, default=None, /)
+     |      Insert key with a value of default if key is not in the dictionary.
+     |
+     |      Return the value for key if key is in the dictionary, else default.
+     |
+     |  uuppddaattee(...)
+     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
+     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
+     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+     |      In either case, this is followed by: for k in F:  D[k] = F[k]
+     |
+     |  vvaalluueess(self, /)
+     |      Return an object providing a view on the dict's values.
+     |
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from builtins.dict:
+     |
+     |  ____ccllaassss__ggeettiitteemm____(object, /)
+     |      See PEP 585
+     |
+     |  ffrroommkkeeyyss(iterable, value=None, /)
+     |      Create a new dictionary with keys from iterable and values set to value.
+     |
+     |  ----------------------------------------------------------------------
+     |  Static methods inherited from builtins.dict:
+     |
+     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
+     |      Create and return a new object.  See help(type) for accurate signature.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes inherited from builtins.dict:
+     |
+     |  ____hhaasshh____ = None
+
+FFUUNNCCTTIIOONNSS
+    llooaadd__eexxaammppllee__aaooii() -> dict
+        Return the fixed public polygon geometry for STAC intersects queries.
+
+    llooaadd__eexxaammppllee__ffeeaattuurree() -> dict
+        Load the packaged synthetic, public example AOI Feature.
+
+    ppaarrssee__ttiimmee(value: str) -> datetime.datetime
+        Parse an ISO8601 timestamp with a required timezone and normalize to UTC.
+
+    rreeaadd__mmaanniiffeesstt(path: pathlib._local.Path) -> dict
+        Read schema 1 and enforce the fixed public AOI and each configured route.
+
+    ssccrruubb(value: Any) -> Any
+        Recursively remove URL query strings and nonfinite values from output.
+
+    ttiimmeessttaammpp(value: datetime.datetime) -> str
+        Serialize an aware timestamp as UTC RFC3339.
+
+    uunnssiiggnneedd__uurrll(value: str) -> str
+        Remove URL user info, query credentials, and fragments before persistence.
+
+    uuttcc__nnooww() -> datetime.datetime
+        Return an aware UTC wall-clock timestamp.
+
+    wwrriittee__jjssoonn(value: Any, destination: pathlib._local.Path) -> None
+        Atomically write sanitized strict JSON; the parent directory must exist.
+
+DDAATTAA
+    OOPPTTIICCAALL = ('blue', 'green', 'red', 'nir', 'swir16', 'swir22')
+    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
+    UUTTCC = datetime.timezone.utc
+
+FFIILLEE
+    demeter/stac/schema.py
+

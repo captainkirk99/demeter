@@ -1,0 +1,37 @@
+Python Library Documentation: module demeter.stac.watch in demeter.stac
+
+NNAAMMEE
+    demeter.stac.watch - Restartable, explicitly experimental first-seen catalog polling.
+
+FFUUNNCCTTIIOONNSS
+    ooppeenn__ssttaattee(path: pathlib._local.Path, *, create: bool = False) -> sqlite3.Connection
+        Open schema-1 state, initializing only empty databases when requested.
+
+    ppoollll__oonnccee(state_path: pathlib._local.Path, *, now, lookback_days: int = 60) -> dict
+        Poll all routes and commit each completed result, preserving first-seen time.
+
+        Failed or capped queries cannot establish absence evidence. The first complete
+        query establishes a baseline; items seen before it remain left-censored.
+
+    wwaattcchh(
+        state_path: pathlib._local.Path,
+        *,
+        duration_hours: float,
+        interval_seconds: int,
+        lookback_days: int = 60,
+        clock=<function utc_now at 0x…>,
+        monotonic=<built-in function monotonic>,
+        sleep=<built-in function sleep>
+    ) -> int
+        Poll sequentially on scheduled slots; restart state without rewriting history.
+
+        Clock, monotonic timer, and sleeper can be injected in offline tests. Missed
+        slots are skipped, never queued. Ctrl-C preserves completed transactions.
+
+DDAATTAA
+    DDDDLL = '\nCREATE TABLE polls (\n id INTEGER PRIMARY KEY, p...time ON po...
+    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+
+FFIILLEE
+    demeter/stac/watch.py
+

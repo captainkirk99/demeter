@@ -33,7 +33,7 @@ Committed sources, all free/public:
 |---|---|---|
 | Microsoft Planetary Computer STAC | Sentinel-2 L2A, Landsat C2, MODIS | `https://planetarycomputer.microsoft.com/api/stac/v1` |
 | Earth Search (Element 84 / AWS) | Sentinel-2, Landsat mirror | `https://earth-search.aws.element84.com/v1` |
-| Copernicus Data Space Ecosystem | Sentinel-1 GRD/SAR, Sentinel-2 fallback | OData + STAC API, credentials required |
+| Copernicus Data Space Ecosystem | Sentinel-1 GRD/SAR (IW, VV+VH) | STAC API `stac.dataspace.copernicus.eu/v1`; anonymous catalog, free-account S3 credentials for pixels |
 
 The ingestion scheduler **[provisional: Python APScheduler jobs]** runs per-sensor queries for "scenes intersecting any registered field since last check." Each hit is queued for chipping and embedding.
 
@@ -104,4 +104,4 @@ Deferred to the sprint that owns each, per the roadmap:
 4. Email delivery provider (v0.6).
 5. Ad network and slot layout (v0.5/v0.6).
 6. GPU vs CPU inference cost model — Clay v1.5 ViT-L is heavy; whether to batch embeddings on a GPU worker or accept CPU latency is decided when the pipeline lands (v0.3).
-7. Copernicus Data Space credential/quota limits at scale (v0.2).
+7. Copernicus Data Space credential/quota limits at scale — partially answered in v0.2 sprint 2: free-account S3 credentials, documented limits 10 RPS / 60 RPM anonymous and 240 RPM authenticated; behavior at production scale still open (v0.9).

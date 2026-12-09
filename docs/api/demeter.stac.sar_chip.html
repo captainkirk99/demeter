@@ -1,0 +1,37 @@
+Python Library Documentation: module demeter.stac.sar_chip in demeter.stac
+
+NNAAMMEE
+    demeter.stac.sar_chip - Feasibility check: whether stacchip can produce chips from a Sentinel-1 GRD item.
+
+DDEESSCCRRIIPPTTIIOONN
+    The decision recorded by this experiment is empirical: "stacchip" only when
+    ``NoDataMaskChipIndexer`` builds an index for a real GRD item and ``Chipper``
+    reads a bounded chip window back successfully; anything else is evidence for
+    a separate SAR reader.
+
+FFUUNNCCTTIIOONNSS
+    iitteemm__ffrroomm__rreeccoorrdd(record: dict) -> pystac.item.Item
+        Reconstruct a pystac.Item from a normalized manifest item record.
+
+        Asset-level ``proj:*`` fields recorded at search time are restored to
+        ``extra_fields`` so stacchip's indexer can find shape/transform/CRS the
+        same way it would on the raw catalog item. Missing fields stay missing;
+        the indexer is then expected to fail and that failure is the evidence.
+
+    nneewweesstt__iiww__rreeccoorrdd(manifest: dict, item_id: str | None = None) -> dict
+        Select the newest IW GRD item record in a manifest, or a named one.
+
+    ss11__cchhiipp__cchheecckk(record: dict, *, chip_size: int = 256, max_chips: int = 4) -> dict
+        Attempt a stacchip index and bounded chip reads for one GRD item record.
+
+        Returns ``{indexer_ok, n_chips, chip_reads_ok, shape, dtype, errors[]}``.
+        Requires CDSE credentials for the chip reads; the index itself is metadata
+        only. The nodata mask is a placeholder zeros array: real GRD nodata masks
+        belong to the v0.7 SAR pipeline, not this feasibility check.
+
+DDAATTAA
+    SSAARR__PPRROOPPEERRTTIIEESS = ('sar:instrument_mode', 'sar:polarizations', 'sat:orb...
+
+FFIILLEE
+    demeter/stac/sar_chip.py
+

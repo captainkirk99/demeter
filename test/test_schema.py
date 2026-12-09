@@ -14,7 +14,7 @@ def test_aoi_and_pairs():
     aoi = load_example_aoi()
     assert aoi['type'] == 'Polygon'
     assert aoi['coordinates'][0][0] == [-97.51, 38.49]
-    assert len(PAIRS) == 6
+    assert len(PAIRS) == 7
     assert ('earth-search', 'sentinel-2-c1-l2a') in PAIRS
     assert ('earth-search', 'sentinel-2-l2a') not in PAIRS
 

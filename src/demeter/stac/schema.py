@@ -14,6 +14,7 @@ from urllib.parse import urlsplit, urlunsplit
 ROOTS = {
     'planetary-computer': 'https://planetarycomputer.microsoft.com/api/stac/v1',
     'earth-search': 'https://earth-search.aws.element84.com/v1',
+    'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu/v1',
 }
 OPTICAL = ('blue', 'green', 'red', 'nir', 'swir16', 'swir22')
 PAIRS = {
@@ -27,7 +28,11 @@ PAIRS = {
     **{(p, 'landsat-c2-l2'): {
         'bands': dict(zip(OPTICAL, ('blue', 'green', 'red', 'nir08', 'swir16', 'swir22'))),
         'quality': ['qa_pixel', 'qa_radsat'], 'probe': ['red', 'qa_pixel'],
-    } for p in ROOTS},
+    } for p in ('planetary-computer', 'earth-search')},
+    ('copernicus-dataspace', 'sentinel-1-grd'): {
+        'bands': {'vv': 'vv', 'vh': 'vh'}, 'quality': [], 'probe': ['vv', 'vh'],
+        'instrument_mode': 'IW',
+    },
     ('planetary-computer', 'modis-09A1-061'): {
         'bands': {f'band{i}': f'sur_refl_b0{i}' for i in range(1, 8)},
         'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year'],
@@ -42,6 +47,8 @@ PAIRS = {
 
 
 class AssetRecord(TypedDict):
+    """Normalized per-asset metadata persisted in a manifest item."""
+
     key: str
     href: str
     type: str | None
@@ -50,6 +57,8 @@ class AssetRecord(TypedDict):
 
 
 class ItemRecord(TypedDict):
+    """Normalized STAC item: unsigned metadata only, never signed URLs."""
+
     provider: str
     collection: str
     id: str
@@ -63,11 +72,18 @@ class ItemRecord(TypedDict):
     bbox: list | None
     geometry: dict | None
     license: str | None
+    published: str | None
+    instrument_mode: str | None
+    orbit_state: str | None
+    polarizations: list | None
+    product_type: str | None
     assets: dict[str, AssetRecord]
     missing_assets: list[str]
 
 
 class CatalogResult(TypedDict):
+    """Result of one provider/collection search: items plus status and errors."""
+
     provider: str
     collection: str
     status: str
@@ -155,7 +171,7 @@ def write_json(value: Any, destination: Path) -> None:
 
 
 def read_manifest(path: Path) -> dict:
-    """Read schema 1 and enforce the fixed public AOI and six unique routes."""
+    """Read schema 1 and enforce the fixed public AOI and each configured route."""
     if path.stat().st_size > 100_000_000:
         raise ValueError('Manifest exceeds the experiment size limit')
     manifest = json.loads(path.read_text())

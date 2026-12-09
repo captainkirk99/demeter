@@ -12,10 +12,11 @@ or token-signed at no cost; no credentials or paid tiers are used.
 |---|---|---|
 | Microsoft Planetary Computer | `https://planetarycomputer.microsoft.com/api/stac/v1` | Free. Asset URLs must be signed with a short-lived SAS token immediately before reading. |
 | Earth Search (Element 84) | `https://earth-search.aws.element84.com/v1` | Free, anonymous S3 (`AWS_NO_SIGN_REQUEST=YES`). Some collections sit in requester-pays buckets, which we do not pay for (see below). |
+| Copernicus Data Space Ecosystem | `https://stac.dataspace.copernicus.eu/v1` | Catalog search is anonymous. Pixel access requires a free registered account with S3 credentials (`CDSE_S3_ACCESS_KEY`/`CDSE_S3_SECRET_KEY`, endpoint `eodata.dataspace.copernicus.eu`). Rate limits per CDSE docs: 10 RPS / 60 RPM anonymous, 10 RPS / 240 RPM authenticated. |
 
 ## Products and routes
 
-Six provider/product routes are queried independently. Failure of one
+Seven provider/product routes are queried independently. Failure of one
 route never causes silent substitution of another.
 
 ### Sentinel-2 Level-2A (surface reflectance)
@@ -59,6 +60,30 @@ route never causes silent substitution of another.
   That gap matters for alerting latency and is a reason to keep polling
   both catalogs even though Earth Search pixels are unreachable.
 
+### Sentinel-1 GRD (SAR backscatter)
+
+- **Route:** `copernicus-dataspace / sentinel-1-grd`
+- **Content:** C-band SAR ground-range-detected products as COG GeoTIFFs.
+  We retain only IW (interferometric wide swath, the land/agriculture
+  mode) items via the `sar:instrument_mode` property. Platforms now
+  include Sentinel-1C and 1D in addition to 1A — no platform filter.
+- **Key assets:** per-polarization COGs keyed `vv` and `vh`
+  (`s3://eodata/...COG.SAFE/measurement/*.tiff`), uint16 amplitude,
+  nodata 0. Each asset also exposes an authenticated HTTPS alternate via
+  OData, which we do not use.
+- **Access:** catalog search is anonymous; raster reads need CDSE S3
+  credentials (env vars `CDSE_S3_ACCESS_KEY` / `CDSE_S3_SECRET_KEY`,
+  GDAL `AWS_S3_ENDPOINT=eodata.dataspace.copernicus.eu`,
+  `AWS_VIRTUAL_HOSTING=FALSE`). Without credentials the route reports
+  `access_blocked` / `missing_cdse_credentials`.
+- **Scaling:** values are raw uint16 amplitude — no dB or radiometric
+  conversion is performed by the spike.
+- **stacchip:** a dedicated Sentinel-1 indexer does not exist upstream
+  (open WIP PR since Apr 2024); feasibility is tested by running
+  `NoDataMaskChipIndexer` + `Chipper` on a real GRD item via
+  `demeter-stac s1-chip-check`. Decision evidence lands in
+  `artifacts/stac-spike/chipcheck.json`.
+
 ### MODIS Terra/Aqua reflectance (context, not per-pass observations)
 
 - **Routes:** `planetary-computer / modis-09A1-061`, `planetary-computer / modis-43A4-061`
@@ -100,5 +125,12 @@ projection metadata. Signed URLs are never persisted.
 - **Sentinel-2 usable coverage unproven:** sampled windows were
   all-nodata. Raster access works; whether the AOI falls inside the
   read scenes' data region needs further checking.
-- **Not yet covered (later versions):** Sentinel-1 SAR via Copernicus,
-  per-field clipping, Clay embeddings, change detection, and alerts.
+- **Sentinel-1 reads require a free CDSE account:** the catalog is
+  anonymous, but `s3://eodata` assets reject unsigned requests. The
+  route reports `access_blocked` until `CDSE_S3_ACCESS_KEY` /
+  `CDSE_S3_SECRET_KEY` are provided.
+- **CDSE STAC endpoint migration:** CDSE announced the current STAC API
+  will redirect to `stac.opensearch.dataspace.copernicus.eu/v1` in Q1
+  2027; the endpoint is kept configurable in one place.
+- **Not yet covered (later versions):** per-field clipping, Clay
+  embeddings, change detection, and alerts.

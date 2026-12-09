@@ -15,8 +15,11 @@ END = datetime(2026, 12, 1, tzinfo=UTC)
 
 
 def make_item(collection, item_id='one', platform='landsat-9'):
-    return pystac.Item(item_id, load_example_aoi(), [-97.51, 38.49, -97.49, 38.51], START,
+    item = pystac.Item(item_id, load_example_aoi(), [-97.51, 38.49, -97.49, 38.51], START,
                        {'platform': platform}, collection=collection)
+    if collection == 'sentinel-1-grd':
+        item.properties['sar:instrument_mode'] = 'IW'
+    return item
 
 
 def fake_client(monkeypatch, items):
@@ -79,7 +82,7 @@ def test_missing_collection_and_continue(monkeypatch):
 
     monkeypatch.setattr(catalog.Client, 'open', fail)
     results = catalog.search_all(start=START, end=END)
-    assert len(results) == 6
+    assert len(results) == len(PAIRS)
     assert all(r['status'] == 'unavailable' for r in results)
 
 
@@ -158,3 +161,35 @@ def test_redirect_rejected_before_following(monkeypatch):
     monkeypatch.setattr(io.session, 'request', lambda *a, **k: Response(302, {'Location': 'http://127.0.0.1/'}))
     with pytest.raises(ServiceError, match='redirect'):
         io.request('https://earth-search.aws.element84.com/v1')
+
+
+def sar_item(collection='sentinel-1-grd', item_id='s1', mode='IW', platform='sentinel-1c'):
+    item = make_item(collection, item_id, platform)
+    item.properties['sar:instrument_mode'] = mode
+    item.properties['sat:orbit_state'] = 'descending'
+    item.properties['sar:polarizations'] = ['VV', 'VH']
+    item.properties['product:type'] = f'{mode}_GRDH_1S'
+    item.properties['published'] = '2026-12-01T01:00:00Z'
+    return item
+
+
+def test_sentinel1_route_exists_and_iw_filtering(monkeypatch):
+    assert ('copernicus-dataspace', 'sentinel-1-grd') in PAIRS
+    fake_client(monkeypatch, [sar_item(item_id='iw'), sar_item(item_id='ew', mode='EW')])
+    result = catalog.query_catalog('copernicus-dataspace', 'sentinel-1-grd', start=START, end=END)
+    assert result['status'] == 'ok' and [i['id'] for i in result['items']] == ['iw']
+    item = result['items'][0]
+    assert item['instrument_mode'] == 'IW' and item['orbit_state'] == 'descending'
+    assert item['polarizations'] == ['VV', 'VH'] and item['product_type'] == 'IW_GRDH_1S'
+    assert item['published'] == '2026-12-01T01:00:00Z' and item['platform'] == 'sentinel-1c'
+
+
+def test_sentinel1_fallback_product_type_and_missing_properties(monkeypatch):
+    item = sar_item(item_id='fallback')
+    del item.properties['sar:instrument_mode']
+    assert catalog.is_iw_grd(item)
+    item.properties['product:type'] = 'EW_GRDM_1S'
+    assert not catalog.is_iw_grd(item)
+    fake_client(monkeypatch, [item])
+    result = catalog.query_catalog('copernicus-dataspace', 'sentinel-1-grd', start=START, end=END)
+    assert result['status'] == 'empty'

@@ -1,0 +1,348 @@
+Python Library Documentation: module demeter.stac.transport in demeter.stac
+
+NNAAMMEE
+    demeter.stac.transport - Anonymous HTTPS JSON transport with bounded retries and host validation.
+
+CCLLAASSSSEESS
+    builtins.RuntimeError(builtins.Exception)
+        ServiceError
+    pystac_client.stac_api_io.StacApiIO(pystac.stac_io.DefaultStacIO)
+        BoundedIO
+
+    class BBoouunnddeeddIIOO(pystac_client.stac_api_io.StacApiIO)
+     |  Use one anonymous session and three attempts per STAC or signing request.
+     |
+     |  Method resolution order:
+     |      BoundedIO
+     |      pystac_client.stac_api_io.StacApiIO
+     |      pystac.stac_io.DefaultStacIO
+     |      pystac.stac_io.StacIO
+     |      abc.ABC
+     |      builtins.object
+     |
+     |  Methods defined here:
+     |
+     |  ____iinniitt____(self)
+     |      Initialize class for API IO
+     |
+     |      Args:
+     |          headers : Optional dictionary of headers to include in all requests
+     |          conformance (DEPRECATED) : Optional list of `Conformance Classes
+     |              <https://github.com/radiantearth/stac-api-spec/blob/master/overview.md#conformance-classes>`__.
+     |
+     |              .. deprecated:: 0.7.0
+     |                  Conformance can be altered on the client class directly
+     |
+     |          parameters: Optional dictionary of query string parameters to
+     |            include in all requests.
+     |          request_modifier: Optional callable that can be used to modify Request
+     |            objects before they are sent. If provided, the callable receives a
+     |            `request.Request` and must either modify the object directly or return
+     |            a new / modified request instance.
+     |          timeout: Optional float or (float, float) tuple following the semantics
+     |            defined by `Requests
+     |            <https://requests.readthedocs.io/en/latest/api/#main-interface>`__.
+     |          max_retries: The number of times to retry requests. Set to ``None`` to
+     |            disable retries.
+     |
+     |      Return:
+     |          StacApiIO : StacApiIO instance
+     |
+     |  rreeaadd__tteexxtt(self, source, *args, **kwargs) -> str
+     |      Follow only trusted HTTPS links, never a local file named by metadata.
+     |
+     |  rreeqquueesstt(self, href, method=None, headers=None, parameters=None) -> str
+     |      Read JSON over GET/POST with bounded redirects, size, and retries.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |
+     |  ____aabbssttrraaccttmmeetthhooddss____ = frozenset()
+     |
+     |  ____aannnnoottaattiioonnss____ = {}
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from pystac_client.stac_api_io.StacApiIO:
+     |
+     |  ggeett__ppaaggeess(
+     |      self,
+     |      url: str,
+     |      method: str | None = None,
+     |      parameters: dict[str, typing.Any] | None = None
+     |  ) -> collections.abc.Iterator[dict[str, typing.Any]]
+     |      Iterator that yields dictionaries for each page at a STAC paging
+     |      endpoint, e.g., /collections, /search
+     |
+     |      Return:
+     |          Dict[str, Any] : JSON content from a single page
+     |
+     |  ssttaacc__oobbjjeecctt__ffrroomm__ddiicctt(
+     |      self,
+     |      d: dict[str, typing.Any],
+     |      href: str | os.PathLike[str] | None = None,
+     |      root: Optional[ForwardRef('Catalog_Type')] = None,
+     |      preserve_dict: bool = True
+     |  ) -> 'STACObject_Type'
+     |      Deserializes a :class:`~pystac.STACObject` sub-class instance from a
+     |      dictionary.
+     |
+     |      Args:
+     |          d : The dictionary to deserialize
+     |          href : Optional href to associate with the STAC object
+     |          root : Optional root :class:`~pystac.Catalog` to associate with the
+     |              STAC object.
+     |          preserve_dict: If ``False``, the dict parameter ``d`` may be modified
+     |              during this method call. Otherwise the dict is not mutated.
+     |              Defaults to ``True``, which results results in a deepcopy of the
+     |              parameter. Set to ``False`` when possible to avoid the performance
+     |              hit of a deepcopy.
+     |
+     |  uuppddaattee(
+     |      self,
+     |      headers: dict[str, str] | None = None,
+     |      parameters: dict[str, typing.Any] | None = None,
+     |      request_modifier: collections.abc.Callable[[requests.models.Request], requests.models.Request | None] | None = None,
+     |      timeout: Union[float, tuple[float, float], tuple[float, None], NoneType] = None
+     |  ) -> None
+     |      Updates this StacApi's headers, parameters, and/or request_modifer.
+     |
+     |      Args:
+     |          headers : Optional dictionary of headers to include in all requests
+     |          parameters: Optional dictionary of query string parameters to
+     |            include in all requests.
+     |          request_modifier: Optional callable that can be used to modify Request
+     |            objects before they are sent. If provided, the callable receives a
+     |            `request.Request` and must either modify the object directly or return
+     |            a new / modified request instance.
+     |          timeout: Optional float or (float, float) tuple following the semantics
+     |            defined by `Requests
+     |            <https://requests.readthedocs.io/en/latest/api/#main-interface>`__.
+     |
+     |  wwrriittee__tteexxtt__ttoo__hhrreeff(self, href: str, *args: Any, **kwargs: Any) -> None
+     |      Writes text to file using UTF-8 encoding.
+     |
+     |      This implementation uses :func:`open` and therefore can only write to the local
+     |      file system.
+     |
+     |      Args:
+     |
+     |          href : The path to which the file will be written.
+     |          txt : The string content to write to the file.
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from pystac.stac_io.DefaultStacIO:
+     |
+     |  rreeaadd__tteexxtt__ffrroomm__hhrreeff(self, href: 'str') -> 'str'
+     |      Reads file as a UTF-8 string.
+     |
+     |      If ``href`` has a "scheme" (e.g. if it starts with "https://") then this will
+     |      use :func:`urllib.request.urlopen` (or func:`urllib3.PoolManager().request`
+     |      if available) to open the file and read the contents; otherwise, :func:`open`
+     |      will be used to open a local file.
+     |
+     |      Args:
+     |
+     |          href : The URI of the file to open.
+     |
+     |  wwrriittee__tteexxtt(self, dest: 'HREF', txt: 'str', *_: 'Any', **__: 'Any') -> 'None'
+     |      A concrete implementation of :meth:`StacIO.write_text
+     |      <pystac.StacIO.write_text>`. Converts the ``dest`` argument to a string (if it
+     |      is not already) and delegates to
+     |      W:meth:`~pystac.stac_io.DefaultStacIO.write_text_to_href` for
+     |      opening and reading the file.
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from pystac.stac_io.StacIO:
+     |
+     |  jjssoonn__dduummppss(self, json_dict: 'dict[str, Any]', *args: 'Any', **kwargs: 'Any') -> 'str'
+     |      Method used internally by :class:`StacIO` instances to serialize a dictionary
+     |      to a JSON string.
+     |
+     |      This method may be overwritten in :class:`StacIO` subclasses to provide custom
+     |      serialization logic. The method accepts arbitrary keyword arguments. These are
+     |      not used by the default implementation, but may be used by subclass
+     |      implementations.
+     |
+     |      Args:
+     |
+     |          json_dict : The dictionary to serialize
+     |
+     |  jjssoonn__llooaaddss(self, txt: 'str', *args: 'Any', **kwargs: 'Any') -> 'dict[str, Any]'
+     |      Method used internally by :class:`StacIO` instances to deserialize a
+     |      dictionary from a JSON string.
+     |
+     |      This method may be overwritten in :class:`StacIO` subclasses to provide custom
+     |      deserialization logic. The method accepts arbitrary keyword arguments. These are
+     |      not used by the default implementation, but may be used by subclass
+     |      implementations.
+     |
+     |      Args:
+     |
+     |          txt : The JSON string to deserialize to a dictionary.
+     |
+     |  rreeaadd__jjssoonn(self, source: 'HREF', *args: 'Any', **kwargs: 'Any') -> 'dict[str, Any]'
+     |      Read a dict from the given source.
+     |
+     |      See :func:`StacIO.read_text <pystac.StacIO.read_text>` for usage of
+     |      str vs Link as a parameter.
+     |
+     |      Args:
+     |          source : The source from which to read.
+     |          *args : Additional positional arguments to be passed to
+     |              :meth:`StacIO.read_text`.
+     |          **kwargs : Additional keyword arguments to be passed to
+     |              :meth:`StacIO.read_text`.
+     |
+     |      Returns:
+     |          dict: A dict representation of the JSON contained in the file at the
+     |          given source.
+     |
+     |  rreeaadd__ssttaacc__oobbjjeecctt(
+     |      self,
+     |      source: 'HREF',
+     |      root: 'Catalog | None' = None,
+     |      *args: 'Any',
+     |      **kwargs: 'Any'
+     |  ) -> 'STACObject'
+     |      Read a STACObject from a JSON file at the given source.
+     |
+     |      See :func:`StacIO.read_text <pystac.StacIO.read_text>` for usage of
+     |      str vs Link as a parameter.
+     |
+     |      Args:
+     |          source : The source from which to read.
+     |          root : Optional root of the catalog for this object.
+     |              If provided, the root's resolved object cache can be used to search for
+     |              previously resolved instances of the STAC object.
+     |          *args : Additional positional arguments to be passed to
+     |              :meth:`StacIO.read_json`.
+     |          **kwargs : Additional keyword arguments to be passed to
+     |              :meth:`StacIO.read_json`.
+     |
+     |      Returns:
+     |          STACObject: The deserialized STACObject from the serialized JSON
+     |          contained in the file at the given uri.
+     |
+     |  ssaavvee__jjssoonn(
+     |      self,
+     |      dest: 'HREF',
+     |      json_dict: 'dict[str, Any]',
+     |      *args: 'Any',
+     |      **kwargs: 'Any'
+     |  ) -> 'None'
+     |      Write a dict to the given URI as JSON.
+     |
+     |      See :func:`StacIO.write_text <pystac.StacIO.write_text>` for usage of
+     |      str vs Link as a parameter.
+     |
+     |      Args:
+     |          dest : The destination file to write the text to.
+     |          json_dict : The JSON dict to write.
+     |          *args : Additional positional arguments to be passed to
+     |              :meth:`StacIO.json_dumps`.
+     |          **kwargs : Additional keyword arguments to be passed to
+     |              :meth:`StacIO.json_dumps`.
+     |
+     |  ----------------------------------------------------------------------
+     |  Class methods inherited from pystac.stac_io.StacIO:
+     |
+     |  ddeeffaauulltt() -> 'StacIO'
+     |
+     |  sseett__ddeeffaauulltt(stac_io_class: 'Callable[[], StacIO]') -> 'None'
+     |      Set the default StacIO instance to use.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors inherited from pystac.stac_io.StacIO:
+     |
+     |  ____ddiicctt____
+     |      dictionary for instance variables
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+
+    class SSeerrvviicceeEErrrroorr(builtins.RuntimeError)
+     |  ServiceError(code: str, *, status: int | None = None, transient: bool = False)
+     |
+     |  A safe diagnostic that contains neither remote response bodies nor URLs.
+     |
+     |  Method resolution order:
+     |      ServiceError
+     |      builtins.RuntimeError
+     |      builtins.Exception
+     |      builtins.BaseException
+     |      builtins.object
+     |
+     |  Methods defined here:
+     |
+     |  ____iinniitt____(self, code: str, *, status: int | None = None, transient: bool = False)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  ____wweeaakkrreeff____
+     |      list of weak references to the object
+     |
+     |  ----------------------------------------------------------------------
+     |  Static methods inherited from builtins.RuntimeError:
+     |
+     |  ____nneeww____(*args, **kwargs) class method of builtins.RuntimeError
+     |      Create and return a new object.  See help(type) for accurate signature.
+     |
+     |  ----------------------------------------------------------------------
+     |  Methods inherited from builtins.BaseException:
+     |
+     |  ____ggeettaattttrriibbuuttee____(self, name, /)
+     |      Return getattr(self, name).
+     |
+     |  ____rreedduuccee____(self, /)
+     |      Helper for pickle.
+     |
+     |  ____rreepprr____(self, /)
+     |      Return repr(self).
+     |
+     |  ____sseettssttaattee____(self, object, /)
+     |
+     |  ____ssttrr____(self, /)
+     |      Return str(self).
+     |
+     |  aadddd__nnoottee(self, object, /)
+     |      Exception.add_note(note) --
+     |      add a note to the exception
+     |
+     |  wwiitthh__ttrraacceebbaacckk(self, object, /)
+     |      Exception.with_traceback(tb) --
+     |      set self.__traceback__ to tb and return self.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors inherited from builtins.BaseException:
+     |
+     |  ____ccaauussee____
+     |      exception cause
+     |
+     |  ____ccoonntteexxtt____
+     |      exception context
+     |
+     |  ____ddiicctt____
+     |
+     |  ____ssuupppprreessss__ccoonntteexxtt____
+     |
+     |  ____ttrraacceebbaacckk____
+     |
+     |  aarrggss
+
+FFUUNNCCTTIIOONNSS
+    vvaalliiddaattee__aasssseett__uurrll(provider: str, url: str) -> None
+        Restrict remote raster access to known public storage namespaces.
+
+    vvaalliiddaattee__sseerrvviiccee__uurrll(url: str) -> None
+        Reject local, authenticated, and unrelated service links before following them.
+
+DDAATTAA
+    CCAATTAALLOOGG__HHOOSSTTSS = {'earth-search.aws.element84.com', 'planetarycomputer....
+    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
+    TTRRAANNSSIIEENNTT = {429, 500, 502, 503, 504}
+
+FFIILLEE
+    demeter/stac/transport.py
+

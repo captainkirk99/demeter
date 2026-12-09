@@ -11,6 +11,7 @@ from planetary_computer.sas import SASToken
 from rasterio.errors import RasterioIOError
 from rasterio.windows import Window
 
+from demeter.stac import cds
 from demeter.stac.schema import PAIRS, parse_time, scrub, timestamp, unsigned_url, utc_now
 from demeter.stac.transport import BoundedIO, ServiceError, validate_asset_url
 
@@ -39,7 +40,11 @@ def _sign(href: str) -> str:
 
 
 class _RedactLog(logging.Filter):
+    """Scrub URLs and exception details out of rasterio log records."""
+
     def filter(self, record):
+        """Replace the message with its scrubbed form and drop exception info."""
+        record.msg = scrub(record.getMessage())
         record.msg = scrub(record.getMessage())
         record.args = ()
         record.exc_info = None
@@ -60,8 +65,14 @@ def _safe_raster_logs():
             logger.removeFilter(redactor)
 
 
-def _read_window(href: str) -> dict:
-    with _safe_raster_logs(), rasterio.Env(**GDAL_OPTIONS), rasterio.open(href) as dataset:
+def _read_window(href: str, env: dict | None = None) -> dict:
+    """Read a centered band-1 window of at most 32 by 32 pixels.
+
+    ``env`` is merged over GDAL_OPTIONS so credentialed providers can supply
+    their own endpoint and keys without changing global state.
+    """
+    options = {**GDAL_OPTIONS, **(env or {})}
+    with _safe_raster_logs(), rasterio.Env(**options), rasterio.open(href) as dataset:
         width, height = min(32, dataset.width), min(32, dataset.height)
         if width < 1 or height < 1 or dataset.count < 1:
             raise ServiceError('empty_raster')
@@ -83,6 +94,10 @@ def _probe_one(provider: str, key: str, asset: dict) -> dict:
     result.update(asset_key=key, status='error', media_type=asset.get('type'))
     started = time.monotonic()
     try:
+        if provider == 'copernicus-dataspace' and not cds.credentials_available():
+            result.update(status='access_blocked', error_code='missing_cdse_credentials',
+                          error_message='CDSE S3 credentials are not configured; catalog access stays anonymous')
+            return result
         validate_asset_url(provider, asset['href'])
         href = unsigned_url(asset['href'])
         media = (asset.get('type') or '').lower()
@@ -92,7 +107,11 @@ def _probe_one(provider: str, key: str, asset: dict) -> dict:
         for attempt in range(3):
             try:
                 signed = _sign(href) if provider == 'planetary-computer' else href
-                result.update(_read_window(signed), status='readable')
+                if provider == 'copernicus-dataspace':
+                    with cds.s3_credentials():
+                        result.update(_read_window(signed, env=cds.s3_env()), status='readable')
+                else:
+                    result.update(_read_window(signed), status='readable')
                 bands = asset.get('raster:bands') or []
                 if bands:
                     for source, target in (('scale', 'scale'), ('offset', 'offset'), ('nodata', 'nodata')):

@@ -1,0 +1,4 @@
+python 3.13.9
+rasterio 1.4.3
+pystac-client 0.9.0
+stacchip 0.1.38

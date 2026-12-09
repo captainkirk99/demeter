@@ -30,7 +30,7 @@ def test_api_errors_are_sanitized_and_routes_continue(monkeypatch):
 
     monkeypatch.setattr(catalog.Client, 'open', fail)
     results = catalog.search_all(start=NOW - timedelta(days=1), end=NOW)
-    assert len(results) == 6 and all(not r['complete'] for r in results)
+    assert len(results) == len(PAIRS) and all(not r['complete'] for r in results)
     assert 'TEST_SECRET' not in json.dumps(results)
 
 

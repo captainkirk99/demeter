@@ -1,0 +1,19 @@
+Python Library Documentation: module demeter.stac.probe in demeter.stac
+
+NNAAMMEE
+    demeter.stac.probe - Read only tiny representative raster windows, with no paid-access fallback.
+
+FFUUNNCCTTIIOONNSS
+    pprroobbee__aasssseettss(manifest: dict) -> dict
+        Probe the newest complete reflectance/quality pair in every configured route.
+
+        A centered window tests access only, not field overlap, usable pixels, QA
+        interpretation, reflectance conversion, or model-ready chipping.
+
+DDAATTAA
+    GGDDAALL__OOPPTTIIOONNSS = {'AWS_NO_SIGN_REQUEST': 'YES', 'AWS_REGION': 'us-west-2...
+    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+
+FFIILLEE
+    demeter/stac/probe.py
+

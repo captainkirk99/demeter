@@ -7,6 +7,7 @@ import pystac
 from pystac_client import Client
 from pystac_client.exceptions import APIError
 
+from demeter.stac.cds import is_iw_grd
 from demeter.stac.schema import (
     PAIRS, ROOTS, CatalogResult, load_example_aoi, load_example_feature, parse_time,
     scrub, timestamp, unsigned_url, utc_now, write_json,
@@ -48,6 +49,11 @@ def normalize_item(provider: str, item: pystac.Item, *, observed_at: datetime,
            ('datetime', 'start_datetime', 'end_datetime', 'created', 'updated')},
         'observed_at': timestamp(observed_at), 'bbox': item.bbox, 'geometry': item.geometry,
         'license': props.get('license', metadata.get('license')),
+        'published': _time(props.get('published')),
+        'instrument_mode': props.get('sar:instrument_mode'),
+        'orbit_state': props.get('sat:orbit_state'),
+        'polarizations': props.get('sar:polarizations'),
+        'product_type': props.get('product:type'),
         'assets': assets, 'missing_assets': [key for key in required if key not in assets],
     })
 
@@ -84,8 +90,12 @@ def query_catalog(provider: str, collection: str, *, start, end, max_items: int 
             datetime=f'{start_text}/{end_text}', limit=100,
         )
         for count, item in enumerate(search.items(), 1):
-            platform = item.properties.get('platform')
-            if (collection != 'landsat-c2-l2' or platform in ('landsat-8', 'landsat-9')) and item.id not in seen:
+            keep = item.id not in seen
+            if collection == 'landsat-c2-l2':
+                keep = keep and item.properties.get('platform') in ('landsat-8', 'landsat-9')
+            elif collection == 'sentinel-1-grd':
+                keep = keep and is_iw_grd(item)
+            if keep:
                 if item.collection_id != collection:
                     raise ServiceError('unexpected_item_collection')
                 result['items'].append(normalize_item(provider, item, observed_at=utc_now(),
@@ -109,7 +119,7 @@ def query_catalog(provider: str, collection: str, *, start, end, max_items: int 
 
 
 def search_all(*, start, end) -> list[dict]:
-    """Search all six routes independently, retaining each success or failure."""
+    """Search all configured routes independently, retaining each success or failure."""
     return [query_catalog(provider, collection, start=start, end=end) for provider, collection in PAIRS]
 
 

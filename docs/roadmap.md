@@ -17,8 +17,11 @@ Plan: [docs/plan/v0.1-sprint1-basic-docs-and-project-goals.md](plan/v0.1-sprint1
 Plan: [docs/plan/v0.2-sprint1-stac-query-prototype.md](plan/v0.2-sprint1-stac-query-prototype.md)
 
 ### Sprint 2 - Copernicus Data Space Access
-- Credentials and quota check for Copernicus Data Space Ecosystem; pull a Sentinel-1 GRD scene.
-- Decide whether Sentinel-1 chips can be produced via stacchip or need a separate reader.
+- Add CDSE (`stac.dataspace.copernicus.eu/v1`) `sentinel-1-grd` as a seventh probe route: anonymous IW catalog search, free-account S3 credentials via `CDSE_S3_*` env vars, bounded VV/VH raster reads over `vsis3`, and documented quota/rate-limit evidence.
+- Empirically decide stacchip (`NoDataMaskChipIndexer` + chipper) vs a separate SAR reader by attempting a real GRD chip; record the outcome.
+- Complete pydoc docstrings across `src/demeter/`; commit generated `docs/api/` with an index of all modules and CLI commands; CI regenerates and fails on drift; README links to it.
+- Out of scope: Planetary Computer Sentinel-1/RTC alternatives, EW/SLC, terrain correction or dB conversion, Clay embeddings (v0.3), SAR pipeline and change detection (v0.7), production scheduling (v0.9).
+Plan: [docs/plan/v0.2-sprint2-copernicus-data-space-access.md](plan/v0.2-sprint2-copernicus-data-space-access.md)
 
 ## Version 0.3 - Clay Embedding Pipeline
 

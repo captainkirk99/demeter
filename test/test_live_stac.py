@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from demeter.stac.catalog import search_all, write_manifest
+from demeter.stac.cds import credentials_available
 from demeter.stac.probe import probe_assets
 from demeter.stac.schema import utc_now, write_json
 
@@ -27,6 +28,12 @@ def test_live_catalog_and_asset_routes():
             if (route['provider'], route['collection']) == ('earth-search', 'landsat-c2-l2'):
                 assert asset['status'] == 'access_blocked', asset
                 assert asset['error_code'] == 'anonymous_requester_pays', asset
+            elif (route['provider'], route['collection']) == ('copernicus-dataspace', 'sentinel-1-grd'):
+                if credentials_available():
+                    assert asset['status'] == 'readable', asset
+                else:
+                    assert asset['status'] == 'access_blocked', asset
+                    assert asset['error_code'] == 'missing_cdse_credentials', asset
             else:
                 assert asset['status'] == 'readable', asset
     assert any(r['collection'].startswith('sentinel-2') and all(a['status'] == 'readable' for a in r['assets'])
