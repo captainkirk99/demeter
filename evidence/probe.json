@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T20:25:02.361785Z",
+  "results": [
+    {
+      "provider": "planetary-computer",
+      "collection": "sentinel-2-l2a",
+      "item_id": "S2B_MSIL2A_20261207T172719_R012_T14SPH_20261207T193520",
+      "assets": [
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint16",
+          "crs": "EPSG:32614",
+          "transform": [
+            10.0,
+            0.0,
+            654740.0,
+            0.0,
+            -10.0,
+            4245280.0
+          ],
+          "nodata": 0,
+          "scale": 0.0001,
+          "offset": -0.1,
+          "masked_fraction": 1.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "B04",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 3.022
+        },
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint8",
+          "crs": "EPSG:32614",
+          "transform": [
+            20.0,
+            0.0,
+            654580.0,
+            0.0,
+            -20.0,
+            4245440.0
+          ],
+          "nodata": 0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "masked_fraction": 1.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "SCL",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.649
+        }
+      ],
+      "observation": {
+        "datetime": "2026-12-07T17:27:19.024000Z",
+        "start_datetime": null,
+        "end_datetime": null,
+        "platform": "sentinel-2b"
+      }
+    },
+    {
+      "provider": "earth-search",
+      "collection": "sentinel-2-c1-l2a",
+      "item_id": "S2B_T14SPH_20261207T173254_L2A",
+      "assets": [
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint16",
+          "crs": "EPSG:32614",
+          "transform": [
+            10.0,
+            0.0,
+            654740.0,
+            0.0,
+            -10.0,
+            4245280.0
+          ],
+          "nodata": 0,
+          "scale": 0.0001,
+          "offset": -0.1,
+          "masked_fraction": 1.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "red",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.071
+        },
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint8",
+          "crs": "EPSG:32614",
+          "transform": [
+            20.0,
+            0.0,
+            654580.0,
+            0.0,
+            -20.0,
+            4245440.0
+          ],
+          "nodata": 0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "masked_fraction": 1.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "scl",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 0.452
+        }
+      ],
+      "observation": {
+        "datetime": "2026-12-07T17:33:11.959000Z",
+        "start_datetime": null,
+        "end_datetime": null,
+        "platform": "sentinel-2b"
+      }
+    },
+    {
+      "provider": "planetary-computer",
+      "collection": "landsat-c2-l2",
+      "item_id": "LC09_L2SP_028033_20261122_02_T1",
+      "assets": [
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint16",
+          "crs": "EPSG:32614",
+          "transform": [
+            30.0,
+            0.0,
+            676305.0,
+            0.0,
+            -30.0,
+            4308045.0
+          ],
+          "nodata": 0,
+          "scale": 2.75e-05,
+          "offset": -0.2,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "red",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 2.598
+        },
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint16",
+          "crs": "EPSG:32614",
+          "transform": [
+            30.0,
+            0.0,
+            676305.0,
+            0.0,
+            -30.0,
+            4308045.0
+          ],
+          "nodata": 1,
+          "scale": 1.0,
+          "offset": 0.0,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "qa_pixel",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.608
+        }
+      ],
+      "observation": {
+        "datetime": "2026-11-22T17:06:54.530701Z",
+        "start_datetime": null,
+        "end_datetime": null,
+        "platform": "landsat-9"
+      }
+    },
+    {
+      "provider": "earth-search",
+      "collection": "landsat-c2-l2",
+      "item_id": "LC09_L2SP_028033_20261208_02_T1",
+      "assets": [
+        {
+          "shape": null,
+          "dtype": null,
+          "crs": null,
+          "transform": null,
+          "nodata": null,
+          "scale": null,
+          "offset": null,
+          "masked_fraction": null,
+          "error_code": "anonymous_requester_pays",
+          "error_message": "Requester-pays bucket rejects anonymous access; no paid fallback attempted",
+          "asset_key": "red",
+          "status": "access_blocked",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 0.502
+        },
+        {
+          "shape": null,
+          "dtype": null,
+          "crs": null,
+          "transform": null,
+          "nodata": null,
+          "scale": null,
+          "offset": null,
+          "masked_fraction": null,
+          "error_code": "anonymous_requester_pays",
+          "error_message": "Requester-pays bucket rejects anonymous access; no paid fallback attempted",
+          "asset_key": "qa_pixel",
+          "status": "access_blocked",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 0.162
+        }
+      ],
+      "observation": {
+        "datetime": "2026-12-08T17:07:00.545117Z",
+        "start_datetime": null,
+        "end_datetime": null,
+        "platform": "landsat-9"
+      }
+    },
+    {
+      "provider": "planetary-computer",
+      "collection": "modis-09A1-061",
+      "item_id": "MYD09A1.A2026329.h10v05.061.2026338183544",
+      "assets": [
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "int16",
+          "crs": "PROJCS[\"unnamed\",GEOGCS[\"Unknown datum based upon the custom spheroid\",DATUM[\"Not specified (based on custom spheroid)\",SPHEROID[\"Custom spheroid\",6371007.181,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            463.31271652749973,
+            0.0,
+            -8347041.90096444,
+            0.0,
+            -463.3127165279167,
+            3899239.8222979465
+          ],
+          "nodata": -28672.0,
+          "scale": 0.0001,
+          "offset": 0.0,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "sur_refl_b01",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 2.801
+        },
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint16",
+          "crs": "PROJCS[\"unnamed\",GEOGCS[\"Unknown datum based upon the custom spheroid\",DATUM[\"Not specified (based on custom spheroid)\",SPHEROID[\"Custom spheroid\",6371007.181,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            463.31271652749973,
+            0.0,
+            -8347041.90096444,
+            0.0,
+            -463.3127165279167,
+            3899239.8222979465
+          ],
+          "nodata": 65535.0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "sur_refl_state_500m",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.433
+        }
+      ],
+      "observation": {
+        "datetime": null,
+        "start_datetime": "2026-11-25T00:00:00Z",
+        "end_datetime": "2026-12-02T23:59:59Z",
+        "platform": "aqua"
+      }
+    },
+    {
+      "provider": "planetary-computer",
+      "collection": "modis-43A4-061",
+      "item_id": "MCD43A4.A2026334.h10v05.061.2026343032410",
+      "assets": [
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "int16",
+          "crs": "PROJCS[\"unnamed\",GEOGCS[\"Unknown datum based upon the custom spheroid\",DATUM[\"Not specified (based on custom spheroid)\",SPHEROID[\"Custom spheroid\",6371007.181,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            463.31271652749973,
+            0.0,
+            -8347041.90096444,
+            0.0,
+            -463.3127165279167,
+            3899239.8222979465
+          ],
+          "nodata": 32767.0,
+          "scale": 0.0001,
+          "offset": 0.0,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "Nadir_Reflectance_Band1",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.718
+        },
+        {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "uint8",
+          "crs": "PROJCS[\"unnamed\",GEOGCS[\"Unknown datum based upon the custom spheroid\",DATUM[\"Not specified (based on custom spheroid)\",SPHEROID[\"Custom spheroid\",6371007.181,0]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+          "transform": [
+            463.31271652749973,
+            0.0,
+            -8347041.90096444,
+            0.0,
+            -463.3127165279167,
+            3899239.8222979465
+          ],
+          "nodata": 255.0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "masked_fraction": 0.0,
+          "error_code": null,
+          "error_message": null,
+          "asset_key": "BRDF_Albedo_Band_Mandatory_Quality_Band1",
+          "status": "readable",
+          "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "elapsed_seconds": 1.393
+        }
+      ],
+      "observation": {
+        "datetime": "2026-11-30T00:00:00Z",
+        "start_datetime": "2026-11-22T00:00:00Z",
+        "end_datetime": "2026-12-07T23:59:59.999999Z",
+        "platform": "aqua,terra"
+      }
+    }
+  ]
+}

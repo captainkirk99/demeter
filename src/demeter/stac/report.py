@@ -65,6 +65,8 @@ def _timing(row, polls, composite):
     try:
         seen = parse_time(row['first_seen_at'])
         reference = metadata.get('end_datetime') if composite else metadata.get('datetime')
+        if reference is None:
+            raise ValueError('Missing observation time')
         acquired = parse_time(reference)
         if metadata.get('timing_anomaly') or acquired > seen:
             raise ValueError('Invalid observation time')
