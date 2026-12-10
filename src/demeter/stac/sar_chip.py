@@ -64,8 +64,12 @@ def s1_chip_check(record: dict, *, chip_size: int = 256, max_chips: int = 4) -> 
     try:
         from stacchip.chipper import Chipper
         from stacchip.indexer import NoDataMaskChipIndexer
+    except ModuleNotFoundError as exc:
+        result['errors'].append('stacchip_not_installed' if exc.name == 'stacchip'
+                                else 'stacchip_dependency_missing')
+        return result
     except ImportError:
-        result['errors'].append('stacchip_not_installed')
+        result['errors'].append('stacchip_dependency_incompatible')
         return result
     try:
         item = item_from_record(record)

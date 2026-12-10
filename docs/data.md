@@ -83,6 +83,15 @@ route never causes silent substitution of another.
   `NoDataMaskChipIndexer` + `Chipper` on a real GRD item via
   `demeter-stac s1-chip-check`. Decision evidence lands in
   `artifacts/stac-spike/chipcheck.json`.
+- **Verification (2026-12-10):** credentialed bounded VV and VH reads
+  succeeded. Stacchip 0.1.38 requires NumPy <2; the dev extra pins
+  PyArrow 19.0.1 because PyArrow 26.0.1 failed to import with NumPy
+  1.26.4 on Python 3.13. The chip check now imports successfully but
+  stops at the indexer's projection-extension assertion on the
+  reconstructed item. Normalized VV metadata contains shape but no
+  CRS or transform. This does not prove a separate reader is necessary:
+  raw-item extension preservation and GRD georeferencing still need
+  investigation before the chip-path decision can be finalized.
 
 ### MODIS Terra/Aqua reflectance (context, not per-pass observations)
 

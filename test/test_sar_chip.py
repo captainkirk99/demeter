@@ -105,6 +105,31 @@ def test_chip_check_success(monkeypatch):
     assert 'TESTKEY' not in json.dumps(result) and 'TESTSECRET' not in json.dumps(result)
 
 
+def test_stacchip_dependency_imports():
+    from stacchip.chipper import Chipper
+    from stacchip.indexer import NoDataMaskChipIndexer
+
+    assert callable(Chipper) and callable(NoDataMaskChipIndexer)
+
+
+@pytest.mark.parametrize('error,code', [
+    (ImportError('incompatible dependency'), 'stacchip_dependency_incompatible'),
+    (ModuleNotFoundError(name='stacchip'), 'stacchip_not_installed'),
+    (ModuleNotFoundError(name='pyarrow'), 'stacchip_dependency_missing'),
+])
+def test_chip_check_import_diagnostics(monkeypatch, error, code):
+    import builtins
+    original = builtins.__import__
+
+    def importing(name, *args, **kwargs):
+        if name.startswith('stacchip'):
+            raise error
+        return original(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, '__import__', importing)
+    assert sar_chip.s1_chip_check(record())['errors'] == [code]
+
+
 def test_chip_check_indexer_failure(monkeypatch):
     fake_stacchip(monkeypatch, indexer_ok=False)
     monkeypatch.setenv('CDSE_S3_ACCESS_KEY', 'TESTKEY')

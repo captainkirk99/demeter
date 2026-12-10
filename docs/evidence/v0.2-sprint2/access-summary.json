@@ -1,6 +1,13 @@
 {
   "generated_at": "2026-12-09T21:33:25.275024Z",
   "route": "copernicus-dataspace / sentinel-1-grd",
+  "credentialed_verification": {
+    "date": "2026-12-10",
+    "vv": "readable",
+    "vh": "readable",
+    "chip_check": "indexer:AssertionError",
+    "limitation": "Projection extension assertion on reconstructed item; chip path undecided"
+  },
   "mode": "anonymous (no CDSE_S3_* credentials set)",
   "catalog_status": "ok",
   "items_returned": 3,

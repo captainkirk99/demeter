@@ -45,7 +45,6 @@ class _RedactLog(logging.Filter):
     def filter(self, record):
         """Replace the message with its scrubbed form and drop exception info."""
         record.msg = scrub(record.getMessage())
-        record.msg = scrub(record.getMessage())
         record.args = ()
         record.exc_info = None
         return True

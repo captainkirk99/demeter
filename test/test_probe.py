@@ -128,7 +128,7 @@ def test_newest_complete_candidate_no_hdf_selection(monkeypatch):
 
 def test_raster_log_redaction(caplog):
     with probe._safe_raster_logs(), caplog.at_level(logging.ERROR, logger='rasterio._env'):
-        logging.getLogger('rasterio._env').error('Could not read https://example.org/a?sig=TEST_SECRET')
+        logging.getLogger('rasterio._env').error('Could not read %s', 'https://example.org/a?sig=TEST_SECRET')
     assert 'TEST_SECRET' not in caplog.text
 
 
