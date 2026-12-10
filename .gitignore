@@ -222,3 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 artifacts/stac-spike/
+artifacts/embedding/
+.venv-embedding/
+.venv-embedding312/
+*.ckpt

@@ -26,8 +26,12 @@ Plan: [docs/plan/v0.2-sprint2-copernicus-data-space-access.md](plan/v0.2-sprint2
 ## Version 0.3 - Clay Embedding Pipeline
 
 ### Sprint 1 - Chip-to-Embedding Path
-- Stand up Clay v1.5 (`clay-v1.5.ckpt`) on a dev machine; produce an embedding for one real Sentinel-2 chip via `ClayMAEModule`.
-- Establish GPU vs CPU inference cost model and pick the worker strategy.
+- Add an optional installable Clay v1.5 CLI for one usable Earth Search Sentinel-2 Collection 1 chip over the public example AOI.
+- Use bounded Rasterio reads, explicit ten-band preprocessing and quality checks, and one 1024-value CLS-token embedding with unsigned provenance.
+- Benchmark real-chip CPU and local RTX 3060 inference; record cost assumptions and select a provisional worker strategy without deploying infrastructure.
+- Preserve lightweight STAC installation and Python 3.12/3.13 offline CI; keep weights, imagery, and GPU/live checks out of PR tests.
+- Out of scope: unfinished v0.2 gates, durable storage (sprint 2), detection (v0.4), SAR (v0.7), and production workers (v0.9).
+Plan: [docs/plan/v0.3-sprint1-chip-to-embedding-path.md](plan/v0.3-sprint1-chip-to-embedding-path.md)
 
 ### Sprint 2 - Embedding Store
 - Define the per-field observation schema (timestamp, sensor, scene ID, embedding, quality flags).

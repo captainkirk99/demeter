@@ -1,0 +1,11 @@
+Clay Foundation Model metadata
+Copyright [2023] [Clay.foundation]
+Licensed under Apache-2.0; see CLAY-LICENSE.txt.
+
+Source: https://github.com/Clay-foundation/model
+Revision: f14e698f3c237cabf8d28dec669a362d66625381
+Original file: configs/metadata.yaml
+
+Modified by Edward Hartnett, Intelligent Data Design, Inc.:
+Reformatted the complete YAML mapping as JSON-compatible YAML for
+standard-library loading. Numerical values and band orders are unchanged.
