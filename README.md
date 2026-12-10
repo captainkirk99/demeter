@@ -23,7 +23,8 @@ What exists today:
   Landsat is requester-pays and therefore unused; Sentinel-1 pixels
   require a free Copernicus Data Space account).
 - Generated API documentation (pydoc) for all modules and CLI commands:
-  [docs/api/index.html](docs/api/index.html).
+  <https://captainkirk99.github.io/demeter/> (deployed to GitHub Pages on
+  every push to `main`; source in [docs/api/index.html](docs/api/index.html)).
 - A seven-day first-seen polling campaign is in progress; results land
   in `evidence/` and feed the v0.3 embedding work.
 
