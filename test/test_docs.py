@@ -34,6 +34,13 @@ def test_api_index_lists_modules_and_commands():
         assert command in text, command
 
 
+def test_readme_and_api_image():
+    assert (ROOT / 'README.md').read_text().startswith('![Demeter](docs/images/demeter.png)')
+    index = (ROOT / 'docs/api/index.html').read_text()
+    assert index.index('<img src="demeter.png"') < index.index('<h1>')
+    assert (ROOT / 'docs/api/demeter.png').read_bytes() == (ROOT / 'docs/images/demeter.png').read_bytes()
+
+
 def test_committed_evidence_and_fixtures_are_unsigned():
     for directory in ('docs/evidence/v0.2-sprint1', 'test/fixtures/stac'):
         for path in (ROOT / directory).glob('*.json'):
