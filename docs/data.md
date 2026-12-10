@@ -2,9 +2,31 @@
 
 Author: Edward Hartnett, Intelligent Data Design, Inc.
 
-This document describes the satellite data Demeter can obtain for free,
-as verified by the v0.2 sprint 1 STAC prototype. All access is anonymous
-or token-signed at no cost; no credentials or paid tiers are used.
+This document describes satellite access investigated by the v0.2 STAC
+prototype. The access findings below were collected over the historical
+Kansas example, not the current California experiment. Planetary Computer
+uses short-lived signing; CDSE pixels require a free account's S3 credentials.
+No paid-access fallback is enabled.
+
+## Current example area (2026-12-10)
+
+The packaged query AOI is now an approximate, hand-drawn California Central
+Valley corridor covering much of the Sacramento and San Joaquin valleys,
+from the northern Sacramento Valley to south of Bakersfield. See
+[the GeoJSON](../src/demeter/stac/data/central-valley-example.geojson).
+Bounds are 122.45°W–118.75°W and 35.0°N–40.2°N. This is not an official
+valley boundary, private field, or crop-ground-truth dataset. The old Kansas
+GeoJSON is retained solely for historical reference; the loader does not use it.
+
+No live Central Valley coverage, pixel quality, or model output is yet verified.
+The large query polygon does not request whole-region imagery: probes remain
+bounded windows, and the draft embedding path reads one 256×256 chip near
+120.60°W, 37.54°N. Use shorter date ranges if the 5000-item catalog cap is reached;
+truncated results are not complete searches. Existing Kansas manifests are
+rejected by the current manifest reader. New polling databases store the AOI;
+untagged or different-AOI databases cannot be resumed for polling. Start a new
+state file for California. Historical Kansas state/evidence remains unchanged
+and reportable, and does not count toward California campaign coverage.
 
 ## Catalogs
 

@@ -16,7 +16,15 @@ validated end-to-end embedding pipeline, change detection, or alerting.
 
 - `demeter-stac` (`src/demeter/stac/`) queries seven provider/product
   STAC routes, reads bounded raster windows, and runs a restartable
-  SQLite first-seen timing campaign over a fixed public Kansas polygon.
+  SQLite first-seen timing campaign over a fixed public polygon covering
+  much of California's Central Valley (Sacramento and San Joaquin valleys).
+  The approximate, hand-drawn corridor runs from 35.0°N to 40.2°N;
+  it is not an official valley boundary or a private field boundary.
+  Its coordinates are in
+  [central-valley-example.geojson](src/demeter/stac/data/central-valley-example.geojson).
+  Queries find intersecting scenes; probes still read only bounded
+  windows, not imagery for the entire valley. Short query windows may be
+  needed to stay below the existing 5000-item safety cap.
 - Credentialed Sentinel-1 VV/VH bounded reads passed on 2026-12-10
   using a free Copernicus Data Space account. The other expected-readable
   routes also passed their access probes. Earth Search Landsat remains
@@ -25,9 +33,9 @@ validated end-to-end embedding pipeline, change detection, or alerting.
 - Existing generated STAC API documentation is available at
   <https://captainkirk99.github.io/demeter/> (source:
   [docs/api/index.html](docs/api/index.html)). It does not yet cover the
-  new embedding modules; the local pydoc freshness check currently fails
-  on `demeter.html`. Recursive module/CLI discovery and regeneration
-  remain part of the sprint work.
+  new embedding modules. The existing STAC pydoc pages were regenerated
+  for the AOI change and pass the local freshness check; recursive
+  embedding-module/CLI discovery remains part of the sprint work.
 
 ### Embedding work in progress
 
@@ -38,15 +46,20 @@ validated end-to-end embedding pipeline, change detection, or alerting.
 - New source under `src/demeter/embedding/` includes the optical chip
   reader and drafts of the frozen model adapter, `demeter-embed` CLI,
   and CPU/CUDA benchmark harness. These are not yet an accepted pipeline.
-- A live read produced a usable ten-band chip over the public example:
+- Before the AOI change, a live read produced a usable ten-band chip
+  over the **old Kansas example**, not California:
   `S2C_T14SPH_20261109T171526_L2A`, acquired
   `2026-11-09T17:23:09.670Z`. It passed the spike's SCL 4/5/6 policy with
   100% jointly valid pixels. Fifteen newer candidates were rejected for
   raster-read failures or insufficient quality; there was no provider
   substitution. Unsigned provenance is local at
   `artifacts/embedding/chip-provenance.json`; pixels were not persisted.
-  This proves this reader's quality gate passed, not that the chip's
-  radiometry has been validated against Clay training inputs.
+  This proves this reader's quality gate passed in Kansas, not that the
+  chip's radiometry has been validated against Clay training inputs.
+  No live California chip or model result has yet been verified. The
+  draft embedding reader now takes one 256×256 chip near the new
+  polygon's area centroid (approximately 120.60°W, 37.54°N), not a
+  tiled or aggregated representation of the whole Central Valley.
 - Optional ML packaging and a hash-locked dependency file have been
   drafted, but **do not install the current embedding extra or
   `requirements-embedding.lock` yet**. An OSV audit found published
@@ -71,22 +84,54 @@ validated end-to-end embedding pipeline, change detection, or alerting.
   still finds 19 complete polls spanning about 4.5 hours per original
   route, not the required seven days at ≥90% completeness. No CDSE polls
   are present; the seven-day gate applies to the original six routes.
-  Saved state can be resumed with `watch`.
+  These are historical **Kansas** observations. Keep that database for
+  historical reports; do not append California polls. New polling
+  databases record their AOI, and `watch` refuses to resume an untagged
+  or different-AOI database. Start a new Central Valley campaign/state
+  file; its seven-day coverage must be measured independently.
 - **v0.2 SAR chip path:** `s1-chip-check` imports after the PyArrow
   compatibility pin, but the reconstructed item still fails stacchip's
   projection-extension assertion. The stacchip-versus-separate-reader
   decision is not settled. Raw GRD amplitude is not Clay-ready RTC data.
-- **Latest local tests:** 103 offline tests passed on Python 3.13,
-  three optional-ML tests skipped, and one live test deselected; pytest
-  reported 180 warnings. Skipped ML tests do not establish model
-  compatibility. Five chip-reader tests pass, and the existing STAC
-  tests remain passing. Pydoc freshness is currently failing as noted
-  above; packaging, installed-wheel checks, embedding CI, and the full
+- **Latest local tests after the AOI change:** 107 offline tests passed
+  on Python 3.13, three optional-ML tests skipped, and one live test
+  deselected; pytest reported 180 warnings. Skipped ML tests do not
+  establish model compatibility. Five chip-reader tests pass, and the
+  existing STAC tests remain passing. STAC pydoc freshness passes;
+  full sprint packaging/installed-wheel checks, embedding CI, and the
   CPU/GPU acceptance gates remain unfinished.
-- Existing CI explicitly selects Python 3.12 and 3.13 for STAC tests;
-  live STAC checks are manually dispatched. The new embedding CI and
-  documentation integration have not yet been added. No commit or
-  push has been made for the in-progress sprint.
+- CI explicitly selects Python 3.13 only for STAC tests; Python 3.12
+  remains allowed by package metadata but is not tested in CI.
+  Live STAC checks are manually dispatched. The new embedding CI and
+  documentation integration have not yet been added. The AOI/table
+  update does not complete those remaining sprint tasks.
+
+## Data sources and software milestones
+
+The versions below are roadmap targets, **not released capabilities**.
+“Fetch” means catalog search and bounded access probing, not complete
+regional downloads or model-ready observations. Current access findings
+come from the earlier Kansas experiment unless stated otherwise; they
+have not been revalidated over the Central Valley. “Use” means model or
+context processing, not validated alerts. No end-to-end Clay inference
+has passed yet. See [the roadmap](docs/roadmap.md) and
+[data details](docs/data.md) for scope and access qualifications.
+
+| Data source / provider | Product / collection | Fetch milestone | Current pixel access | Planned use milestone |
+|---|---|---|---|---|
+| Earth Search v1 (Element 84 / AWS) | Sentinel-2 L2A Collection 1: `sentinel-2-c1-l2a` | v0.2 sprint 1: catalog + bounded probes implemented | Anonymous HTTPS; Kansas chip read passed; California not yet verified | v0.3 sprint 1: single-chip Clay embedding (partial); v0.4: optical change-detection baseline |
+| Microsoft Planetary Computer | Sentinel-2 L2A: `sentinel-2-l2a` | v0.2 sprint 1: catalog + bounded probes implemented | Short-lived SAS signing; bounded reads passed | Alternate embedding provider is unscheduled; v0.3 sprint 1 uses Earth Search only |
+| Microsoft Planetary Computer | Landsat 8/9 C2 L2: `landsat-c2-l2` | v0.2 sprint 1: catalog + bounded probes implemented | SAS-signed bounded reads passed | Committed by v1.0; Landsat embedding implementation has no assigned sprint yet; reassess during v0.8 multi-sensor planning |
+| Earth Search v1 (Element 84 / AWS) | Landsat 8/9 C2 L2: `landsat-c2-l2` | v0.2 sprint 1: catalog implemented; pixel probe reports blocked | Requester-pays rejects anonymous reads; no paid fallback | Catalog freshness comparison only today; pixel/model use through this mirror is unscheduled and blocked under the free-only policy |
+| Copernicus Data Space Ecosystem | Sentinel-1 IW GRD, VV/VH: `sentinel-1-grd` | v0.2 sprint 2: catalog + credentialed bounded probes implemented; chip-path decision unfinished | Anonymous catalog; free-account S3 credentials for pixels; VV/VH reads passed | v0.7 sprint 1: calibrated SAR chip/Clay path; v0.7 sprint 2: optical/SAR fusion; raw GRD amplitude is not Clay-ready RTC data |
+| Microsoft Planetary Computer | MODIS MOD09A1: `modis-09A1-061` | v0.2 sprint 1: catalog + bounded probes implemented | SAS-signed reads passed; 8-day reflectance composite | v0.8 sprint 2: evaluate/use for context and gap-filling; not a daily per-pass observation |
+| Microsoft Planetary Computer | MODIS MCD43A4: `modis-43A4-061` | v0.2 sprint 1: catalog + bounded probes implemented | SAS-signed reads passed; daily-produced NBAR with a 16-day retrieval window | v0.8 sprint 2: evaluate/use for context and gap-filling; not a single daily pass |
+| No provider committed | Sentinel-3/4/5/6, NISAR, SWOT | No committed version | Not implemented or verified by Demeter | Evaluated later; outside the committed v1.0 ingestion scope |
+
+All committed sensors ultimately feed the v1.0 product, but v0.9 owns
+production ingestion hardening. Public catalog metadata does not imply
+free pixel access, complete geographic coverage, or permission for every
+redistribution use. No paid imagery fallback is enabled.
 
 ## Usage
 
@@ -96,8 +141,8 @@ Requires Python 3.12–3.13.
 pip install -e .
 demeter-stac search --start <ISO> --end <ISO> --output manifest.json
 demeter-stac probe --input manifest.json --output probe.json
-demeter-stac watch --state state.sqlite --duration-hours 168 --interval-seconds 900
-demeter-stac report --state state.sqlite --output latency.json
+demeter-stac watch --state central-valley-state.sqlite --duration-hours 168 --interval-seconds 900
+demeter-stac report --state central-valley-state.sqlite --output latency.json
 demeter-stac s1-chip-check --input manifest.json --output chipcheck.json
 ```
 

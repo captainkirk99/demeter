@@ -1,4 +1,4 @@
-"""Optional Clay v1.5 single-chip inference for the public Kansas example.
+"""Optional Clay v1.5 single-chip inference for the public California Central Valley example.
 
 Install the embedding extra separately from the stacchip dev environment.
 No model or imagery is downloaded by importing this package.

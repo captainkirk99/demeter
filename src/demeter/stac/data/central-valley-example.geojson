@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "id": "central-valley-public-example",
+  "properties": {
+    "name": "California Central Valley public example area",
+    "provenance": "Hand-drawn approximate corridor covering much of the Sacramento and San Joaquin valleys, from the northern Sacramento Valley to south of Bakersfield; not an official valley boundary, registered account field, or crop ground truth",
+    "crs": "EPSG:4326"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [-122.45, 40.2],
+      [-122.25, 39.1],
+      [-121.7, 38.1],
+      [-120.45, 36.9],
+      [-119.5, 35.0],
+      [-118.75, 35.35],
+      [-119.4, 36.9],
+      [-121.0, 38.6],
+      [-122.05, 40.2],
+      [-122.45, 40.2]
+    ]]
+  }
+}

@@ -141,14 +141,30 @@ def scrub(value: Any) -> Any:
 
 def load_example_feature() -> dict:
     """Load the packaged synthetic, public example AOI Feature."""
-    feature = json.loads(files('demeter.stac').joinpath('data/kansas-example.geojson').read_text())
+    feature = json.loads(files('demeter.stac').joinpath('data/central-valley-example.geojson').read_text())
     geometry = feature['geometry']
     ring = geometry['coordinates'][0]
-    if feature['type'] != 'Feature' or geometry['type'] != 'Polygon' or len(ring) != 5 or ring[0] != ring[-1]:
+    if feature['type'] != 'Feature' or geometry['type'] != 'Polygon' or len(ring) < 4 or ring[0] != ring[-1]:
         raise ValueError('Invalid packaged example AOI')
     if any(not (-180 <= x <= 180 and -90 <= y <= 90) for x, y in ring):
         raise ValueError('Example AOI is outside geographic bounds')
     return feature
+
+
+def load_example_center() -> tuple[float, float]:
+    """Return the longitude/latitude area centroid of the public example polygon.
+
+    This planar geographic centroid selects one demonstration chip, not a
+    geodesic regional aggregate or a promise of complete imagery coverage.
+    """
+    ring = load_example_aoi()['coordinates'][0]
+    edges = [(x1, y1, x2, y2, x1 * y2 - x2 * y1)
+             for (x1, y1), (x2, y2) in zip(ring, ring[1:])]
+    area = sum(edge[4] for edge in edges)
+    if abs(area) < 1e-12:
+        raise ValueError('Example AOI has zero area')
+    return tuple(sum((edge[i] + edge[i + 2]) * edge[4] for edge in edges) / (3 * area)
+                 for i in (0, 1))
 
 
 def load_example_aoi() -> dict:

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from demeter.stac.catalog import query_catalog
-from demeter.stac.schema import PAIRS, scrub, timestamp, utc_now
+from demeter.stac.schema import PAIRS, load_example_feature, scrub, timestamp, utc_now
 
 DDL = """
 CREATE TABLE polls (
@@ -24,11 +24,16 @@ CREATE TABLE items (
  PRIMARY KEY(provider, collection, item_id)
 );
 CREATE INDEX poll_route_time ON polls(provider, collection, started_at);
+CREATE TABLE experiment (aoi_json TEXT NOT NULL);
 """
 
 
 def open_state(path: Path, *, create: bool = False) -> sqlite3.Connection:
-    """Open schema-1 state, initializing only empty databases when requested."""
+    """Open schema-1 state; require matching AOI identity before polling writes.
+
+    New states bind their public AOI. Untagged historical states remain readable
+    for reports but cannot be resumed under a different query experiment.
+    """
     if not create and not path.is_file():
         raise ValueError('Polling state does not exist')
     db = sqlite3.connect(path, timeout=10)
@@ -36,10 +41,18 @@ def open_state(path: Path, *, create: bool = False) -> sqlite3.Connection:
     version = db.execute('PRAGMA user_version').fetchone()[0]
     if version == 0 and create and not db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
         db.executescript(DDL + '\nPRAGMA user_version=1;')
+        with db:
+            db.execute('INSERT INTO experiment VALUES(?)', (json.dumps(load_example_feature()),))
         version = 1
     if version != 1:
         db.close()
         raise ValueError('Unsupported polling state schema')
+    if create:
+        tagged = db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='experiment'").fetchone()
+        records = db.execute('SELECT aoi_json FROM experiment').fetchall() if tagged else []
+        if len(records) != 1 or json.loads(records[0]['aoi_json']) != load_example_feature():
+            db.close()
+            raise ValueError('Polling state AOI is unknown or different; use a new state file')
     return db
 
 

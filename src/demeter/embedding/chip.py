@@ -6,7 +6,7 @@ from datetime import datetime
 from urllib.parse import urlsplit
 
 from demeter.embedding import CONDITIONING, PREPROCESSING_VERSION, sensor_metadata
-from demeter.stac.schema import ROOTS, load_example_aoi, parse_time, timestamp
+from demeter.stac.schema import ROOTS, load_example_aoi, load_example_center, load_example_feature, parse_time, timestamp
 from demeter.stac.transport import BoundedIO, ServiceError, validate_asset_url
 
 COLLECTION = 'sentinel-2-c1-l2a'
@@ -149,8 +149,7 @@ def _read_chip(item):
         with _open_raster(assets['blue'][0]) as blue:
             _validate_grid(blue, 10)
             crs = blue.crs
-            ring = load_example_aoi()['coordinates'][0][:-1]
-            lon, lat = (sum(p[i] for p in ring) / len(ring) for i in (0, 1))
+            lon, lat = load_example_center()
             xs, ys = project('EPSG:4326', crs, [lon], [lat])
             row, col = blue.index(xs[0], ys[0])
             target = blue.window_transform(Window(col - 128, row - 128, 256, 256))
@@ -177,7 +176,7 @@ def _read_chip(item):
             'provider': 'earth-search', 'collection': COLLECTION, 'item_id': item['id'],
             'platform': item['properties'].get('platform'), 'acquisition_time': acquired,
             'processing_baseline': item['properties'].get('s2:processing_baseline'),
-            'aoi': 'kansas-public-example', 'center': [longitudes[0], latitudes[0]],
+            'aoi': load_example_feature()['id'], 'center': [longitudes[0], latitudes[0]],
             'crs': crs.to_string(), 'transform': list(target)[:6], 'shape': [10, 256, 256],
             'gsd': 10, 'band_order': list(BANDS),
             'radiometry': {key: assets[key][1] for key in (*BANDS, 'scl')},

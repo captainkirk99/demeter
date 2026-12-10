@@ -22,8 +22,8 @@ def scene(tmp_path, monkeypatch, *, offset=-0.1, scl=4):
         path = tmp_path / f'{key}.tif'
         pixels = np.full((size, size), scl if key == 'scl' else 3000, dtype='uint16')
         with rasterio.open(path, 'w', driver='GTiff', width=size, height=size, count=1,
-                           dtype='uint16', crs='EPSG:32614',
-                           transform=from_origin(627700, 4265900, resolution, resolution), nodata=0) as ds:
+                           dtype='uint16', crs='EPSG:32610',
+                           transform=from_origin(709000, 4160000, resolution, resolution), nodata=0) as ds:
             ds.write(pixels, 1)
         href = f'https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/{key}.tif'
         paths[href] = path
@@ -43,6 +43,8 @@ def test_real_windows_radiometry_and_order(tmp_path, monkeypatch):
     np.testing.assert_allclose(result['pixels'][0], (2000 - 1105) / 1809, rtol=1e-6)
     assert result['provenance']['band_order'][6:8] == ['nir', 'nir08']
     assert result['provenance']['platform'] == 'sentinel-2c'
+    assert result['provenance']['aoi'] == 'central-valley-public-example'
+    assert result['provenance']['center'] == pytest.approx([-120.6013, 37.5356], abs=0.001)
 
 
 def test_quality_rejection_and_missing_metadata(tmp_path, monkeypatch):

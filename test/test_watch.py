@@ -113,6 +113,23 @@ def test_per_provider_identity_and_modis_intervals(monkeypatch, tmp_path):
     assert modis['items'][0]['upper_lag_seconds'] == 86401
 
 
+def test_polling_refuses_unbound_or_different_aoi_state(monkeypatch, tmp_path):
+    state = tmp_path / 'state.sqlite'
+    install_query(monkeypatch)
+    watch.poll_once(state, now=NOW)
+    with sqlite3.connect(state) as db:
+        db.execute("UPDATE experiment SET aoi_json='{}'")
+        before = db.execute('SELECT COUNT(*) FROM polls').fetchone()[0]
+    with pytest.raises(ValueError, match='AOI'):
+        watch.poll_once(state, now=NOW)
+    with sqlite3.connect(state) as db:
+        assert db.execute('SELECT COUNT(*) FROM polls').fetchone()[0] == before
+        db.execute('DROP TABLE experiment')
+    assert build_report(state)['results']
+    with pytest.raises(ValueError, match='AOI'):
+        watch.poll_once(state, now=NOW)
+
+
 def test_schema_validation_and_missing_state(tmp_path):
     with pytest.raises(ValueError, match='does not exist'):
         build_report(tmp_path / 'missing.sqlite')

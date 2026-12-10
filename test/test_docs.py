@@ -34,6 +34,18 @@ def test_api_index_lists_modules_and_commands():
         assert command in text, command
 
 
+def test_readme_data_source_milestones():
+    from demeter.stac.schema import PAIRS
+    text = (ROOT / 'README.md').read_text()
+    assert '| Fetch milestone |' in text
+    assert '| Planned use milestone |' in text
+    for _, collection in PAIRS:
+        assert f'`{collection}`' in text
+    assert 'central-valley-example.geojson' in text
+    assert 'Kansas' in text
+    assert 'not released capabilities' in text
+
+
 def test_readme_and_api_image():
     assert (ROOT / 'README.md').read_text().startswith('![Demeter](docs/images/demeter.png)')
     index = (ROOT / 'docs/api/index.html').read_text()

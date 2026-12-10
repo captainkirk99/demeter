@@ -39,6 +39,17 @@ def test_bad_input_paths_and_bounds(tmp_path):
     assert cli.main(['report', '--state', str(tmp_path / 'missing'), '--output', str(tmp_path / 'out')]) == 2
 
 
+def test_manifest_rejects_legacy_kansas_aoi(tmp_path):
+    from importlib.resources import files
+    path = tmp_path / 'manifest.json'
+    write_manifest(results(), path)
+    manifest = json.loads(path.read_text())
+    manifest['aoi'] = json.loads(files('demeter.stac').joinpath('data/kansas-example.geojson').read_text())
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='AOI'):
+        read_manifest(path)
+
+
 def test_manifest_rejects_wrong_aoi_and_duplicate_pairs(tmp_path):
     path = tmp_path / 'manifest.json'
     write_manifest(results(), path)

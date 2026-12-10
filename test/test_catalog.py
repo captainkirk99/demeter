@@ -15,7 +15,7 @@ END = datetime(2026, 12, 1, tzinfo=UTC)
 
 
 def make_item(collection, item_id='one', platform='landsat-9'):
-    item = pystac.Item(item_id, load_example_aoi(), [-97.51, 38.49, -97.49, 38.51], START,
+    item = pystac.Item(item_id, load_example_aoi(), [-122.45, 35.0, -118.75, 40.2], START,
                        {'platform': platform}, collection=collection)
     if collection == 'sentinel-1-grd':
         item.properties['sar:instrument_mode'] = 'IW'

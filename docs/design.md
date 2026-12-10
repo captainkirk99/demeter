@@ -35,6 +35,17 @@ Committed sources, all free/public:
 | Earth Search (Element 84 / AWS) | Sentinel-2, Landsat mirror | `https://earth-search.aws.element84.com/v1` |
 | Copernicus Data Space Ecosystem | Sentinel-1 GRD/SAR (IW, VV+VH) | STAC API `stac.dataspace.copernicus.eu/v1`; anonymous catalog, free-account S3 credentials for pixels |
 
+The current experimental CLIs use the packaged, approximate California Central Valley
+polygon in `src/demeter/stac/data/central-valley-example.geojson`, spanning much of
+the Sacramento and San Joaquin valleys. It replaces the earlier Kansas example;
+old measurements remain Kansas evidence, not California verification. Searches
+cover intersecting scenes, not whole-valley raster downloads. Embedding currently
+selects only one small chip near the polygon's planar area centroid. New polling
+state records its AOI; untagged or different-AOI state cannot receive new polls.
+Historical states remain readable for reports, and old Kansas manifests must be
+regenerated for the new AOI. The seven-day timing experiment must restart in a
+new Central Valley state file without modifying the historical database.
+
 The ingestion scheduler **[provisional: Python APScheduler jobs]** runs per-sensor queries for "scenes intersecting any registered field since last check." Each hit is queued for chipping and embedding.
 
 Near-real-time expectations:

@@ -5,7 +5,10 @@ NNAAMMEE
 
 FFUUNNCCTTIIOONNSS
     ooppeenn__ssttaattee(path: pathlib._local.Path, *, create: bool = False) -> sqlite3.Connection
-        Open schema-1 state, initializing only empty databases when requested.
+        Open schema-1 state; require matching AOI identity before polling writes.
+
+        New states bind their public AOI. Untagged historical states remain readable
+        for reports but cannot be resumed under a different query experiment.
 
     ppoollll__oonnccee(state_path: pathlib._local.Path, *, now, lookback_days: int = 60) -> dict
         Poll all routes and commit each completed result, preserving first-seen time.
@@ -29,7 +32,7 @@ FFUUNNCCTTIIOONNSS
         slots are skipped, never queued. Ctrl-C preserves completed transactions.
 
 DDAATTAA
-    DDDDLL = '\nCREATE TABLE polls (\n id INTEGER PRIMARY KEY, p...time ON po...
+    DDDDLL = '\nCREATE TABLE polls (\n id INTEGER PRIMARY KEY, p...REATE TABL...
     PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
 
 FFIILLEE
