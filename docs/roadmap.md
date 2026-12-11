@@ -155,8 +155,11 @@ footprint explicit: associating a context chip with a field does not make its
 CLS vector a field-only average. Field-level sampling and aggregation require
 an explicit method rather than an assumption hidden in storage.
 
-- Define the per-field observation schema (timestamp, sensor, scene ID, embedding, quality flags).
-- Pick storage: Postgres + pgvector vs binary column; write migration and a small ingest/query test harness.
+- Add a stdlib-only `demeter.store` SQLite package: versioned migration runner, minimal `fields` table seeded with the public AOI, and an `observations` table carrying full chip provenance, quality flags, contract identifiers, and the 1024-d vector as a float32 blob.
+- Unique key `(field_id, platform, item_id, preprocessing_version)`; identical re-ingest is a no-op, conflicting content is rejected, never upserted.
+- New `demeter-store` CLI (`init`, `ingest`, `list`); extends pydoc discovery to all subpackages; no new dependencies, CI services, or Postgres/pgvector (deferred to v0.5/v0.9 reconsideration).
+- Out of scope: vector search, field registry/accounts (v0.5), baselines and detection (v0.4), non-Sentinel-2 ingest (v0.7/v0.8), backfill of disposable sprint-1 outputs, production durability (v0.9).
+Plan: [docs/plan/v0.3-sprint2-embedding-store.md](plan/v0.3-sprint2-embedding-store.md)
 
 ## Version 0.4 - Change Detection Baseline (Crop Health, Flood, Fire)
 
