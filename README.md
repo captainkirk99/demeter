@@ -5,12 +5,13 @@ Using Clay Earth Foundation Model to look at crop health, flooding, and fire.
 
 Demeter is a free, ad-supported web service: a farmer draws their field on a map and receives an email when public satellite imagery (Sentinel-1/2, Landsat, MODIS) shows a change in crop health, flooding, or fire. See [docs/prfaq.md](docs/prfaq.md), [docs/prd.md](docs/prd.md), [docs/design.md](docs/design.md), and [docs/roadmap.md](docs/roadmap.md).
 
-## Current state (2026-12-10)
+## Current state (2026-12-11)
 
-**v0.3 sprint 1 is partially implemented; v0.2 still has unfinished
-acceptance work.** Package metadata is now `0.3.0.dev0`, not a release
-or a claim of sprint completion. There is no web service, field registry,
-validated end-to-end embedding pipeline, change detection, or alerting.
+**v0.3 sprint 2 storage is implemented; v0.3 sprint 1 is partially
+implemented; v0.2 still has unfinished acceptance work.** Package
+metadata is now `0.3.0.dev0`, not a release or a claim of sprint
+completion. There is no web service, field registry, validated
+end-to-end embedding pipeline, change detection, or alerting.
 
 ### Working ingestion tools
 
@@ -30,19 +31,33 @@ validated end-to-end embedding pipeline, change detection, or alerting.
   routes also passed their access probes. Earth Search Landsat remains
   requester-pays blocked; there is no paid fallback. These probes prove
   transport/decoding, not model readiness. See [docs/data.md](docs/data.md).
-- Existing generated STAC API documentation is available at
+- Generated API documentation is available at
   <https://captainkirk99.github.io/demeter/> (source:
-  [docs/api/index.html](docs/api/index.html)). It does not yet cover the
-  new embedding modules. The existing STAC pydoc pages were regenerated
-  for the AOI change and pass the local freshness check; recursive
-  embedding-module/CLI discovery remains part of the sprint work.
+  [docs/api/index.html](docs/api/index.html)). It now covers all
+  `demeter.stac`, `demeter.embedding`, and `demeter.store` modules and
+  all three CLIs; the drift check regenerates and compares pages in CI.
+
+### Observation store (v0.3 sprint 2)
+
+- `demeter-store` (`src/demeter/store/`) is a stdlib-only SQLite store
+  for usable `demeter-embed` run records: a versioned schema, one seeded
+  public-AOI field, and `observations` carrying full chip provenance,
+  quality flags, contract identifiers, and the 1024-d vector as a
+  float32 blob. Re-ingesting an identical record is a verified no-op;
+  conflicting content under the same key is rejected. See
+  [docs/storage.md](docs/storage.md) and the
+  [sprint plan](docs/plan/v0.3-sprint2-embedding-store.md).
+- Postgres/pgvector, vector similarity search, accounts, and multi-field
+  storage are deliberately not included; they are revisited with the
+  v0.5 field registry or v0.9 scale evidence.
 
 ### Embedding work in progress
 
 - The accepted [v0.3 sprint 1 plan](docs/plan/v0.3-sprint1-chip-to-embedding-path.md)
   specifies Earth Search Sentinel-2 Collection 1, bounded Rasterio reads,
   ten aligned bands, a 256×256 chip at 10 m, and a single 1024-value
-  Clay v1.5 CLS-token embedding. Storage and detection remain later work.
+  Clay v1.5 CLS-token embedding. Detection remains later work; the
+  observation store is now implemented (see above).
 - New source under `src/demeter/embedding/` includes the optical chip
   reader and drafts of the frozen model adapter, `demeter-embed` CLI,
   and CPU/CUDA benchmark harness. These are not yet an accepted pipeline.
@@ -93,13 +108,13 @@ validated end-to-end embedding pipeline, change detection, or alerting.
   compatibility pin, but the reconstructed item still fails stacchip's
   projection-extension assertion. The stacchip-versus-separate-reader
   decision is not settled. Raw GRD amplitude is not Clay-ready RTC data.
-- **Latest local tests after the AOI change:** 107 offline tests passed
-  on Python 3.13, three optional-ML tests skipped, and one live test
-  deselected; pytest reported 180 warnings. Skipped ML tests do not
-  establish model compatibility. Five chip-reader tests pass, and the
-  existing STAC tests remain passing. STAC pydoc freshness passes;
-  full sprint packaging/installed-wheel checks, embedding CI, and the
-  CPU/GPU acceptance gates remain unfinished.
+- **Latest local tests:** 121 offline tests passed on Python 3.13,
+  three optional-ML tests skipped, and one live test deselected.
+  Skipped ML tests do not establish model compatibility. The new store
+  suite passes alongside the existing STAC and chip-reader tests. Pydoc
+  freshness passes across all subpackages; full sprint
+  packaging/installed-wheel checks, embedding CI, and the CPU/GPU
+  acceptance gates remain unfinished.
 - CI explicitly selects Python 3.13 only for STAC tests; Python 3.12
   remains allowed by package metadata but is not tested in CI.
   Live STAC checks are manually dispatched. The new embedding CI and
@@ -144,6 +159,9 @@ demeter-stac probe --input manifest.json --output probe.json
 demeter-stac watch --state central-valley-state.sqlite --duration-hours 168 --interval-seconds 900
 demeter-stac report --state central-valley-state.sqlite --output latency.json
 demeter-stac s1-chip-check --input manifest.json --output chipcheck.json
+demeter-store init --db observations.sqlite
+demeter-store ingest --db observations.sqlite artifacts/embedding/cpu.json
+demeter-store list --db observations.sqlite --json
 ```
 
 Sentinel-1 pixel reads need a free Copernicus Data Space account: export

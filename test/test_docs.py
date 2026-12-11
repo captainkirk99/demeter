@@ -25,12 +25,16 @@ def test_api_index_lists_modules_and_commands():
     index = ROOT / 'docs/api/index.html'
     assert index.exists(), 'docs/api/index.html missing; run tools/build_pydoc.py'
     text = index.read_text()
-    for module in sorted((ROOT / 'src/demeter/stac').glob('*.py')):
-        if module.stem == '__init__':
+    for package in sorted((ROOT / 'src/demeter').iterdir()):
+        if not package.is_dir() or not (package / '__init__.py').is_file():
             continue
-        name = f'demeter.stac.{module.stem}'
-        assert name in text, name
-    for command in ('search', 'probe', 'watch', 'report', 's1-chip-check'):
+        for module in sorted(package.glob('*.py')):
+            if module.stem == '__init__':
+                continue
+            name = f'demeter.{package.name}.{module.stem}'
+            assert name in text, name
+    for command in ('search', 'probe', 'watch', 'report', 's1-chip-check',
+                    'run', 'benchmark', 'init', 'ingest', 'list', 'show'):
         assert command in text, command
 
 

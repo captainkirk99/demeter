@@ -25,15 +25,28 @@ CLISEP = "add_parser\\('([^']+)'(?:,\\s*help='([^']*)')?"
 def modules() -> list[str]:
     """Return every importable demeter module name, source tree first."""
     sys.path.insert(0, str(ROOT / 'src'))
-    package = sorted((ROOT / 'src/demeter/stac').glob('*.py'))
-    return ['demeter', 'demeter.stac'] + [
-        f'demeter.stac.{p.stem}' for p in package if p.stem != '__init__']
+    names = ['demeter']
+    for package in sorted((ROOT / 'src/demeter').iterdir()):
+        if not package.is_dir() or not (package / '__init__.py').is_file():
+            continue
+        names.append(f'demeter.{package.name}')
+        names.extend(f'demeter.{package.name}.{p.stem}'
+                     for p in sorted(package.glob('*.py')) if p.stem != '__init__')
+    return names
 
 
-def cli_commands() -> list[tuple[str, str]]:
-    """Return (name, help) for each demeter-stac subcommand in cli.py."""
-    text = (ROOT / 'src/demeter/stac/cli.py').read_text()
-    return [(name, help or '') for name, help in re.findall(CLISEP, text)]
+def cli_commands() -> list[tuple[str, str, str]]:
+    """Return (cli, name, help) for each subcommand of every demeter cli.py."""
+    commands = []
+    for package in sorted((ROOT / 'src/demeter').iterdir()):
+        cli = package / 'cli.py'
+        if not cli.is_file():
+            continue
+        script = {'stac': 'demeter-stac', 'embedding': 'demeter-embed',
+                  'store': 'demeter-store'}.get(package.name, f'demeter-{package.name}')
+        for name, help in re.findall(CLISEP, cli.read_text()):
+            commands.append((script, name, help or ''))
+    return commands
 
 
 def render(name: str) -> str:
@@ -51,8 +64,8 @@ def index_html(rendered: dict[str, str]) -> str:
         summary = summary[0] if summary else '(undocumented)'
         rows.append(f'<tr><td><a href="{name}.html">{name}</a></td><td>{escape(summary)}</td></tr>')
     commands = ''.join(
-        f'<tr><td><tt>demeter-stac {escape(name)}</tt></td><td>{escape(help)}</td></tr>'
-        for name, help in cli_commands())
+        f'<tr><td><tt>{escape(script)} {escape(name)}</tt></td><td>{escape(help)}</td></tr>'
+        for script, name, help in cli_commands())
     return ('<!DOCTYPE html><html><head><meta charset="utf-8">'
             '<title>Demeter API documentation</title></head><body>'
             '<img src="demeter.png" alt="Demeter" style="max-width:100%;height:auto">'

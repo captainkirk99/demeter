@@ -1,0 +1,28 @@
+Python Library Documentation: module demeter.embedding.benchmark in demeter.embedding
+
+NNAAMMEE
+    demeter.embedding.benchmark - Isolated CPU/CUDA encoder benchmarks; repeated chips are throughput inputs only.
+
+FFUUNNCCTTIIOONNSS
+    bbeenncchhmmaarrkk__cchhiipp(
+        chip: dict,
+        checkpoint: pathlib._local.Path,
+        *,
+        cpu_hourly_usd: float,
+        gpu_hourly_usd: float
+    ) -> dict
+        Benchmark a single public chip in fresh sequential CPU and CUDA processes.
+
+        No imagery is persisted: spawn IPC transfers only the bounded public array.
+        Both batch-1 devices and numeric comparisons must pass for a worker decision.
+        GPU batch-4/8 OOMs are evidence, not batch-1 success substitutes.
+
+    ssuummmmaarriizzee__ttiimmiinnggss(samples: list[float], *, batch_size: int, hourly_usd: float) -> dict
+        Report nearest-rank p95, median throughput and warm cost per 1000 chips.
+
+    wwoorrkkeerr__ddeecciissiioonn(cpu: dict, gpu: list[dict], *, numeric_passed: bool) -> dict
+        Apply the accepted throughput/cost rule to successful, numerically valid runs.
+
+FFIILLEE
+    demeter/embedding/benchmark.py
+

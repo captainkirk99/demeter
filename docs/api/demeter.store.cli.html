@@ -1,0 +1,20 @@
+Python Library Documentation: module demeter.store.cli in demeter.store
+
+NNAAMMEE
+    demeter.store.cli - demeter-store: initialize, ingest, and list stored embedding observations.
+
+DDEESSCCRRIIPPTTIIOONN
+    Usage: demeter-store init --db PATH; demeter-store ingest --db PATH FILE...;
+    demeter-store list --db PATH [--field ID] [--start UTC] [--end UTC] [--json].
+    The store never uses the network; unsigned local JSON files only.
+
+FFUUNNCCTTIIOONNSS
+    mmaaiinn(argv: list[str] | None = None) -> int
+        Run init/ingest/list/show; return 0 success, 1 failure, 2 bad input.
+
+    ppaarrsseerr() -> argparse.ArgumentParser
+        Build the import-safe store CLI parser.
+
+FFIILLEE
+    demeter/store/cli.py
+

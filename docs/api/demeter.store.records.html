@@ -1,0 +1,53 @@
+Python Library Documentation: module demeter.store.records in demeter.store
+
+NNAAMMEE
+    demeter.store.records - Validation, ingest, and chronological queries for embedding observations.
+
+FFUUNNCCTTIIOONNSS
+    ddeeccooddee__eemmbbeeddddiinngg(blob: bytes) -> list[float]
+        Unpack a stored little-endian float32 embedding blob.
+
+    eennccooddee__eemmbbeeddddiinngg(values) -> bytes
+        Pack exactly 1024 finite float32 values as little-endian bytes.
+
+    ggeett__eemmbbeeddddiinngg(conn: sqlite3.Connection, observation_id: int) -> list[float]
+        Decode the stored vector for one observation; missing ids fail.
+
+    iinnggeesstt__rreeccoorrdd(conn: sqlite3.Connection, record: dict, *, field_id: str) -> dict
+        Insert one validated observation; identical re-ingest is a no-op.
+
+        The uniqueness key is (field_id, platform, item_id, preprocessing_version).
+        A conflicting record under the same key is rejected, never upserted.
+
+    lliisstt__oobbsseerrvvaattiioonnss(
+        conn: sqlite3.Connection,
+        *,
+        field_id: str,
+        start=None,
+        end=None,
+        preprocessing_version: str | None = None
+    ) -> list[dict]
+        Return chronological observation metadata without embedding blobs.
+
+    rreeccoorrdd__sshhaa225566(record: dict) -> str
+        Hash the canonical JSON form of an ingested record for conflict checks.
+
+    sseennssoorr__ffoorr(collection: str) -> str
+        Map a STAC collection to a stored sensor label; unknown collections fail.
+
+    vvaalliiddaattee__rreeccoorrdd(record: dict) -> dict
+        Validate a schema-1 successful embedding output into column values.
+
+        Only ``status == 'ok'`` run records become observations; new preprocessing
+        or conditioning contracts need a new ingest path, not silent acceptance.
+
+DDAATTAA
+    CCOOLLLLEECCTTIIOONN__SSEENNSSOORRSS = {'sentinel-2-c1-l2a': 'sentinel-2'}
+    EEMMBBEEDDDDIINNGG__DDIIMMEENNSSIIOONN = 1024
+    EEXXPPEECCTTEEDD__CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
+    EEXXPPEECCTTEEDD__PPRREEPPRROOCCEESSSSIINNGG = 's2-c1-clay15-v1'
+    LLIISSTT__CCOOLLUUMMNNSS = ('observation_id', 'field_id', 'acquisition_time', 'pla...
+
+FFIILLEE
+    demeter/store/records.py
+

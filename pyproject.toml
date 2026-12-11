@@ -30,6 +30,7 @@ embedding-test = ["pytest==8.4.2", "build==1.3.0", "setuptools==80.9.0"]
 [project.scripts]
 demeter-stac = "demeter.stac.cli:main"
 demeter-embed = "demeter.embedding.cli:main"
+demeter-store = "demeter.store.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

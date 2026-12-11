@@ -1,0 +1,24 @@
+Python Library Documentation: module demeter.embedding.cli in demeter.embedding
+
+NNAAMMEE
+    demeter.embedding.cli - demeter-embed: run a public Sentinel-2 chip or benchmark CPU and CUDA.
+
+DDEESSCCRRIIPPTTIIOONN
+    Usage: demeter-embed run --start UTC --end UTC --checkpoint FILE --device cpu|cuda
+    --output JSON; demeter-embed benchmark additionally requires --cpu-hourly-usd
+    and --gpu-hourly-usd. Checkpoints and imagery are never downloaded implicitly.
+
+FFUUNNCCTTIIOONNSS
+    mmaaiinn(argv: list[str] | None = None) -> int
+        Write strict unsigned JSON; exit 0 success, 1 operation failure, 2 bad input.
+
+    ppaarrsseerr() -> argparse.ArgumentParser
+        Build an import-safe CLI parser without importing optional ML packages.
+
+DDAATTAA
+    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
+    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
+
+FFIILLEE
+    demeter/embedding/cli.py
+

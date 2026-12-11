@@ -1,0 +1,19 @@
+Python Library Documentation: package demeter.store in demeter
+
+NNAAMMEE
+    demeter.store - Durable observation storage for embedding results, stdlib SQLite only.
+
+DDEESSCCRRIIPPTTIIOONN
+    The store persists usable ``demeter-embed run`` schema-1 records as versioned
+    observation rows so later time-series work can recover acquisition time,
+    sensor, scene identity, preprocessing contract, and quality evidence. It is
+    experiment storage, not a vector index, field registry, or alert state.
+
+PPAACCKKAAGGEE  CCOONNTTEENNTTSS
+    cli
+    db
+    records
+
+FFIILLEE
+    demeter/store/__init__.py
+

@@ -1,0 +1,44 @@
+Python Library Documentation: module demeter.embedding.model in demeter.embedding
+
+NNAAMMEE
+    demeter.embedding.model - Checksum-gated, frozen Clay encoder adapter with no automatic downloads.
+
+FFUUNNCCTTIIOONNSS
+    bbuuiilldd__ddaattaaccuubbee(chip: dict, *, device: str) -> dict
+        Build float32 encoder inputs; wavelengths use micrometres, gsd metres.
+
+        Time and location conditioning are deliberately omitted as zero [B,4]
+        tensors; the real acquisition and center remain in output provenance.
+
+    ccoommppaarree__vveeccttoorrss(first, second, *, same_device: bool = False) -> dict
+        Check finite CLS vectors using numeric tolerances and cosine similarity.
+
+    eemmbbeedd__cchhiipp(encoder: object, datacube: dict)
+        Return the unnormalized CLS-token embedding as float32 NumPy [B,1024].
+
+    eennccooddeerr__ttookkeennss(encoder: object, datacube: dict)
+        Run frozen float32 inference and validate the full 256-pixel token layout.
+
+    eennvviirroonnmmeenntt() -> dict
+        Return selected dependency versions and resource hashes, never env vars.
+
+    llooaadd__eennccooddeerr(checkpoint: pathlib._local.Path, *, device: str) -> object
+        Strictly restore the trusted v1.5 checkpoint and return only its encoder.
+
+        Teacher construction is serialized and temporarily forced offline; its
+        weights must still restore strictly. Only the verified checkpoint may use
+        Lightning's trusted-pickle path. No installed upstream files are modified.
+
+    rreeqquuiirree__eemmbbeeddddiinngg() -> None
+        Fail actionably before networking when the optional ML install is absent.
+
+    vveerriiffyy__cchheecckkppooiinntt(checkpoint: pathlib._local.Path) -> dict
+        Hash a local file before deserialization; reject any unrecognized artifact.
+
+DDAATTAA
+    CCHHEECCKKPPOOIINNTT__SSHHAA225566 = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604...
+    UUPPSSTTRREEAAMM__RREEVVIISSIIOONN = 'f14e698f3c237cabf8d28dec669a362d66625381'
+
+FFIILLEE
+    demeter/embedding/model.py
+

@@ -1,0 +1,34 @@
+Python Library Documentation: package demeter.embedding in demeter
+
+NNAAMMEE
+    demeter.embedding - Optional Clay v1.5 single-chip inference for the public California Central Valley example.
+
+DDEESSCCRRIIPPTTIIOONN
+    Install the embedding extra separately from the stacchip dev environment.
+    No model or imagery is downloaded by importing this package.
+
+PPAACCKKAAGGEE  CCOONNTTEENNTTSS
+    benchmark
+    chip
+    cli
+    model
+
+FFUUNNCCTTIIOONNSS
+    mmeettaaddaattaa__bbyytteess() -> bytes
+        Return the packaged upstream metadata, reformatted as JSON-compatible YAML.
+
+    mmeettaaddaattaa__sshhaa225566() -> str
+        Return the SHA-256 of the installed metadata resource.
+
+    sseennssoorr__mmeettaaddaattaa() -> dict
+        Return the pinned Sentinel-2 band order and DN-scale training statistics.
+
+DDAATTAA
+    CCHHEECCKKPPOOIINNTT__SSHHAA225566 = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604...
+    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
+    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
+    UUPPSSTTRREEAAMM__RREEVVIISSIIOONN = 'f14e698f3c237cabf8d28dec669a362d66625381'
+
+FFIILLEE
+    demeter/embedding/__init__.py
+

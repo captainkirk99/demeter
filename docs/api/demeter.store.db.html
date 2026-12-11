@@ -1,0 +1,29 @@
+Python Library Documentation: module demeter.store.db in demeter.store
+
+NNAAMMEE
+    demeter.store.db - SQLite schema, versioned migrations, and the seeded public field.
+
+FFUUNNCCTTIIOONNSS
+    mmiiggrraattee(conn: sqlite3.Connection) -> None
+        Apply pending schema migrations; idempotent and transactional.
+
+    ooppeenn__ssttoorree(path: pathlib._local.Path, *, create: bool = False) -> sqlite3.Connection
+        Open a migrated observation store; create only when explicitly asked.
+
+        Mirrors watch.open_state conventions: missing databases are refused unless
+        ``create``, and a newer schema version is an error, never a downgrade.
+
+    sseeeedd__ppuubblliicc__ffiieelldd(conn: sqlite3.Connection) -> str
+        Insert the packaged public AOI as a field row; return its field_id.
+
+        The stored footprint records where context chips are centered, not a
+        polygon-masked field aggregate. Field-level sampling and aggregation
+        remain explicit later work.
+
+DDAATTAA
+    MMIIGGRRAATTIIOONNSS = ['\nCREATE TABLE fields (\n  field_id TEXT PRIMARY K...im...
+    SSCCHHEEMMAA__VVEERRSSIIOONN = 1
+
+FFIILLEE
+    demeter/store/db.py
+

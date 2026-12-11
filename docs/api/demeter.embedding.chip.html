@@ -1,0 +1,36 @@
+Python Library Documentation: module demeter.embedding.chip in demeter.embedding
+
+NNAAMMEE
+    demeter.embedding.chip - Bounded, public-AOI Sentinel-2 Collection 1 chipping and Clay normalization.
+
+FFUUNNCCTTIIOONNSS
+    rreeaadd__cchhiipp(item: dict) -> dict
+        Read bounded source windows into a quality-gated normalized ten-band chip.
+
+        Raw nodata is removed before radiometry/interpolation. SCL 4/5/6 and finite
+        values in every band must cover at least 95% of the whole context chip.
+        Invalid pixels are zero-filled only after upstream standardization.
+
+    sseelleecctt__sscceennee(
+        *,
+        start: datetime.datetime,
+        end: datetime.datetime,
+        item_id: str | None = None
+    ) -> dict
+        Search all pages, then return the newest usable chip and rejection evidence.
+
+        Only the packaged public AOI and Earth Search v1 Collection 1 are supported.
+        At most 20 candidates are read. Incomplete catalog traversal is never accepted.
+
+DDAATTAA
+    BBAANNDDSS = ('blue', 'green', 'red', 'rededge1', 'rededge2', 'rededge3', '...
+    CCOOLLLLEECCTTIIOONN = 'sentinel-2-c1-l2a'
+    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
+    MMAAXX__CCAANNDDIIDDAATTEESS = 20
+    MMAAXX__IITTEEMMSS = 5000
+    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
+    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
+
+FFIILLEE
+    demeter/embedding/chip.py
+

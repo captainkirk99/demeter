@@ -69,7 +69,7 @@ Embeddings are the intermediate representation. The alert signal is a separate c
 ## Storage
 
 - **Field registry:** PostgreSQL + PostGIS **[provisional]** storing account, field polygons (GeoJSON), and alert settings.
-- **Observation store:** per-field time series of {pass timestamp, sensor, scene ID, embedding vector, quality flags}. **[provisional: Postgres table with `vector(1024)` via pgvector, or plain binary column — decided in v0.3.]**
+- **Observation store:** per-field time series of {pass timestamp, sensor, scene ID, embedding vector, quality flags}. **Decided in v0.3 sprint 2:** stdlib SQLite (`demeter.store`, `demeter-store` CLI) with the 1024-d vector as a little-endian float32 `BLOB`, full chip provenance, and uniqueness on `(field_id, platform, item_id, preprocessing_version)` — see [storage.md](storage.md). pgvector/Postgres reconsidered with the field registry (v0.5) or scale evidence (v0.9).
 - **No imagery stored long-term**; scenes are streamed from STAC at processing time. Small preview thumbnails may be cached.
 
 ## Web application
@@ -110,7 +110,7 @@ Email only for 1.0. **[Provisional: SMTP via a transactional provider or self-ho
 Deferred to the sprint that owns each, per the roadmap:
 
 1. Web framework/frontend stack details (v0.5).
-2. Embedding storage format and baseline statistics (v0.3).
+2. Embedding storage format — decided in v0.3 sprint 2 (SQLite store, [storage.md](storage.md)); baseline statistics remain v0.4.
 3. Change-detection algorithm and alert thresholding (v0.4).
 4. Email delivery provider (v0.6).
 5. Ad network and slot layout (v0.5/v0.6).
