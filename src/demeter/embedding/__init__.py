@@ -1,7 +1,17 @@
 """Optional Clay v1.5 single-chip inference for the public California Central Valley example.
 
-Install the embedding extra separately from the stacchip dev environment.
-No model or imagery is downloaded by importing this package.
+This package separates physical input preparation (chip), frozen encoder
+inference (model), orchestration (cli), and device measurements (benchmark).
+Clay produces one unnormalized 1024-value CLS vector, not a crop-health label.
+Constants here bind that vector to a checkpoint, upstream code revision,
+normalization metadata, and explicit zero time/location conditioning contract.
+
+Install the embedding extra separately from the stacchip dev environment,
+only after the dependency-security blocker documented in README is resolved.
+No model or imagery is downloaded by importing this package. Source-level
+interfaces do not establish that real inference acceptance has passed.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
 """
 
 import hashlib

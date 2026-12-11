@@ -1,5 +1,14 @@
 """demeter-embed: run a public Sentinel-2 chip or benchmark CPU and CUDA.
 
+The run command connects bounded, quality-screened optical input preparation
+to the frozen Clay encoder, checks repeated CLS vectors numerically, and writes
+a schema-1 observation candidate with model/input provenance. benchmark uses
+the same chip for isolated CPU/CUDA measurements. Neither command detects crop
+stress, flooding, or fire; a successful embedding is an intermediate feature.
+Optional ML imports are deferred until execution so help remains lightweight.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+
 Usage: demeter-embed run --start UTC --end UTC --checkpoint FILE --device cpu|cuda
 --output JSON; demeter-embed benchmark additionally requires --cpu-hourly-usd
 and --gpu-hourly-usd. Checkpoints and imagery are never downloaded implicitly.

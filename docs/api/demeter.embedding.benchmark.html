@@ -1,28 +1,68 @@
-Python Library Documentation: module demeter.embedding.benchmark in demeter.embedding
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.embedding.benchmark</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.embedding.html" class="white">embedding</a>.benchmark</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/embedding/benchmark.py">demeter/embedding/benchmark.py</a></td></tr></table>
+    <p><span class="code">Isolated&nbsp;CPU/CUDA&nbsp;encoder&nbsp;benchmarks;&nbsp;repeated&nbsp;chips&nbsp;are&nbsp;throughput&nbsp;inputs&nbsp;only.<br>
+&nbsp;<br>
+The&nbsp;same&nbsp;accepted&nbsp;Sentinel-2&nbsp;chip&nbsp;is&nbsp;passed&nbsp;to&nbsp;fresh&nbsp;subprocesses&nbsp;that&nbsp;initialize<br>
+the&nbsp;checksum-gated&nbsp;frozen&nbsp;Clay&nbsp;encoder&nbsp;and&nbsp;measure&nbsp;warm&nbsp;inference&nbsp;separately<br>
+from&nbsp;loading&nbsp;and&nbsp;input&nbsp;transfer.&nbsp;Repeated-chip&nbsp;batches&nbsp;test&nbsp;throughput&nbsp;and<br>
+memory,&nbsp;not&nbsp;independent&nbsp;observations&nbsp;or&nbsp;agricultural&nbsp;accuracy.&nbsp;Numeric&nbsp;agreement<br>
+and&nbsp;operator-supplied&nbsp;hourly&nbsp;prices&nbsp;support&nbsp;a&nbsp;provisional&nbsp;CPU/GPU&nbsp;worker&nbsp;choice;<br>
+this&nbsp;module&nbsp;deploys&nbsp;no&nbsp;service&nbsp;and&nbsp;does&nbsp;not&nbsp;measure&nbsp;catalog&nbsp;publication&nbsp;latency.<br>
+&nbsp;<br>
+Clay/PyTorch&nbsp;are&nbsp;imported&nbsp;only&nbsp;inside&nbsp;measurement&nbsp;workers&nbsp;or&nbsp;numeric&nbsp;checks.<br>
+Actual&nbsp;benchmark&nbsp;and&nbsp;economic&nbsp;acceptance&nbsp;remain&nbsp;separate&nbsp;from&nbsp;unit-test&nbsp;fakes.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.embedding.benchmark - Isolated CPU/CUDA encoder benchmarks; repeated chips are throughput inputs only.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="multiprocessing.html">multiprocessing</a><br>
+<a href="platform.html">platform</a><br>
+</td><td class="multicolumn"><a href="resource.html">resource</a><br>
+<a href="statistics.html">statistics</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    bbeenncchhmmaarrkk__cchhiipp(
-        chip: dict,
-        checkpoint: pathlib._local.Path,
-        *,
-        cpu_hourly_usd: float,
-        gpu_hourly_usd: float
-    ) -> dict
-        Benchmark a single public chip in fresh sequential CPU and CUDA processes.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-benchmark_chip"><strong>benchmark_chip</strong></a>(
+    chip: dict,
+    checkpoint: pathlib._local.Path,
+    *,
+    cpu_hourly_usd: float,
+    gpu_hourly_usd: float
+) -&gt; dict</dt><dd><span class="code">Benchmark&nbsp;a&nbsp;single&nbsp;public&nbsp;chip&nbsp;in&nbsp;fresh&nbsp;sequential&nbsp;CPU&nbsp;and&nbsp;CUDA&nbsp;processes.<br>
+&nbsp;<br>
+No&nbsp;imagery&nbsp;is&nbsp;persisted:&nbsp;spawn&nbsp;IPC&nbsp;transfers&nbsp;only&nbsp;the&nbsp;bounded&nbsp;public&nbsp;array.<br>
+Both&nbsp;batch-1&nbsp;devices&nbsp;and&nbsp;numeric&nbsp;comparisons&nbsp;must&nbsp;pass&nbsp;for&nbsp;a&nbsp;worker&nbsp;decision.<br>
+GPU&nbsp;batch-4/8&nbsp;OOMs&nbsp;are&nbsp;evidence,&nbsp;not&nbsp;batch-1&nbsp;success&nbsp;substitutes.</span></dd></dl>
+ <dl><dt><a name="-summarize_timings"><strong>summarize_timings</strong></a>(samples: list[float], *, batch_size: int, hourly_usd: float) -&gt; dict</dt><dd><span class="code">Report&nbsp;nearest-rank&nbsp;p95,&nbsp;median&nbsp;throughput&nbsp;and&nbsp;warm&nbsp;cost&nbsp;per&nbsp;1000&nbsp;chips.</span></dd></dl>
+ <dl><dt><a name="-worker_decision"><strong>worker_decision</strong></a>(cpu: dict, gpu: list[dict], *, numeric_passed: bool) -&gt; dict</dt><dd><span class="code">Apply&nbsp;the&nbsp;accepted&nbsp;throughput/cost&nbsp;rule&nbsp;to&nbsp;successful,&nbsp;numerically&nbsp;valid&nbsp;runs.</span></dd></dl>
+</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_device_benchmark"><strong>_device_benchmark</strong></a>(chip, checkpoint, device, hourly_usd)</dt><dd><span class="code">Run&nbsp;one&nbsp;spawned&nbsp;measurement&nbsp;worker,&nbsp;enforcing&nbsp;timeout&nbsp;and&nbsp;process&nbsp;cleanup.</span></dd></dl>
 
-        No imagery is persisted: spawn IPC transfers only the bounded public array.
-        Both batch-1 devices and numeric comparisons must pass for a worker decision.
-        GPU batch-4/8 OOMs are evidence, not batch-1 success substitutes.
+<dl><dt><a name="-_measure"><strong>_measure</strong></a>(chip, checkpoint, device, hourly_usd)</dt><dd><span class="code">Load&nbsp;Clay&nbsp;and&nbsp;measure&nbsp;batch&nbsp;timings/memory&nbsp;in&nbsp;one&nbsp;isolated&nbsp;device&nbsp;process.<br>
+&nbsp;<br>
+Return&nbsp;load/input&nbsp;costs,&nbsp;warm&nbsp;batch&nbsp;results&nbsp;and&nbsp;a&nbsp;reference&nbsp;CLS&nbsp;vector&nbsp;for<br>
+cross-device&nbsp;checks.&nbsp;Larger&nbsp;CUDA-batch&nbsp;OOMs&nbsp;are&nbsp;recorded,&nbsp;not&nbsp;hidden.</span></dd></dl>
 
-    ssuummmmaarriizzee__ttiimmiinnggss(samples: list[float], *, batch_size: int, hourly_usd: float) -> dict
-        Report nearest-rank p95, median throughput and warm cost per 1000 chips.
+<dl><dt><a name="-_sync"><strong>_sync</strong></a>(device)</dt><dd><span class="code">Wait&nbsp;for&nbsp;CUDA&nbsp;work&nbsp;before&nbsp;timing;&nbsp;CPU&nbsp;measurements&nbsp;need&nbsp;no&nbsp;synchronization.</span></dd></dl>
 
-    wwoorrkkeerr__ddeecciissiioonn(cpu: dict, gpu: list[dict], *, numeric_passed: bool) -> dict
-        Apply the accepted throughput/cost rule to successful, numerically valid runs.
+<dl><dt><a name="-_worker"><strong>_worker</strong></a>(connection, chip, checkpoint, device, hourly_usd)</dt><dd><span class="code">Send&nbsp;one&nbsp;measurement&nbsp;or&nbsp;safe&nbsp;error&nbsp;over&nbsp;IPC,&nbsp;always&nbsp;closing&nbsp;the&nbsp;connection.</span></dd></dl>
 
-FFIILLEE
-    demeter/embedding/benchmark.py
-
+</body></html>

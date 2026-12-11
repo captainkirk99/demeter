@@ -1,37 +1,60 @@
-Python Library Documentation: module demeter.stac.sar_chip in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.sar_chip</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.sar_chip</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/sar_chip.py">demeter/stac/sar_chip.py</a></td></tr></table>
+    <p><span class="code">Feasibility&nbsp;check:&nbsp;whether&nbsp;stacchip&nbsp;can&nbsp;produce&nbsp;chips&nbsp;from&nbsp;a&nbsp;Sentinel-1&nbsp;GRD&nbsp;item.<br>
+&nbsp;<br>
+The&nbsp;decision&nbsp;recorded&nbsp;by&nbsp;this&nbsp;experiment&nbsp;is&nbsp;empirical:&nbsp;"stacchip"&nbsp;only&nbsp;when<br>
+``NoDataMaskChipIndexer``&nbsp;builds&nbsp;an&nbsp;index&nbsp;for&nbsp;a&nbsp;real&nbsp;GRD&nbsp;item&nbsp;and&nbsp;``Chipper``<br>
+reads&nbsp;a&nbsp;bounded&nbsp;chip&nbsp;window&nbsp;back&nbsp;successfully;&nbsp;anything&nbsp;else&nbsp;is&nbsp;evidence&nbsp;for<br>
+a&nbsp;separate&nbsp;SAR&nbsp;reader.<br>
+&nbsp;<br>
+This&nbsp;module&nbsp;never&nbsp;loads&nbsp;Clay.&nbsp;A&nbsp;successful&nbsp;raw-amplitude&nbsp;GRD&nbsp;window&nbsp;establishes<br>
+a&nbsp;chip&nbsp;access&nbsp;path,&nbsp;not&nbsp;terrain&nbsp;correction,&nbsp;calibration,&nbsp;model&nbsp;compatibility,<br>
+or&nbsp;flood&nbsp;detection.&nbsp;The&nbsp;later&nbsp;SAR&nbsp;sprint&nbsp;must&nbsp;define&nbsp;and&nbsp;validate&nbsp;those&nbsp;inputs<br>
+before&nbsp;reusing&nbsp;the&nbsp;frozen&nbsp;encoder;&nbsp;the&nbsp;optical&nbsp;embedding&nbsp;path&nbsp;is&nbsp;independent.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.sar_chip - Feasibility check: whether stacchip can produce chips from a Sentinel-1 GRD item.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="demeter.stac.cds.html">demeter.stac.cds</a><br>
+</td><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="pystac.html">pystac</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-DDEESSCCRRIIPPTTIIOONN
-    The decision recorded by this experiment is empirical: "stacchip" only when
-    ``NoDataMaskChipIndexer`` builds an index for a real GRD item and ``Chipper``
-    reads a bounded chip window back successfully; anything else is evidence for
-    a separate SAR reader.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-item_from_record"><strong>item_from_record</strong></a>(record: dict) -&gt; pystac.item.Item</dt><dd><span class="code">Reconstruct&nbsp;a&nbsp;pystac.Item&nbsp;from&nbsp;a&nbsp;normalized&nbsp;manifest&nbsp;item&nbsp;record.<br>
+&nbsp;<br>
+Asset-level&nbsp;``proj:*``&nbsp;fields&nbsp;recorded&nbsp;at&nbsp;search&nbsp;time&nbsp;are&nbsp;restored&nbsp;to<br>
+``extra_fields``&nbsp;so&nbsp;stacchip's&nbsp;indexer&nbsp;can&nbsp;find&nbsp;shape/transform/CRS&nbsp;the<br>
+same&nbsp;way&nbsp;it&nbsp;would&nbsp;on&nbsp;the&nbsp;raw&nbsp;catalog&nbsp;item.&nbsp;Missing&nbsp;fields&nbsp;stay&nbsp;missing;<br>
+the&nbsp;indexer&nbsp;is&nbsp;then&nbsp;expected&nbsp;to&nbsp;fail&nbsp;and&nbsp;that&nbsp;failure&nbsp;is&nbsp;the&nbsp;evidence.</span></dd></dl>
+ <dl><dt><a name="-newest_iw_record"><strong>newest_iw_record</strong></a>(manifest: dict, item_id: str | None = None) -&gt; dict</dt><dd><span class="code">Select&nbsp;the&nbsp;newest&nbsp;IW&nbsp;GRD&nbsp;item&nbsp;record&nbsp;in&nbsp;a&nbsp;manifest,&nbsp;or&nbsp;a&nbsp;named&nbsp;one.</span></dd></dl>
+ <dl><dt><a name="-s1_chip_check"><strong>s1_chip_check</strong></a>(record: dict, *, chip_size: int = 256, max_chips: int = 4) -&gt; dict</dt><dd><span class="code">Attempt&nbsp;a&nbsp;stacchip&nbsp;index&nbsp;and&nbsp;bounded&nbsp;chip&nbsp;reads&nbsp;for&nbsp;one&nbsp;GRD&nbsp;item&nbsp;record.<br>
+&nbsp;<br>
+Returns&nbsp;``{indexer_ok,&nbsp;n_chips,&nbsp;chip_reads_ok,&nbsp;shape,&nbsp;dtype,&nbsp;errors[]}``.<br>
+Requires&nbsp;CDSE&nbsp;credentials&nbsp;for&nbsp;the&nbsp;chip&nbsp;reads;&nbsp;the&nbsp;index&nbsp;itself&nbsp;is&nbsp;metadata<br>
+only.&nbsp;The&nbsp;nodata&nbsp;mask&nbsp;is&nbsp;a&nbsp;placeholder&nbsp;zeros&nbsp;array:&nbsp;real&nbsp;GRD&nbsp;nodata&nbsp;masks<br>
+belong&nbsp;to&nbsp;the&nbsp;v0.7&nbsp;SAR&nbsp;pipeline,&nbsp;not&nbsp;this&nbsp;feasibility&nbsp;check.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    iitteemm__ffrroomm__rreeccoorrdd(record: dict) -> pystac.item.Item
-        Reconstruct a pystac.Item from a normalized manifest item record.
-
-        Asset-level ``proj:*`` fields recorded at search time are restored to
-        ``extra_fields`` so stacchip's indexer can find shape/transform/CRS the
-        same way it would on the raw catalog item. Missing fields stay missing;
-        the indexer is then expected to fail and that failure is the evidence.
-
-    nneewweesstt__iiww__rreeccoorrdd(manifest: dict, item_id: str | None = None) -> dict
-        Select the newest IW GRD item record in a manifest, or a named one.
-
-    ss11__cchhiipp__cchheecckk(record: dict, *, chip_size: int = 256, max_chips: int = 4) -> dict
-        Attempt a stacchip index and bounded chip reads for one GRD item record.
-
-        Returns ``{indexer_ok, n_chips, chip_reads_ok, shape, dtype, errors[]}``.
-        Requires CDSE credentials for the chip reads; the index itself is metadata
-        only. The nodata mask is a placeholder zeros array: real GRD nodata masks
-        belong to the v0.7 SAR pipeline, not this feasibility check.
-
-DDAATTAA
-    SSAARR__PPRROOPPEERRTTIIEESS = ('sar:instrument_mode', 'sar:polarizations', 'sat:orb...
-
-FFIILLEE
-    demeter/stac/sar_chip.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>SAR_PROPERTIES</strong> = ('sar:instrument_mode', 'sar:polarizations', 'sat:orbit_state', 'product:type', 'platform', 'constellation')</td></tr></table>
+</body></html>

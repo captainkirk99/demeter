@@ -1,4 +1,15 @@
-"""Query the fixed public AOI and preserve provider-specific metadata."""
+"""Query the fixed public AOI and preserve provider-specific metadata.
+
+Each provider/collection is searched independently with pagination, explicit
+item caps and platform filtering. Unsigned manifests retain band, radiometry,
+projection and observation-time metadata needed to investigate downstream
+inputs. Catalog access does not prove free pixels, usable coverage, or quality.
+This module does not initialize Clay or produce model tensors or embeddings;
+the optical embedding reader performs its own raw-item query for its stricter
+ten-band contract rather than mistaking this normalized manifest for that input.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +27,7 @@ from demeter.stac.transport import BoundedIO, ServiceError
 
 
 def _time(value):
+    """Normalize a present provider timestamp to UTC, preserving absence as None."""
     return timestamp(parse_time(value)) if value else None
 
 

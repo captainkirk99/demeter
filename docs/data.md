@@ -18,7 +18,8 @@ Bounds are 122.45°W–118.75°W and 35.0°N–40.2°N. This is not an official
 valley boundary, private field, or crop-ground-truth dataset. The old Kansas
 GeoJSON is retained solely for historical reference; the loader does not use it.
 
-No live Central Valley coverage, pixel quality, or model output is yet verified.
+Central Valley catalog polling has started as described below; live pixel
+quality and model output are not yet verified.
 The large query polygon does not request whole-region imagery: probes remain
 bounded windows, and the draft embedding path reads one 256×256 chip near
 120.60°W, 37.54°N. Use shorter date ranges if the 5000-item catalog cap is reached;
@@ -27,6 +28,26 @@ rejected by the current manifest reader. New polling databases store the AOI;
 untagged or different-AOI databases cannot be resumed for polling. Start a new
 state file for California. Historical Kansas state/evidence remains unchanged
 and reportable, and does not count toward California campaign coverage.
+
+## Timing campaign (amended 2026-12-11)
+
+Ed shortened the required campaign from seven days to seven hours. Poll every
+15 minutes and require at least 90% of the 29 expected slots over a full
+seven-hour span for each original route (both Sentinel-2 routes, both Landsat
+routes, and both MODIS routes). Sentinel-1 is polled and reported but is not a
+completion gate. Include baseline and endpoint polls; a seven-hour process
+runtime alone does not establish seven hours between successful observations.
+The report exposes `required_hours: 7` and per-route `required_for_campaign`.
+A short campaign may see no new items; null latency statistics mean insufficient
+new-item evidence, not zero latency or proof of typical publication delays.
+
+A fresh public Central Valley run was started on 2026-12-11 in the ignored local
+`artifacts/stac-spike/central-valley-7h-20261211/` directory. Its initial baseline
+completed all seven routes; the seven-hour watch began at 15:19:25 UTC. Local
+`state.sqlite` holds polling evidence, `watch.log` records orchestration, and
+`latency.json` is written after the endpoint poll. Completion is not yet claimed;
+inspect the report's per-route coverage, failures, and sample counts. Historical
+Kansas state remains unchanged.
 
 ## Catalogs
 

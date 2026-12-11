@@ -1,4 +1,14 @@
-"""Anonymous HTTPS JSON transport with bounded retries and host validation."""
+"""Anonymous HTTPS JSON transport with bounded retries and host validation.
+
+STAC discovery and signing requests use allowlisted services, explicit limits,
+TLS verification and sanitized errors. Raster asset host checks are reused by
+the probe and optical chip reader so external metadata cannot choose arbitrary
+local or authenticated destinations. No Clay model is loaded here: transport
+supports reproducible input acquisition before inference and must not silently
+replace unavailable imagery or enable paid fallback.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import email.utils
 import time
@@ -18,6 +28,7 @@ class ServiceError(RuntimeError):
     """A safe diagnostic that contains neither remote response bodies nor URLs."""
 
     def __init__(self, code: str, *, status: int | None = None, transient: bool = False):
+        """Record a safe error code and optional HTTP/retry metadata, not a response."""
         self.code = code
         self.status = status
         self.transient = transient
@@ -56,6 +67,7 @@ def validate_asset_url(provider: str, url: str) -> None:
 
 
 def _retry_delay(value: str | None) -> float:
+    """Parse Retry-After seconds/date, enforcing a 5 s floor and deferring over 60 s."""
     if not value:
         return 5
     try:
@@ -74,6 +86,7 @@ class BoundedIO(StacApiIO):
     """Use one anonymous session and three attempts per STAC or signing request."""
 
     def __init__(self):
+        """Create a 10 s bounded session without environment credentials/proxies."""
         super().__init__(timeout=(10, 10), max_retries=None)
         self.session.trust_env = False
 

@@ -1,348 +1,345 @@
-Python Library Documentation: module demeter.stac.transport in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.transport</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.transport</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/transport.py">demeter/stac/transport.py</a></td></tr></table>
+    <p><span class="code">Anonymous&nbsp;HTTPS&nbsp;JSON&nbsp;transport&nbsp;with&nbsp;bounded&nbsp;retries&nbsp;and&nbsp;host&nbsp;validation.<br>
+&nbsp;<br>
+STAC&nbsp;discovery&nbsp;and&nbsp;signing&nbsp;requests&nbsp;use&nbsp;allowlisted&nbsp;services,&nbsp;explicit&nbsp;limits,<br>
+TLS&nbsp;verification&nbsp;and&nbsp;sanitized&nbsp;errors.&nbsp;Raster&nbsp;asset&nbsp;host&nbsp;checks&nbsp;are&nbsp;reused&nbsp;by<br>
+the&nbsp;probe&nbsp;and&nbsp;optical&nbsp;chip&nbsp;reader&nbsp;so&nbsp;external&nbsp;metadata&nbsp;cannot&nbsp;choose&nbsp;arbitrary<br>
+local&nbsp;or&nbsp;authenticated&nbsp;destinations.&nbsp;No&nbsp;Clay&nbsp;model&nbsp;is&nbsp;loaded&nbsp;here:&nbsp;transport<br>
+supports&nbsp;reproducible&nbsp;input&nbsp;acquisition&nbsp;before&nbsp;inference&nbsp;and&nbsp;must&nbsp;not&nbsp;silently<br>
+replace&nbsp;unavailable&nbsp;imagery&nbsp;or&nbsp;enable&nbsp;paid&nbsp;fallback.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.transport - Anonymous HTTPS JSON transport with bounded retries and host validation.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="email.html">email</a><br>
+</td><td class="multicolumn"><a href="requests.html">requests</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
 
-CCLLAASSSSEESS
-    builtins.RuntimeError(builtins.Exception)
-        ServiceError
-    pystac_client.stac_api_io.StacApiIO(pystac.stac_io.DefaultStacIO)
-        BoundedIO
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#RuntimeError">builtins.RuntimeError</a>(<a href="builtins.html#Exception">builtins.Exception</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="demeter.stac.transport.html#ServiceError">ServiceError</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="pystac_client.stac_api_io.html#StacApiIO">pystac_client.stac_api_io.StacApiIO</a>(<a href="pystac.stac_io.html#DefaultStacIO">pystac.stac_io.DefaultStacIO</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="demeter.stac.transport.html#BoundedIO">BoundedIO</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BoundedIO">class <strong>BoundedIO</strong></a>(<a href="pystac_client.stac_api_io.html#StacApiIO">pystac_client.stac_api_io.StacApiIO</a>)</td></tr>
 
-    class BBoouunnddeeddIIOO(pystac_client.stac_api_io.StacApiIO)
-     |  Use one anonymous session and three attempts per STAC or signing request.
-     |
-     |  Method resolution order:
-     |      BoundedIO
-     |      pystac_client.stac_api_io.StacApiIO
-     |      pystac.stac_io.DefaultStacIO
-     |      pystac.stac_io.StacIO
-     |      abc.ABC
-     |      builtins.object
-     |
-     |  Methods defined here:
-     |
-     |  ____iinniitt____(self)
-     |      Initialize class for API IO
-     |
-     |      Args:
-     |          headers : Optional dictionary of headers to include in all requests
-     |          conformance (DEPRECATED) : Optional list of `Conformance Classes
-     |              <https://github.com/radiantearth/stac-api-spec/blob/master/overview.md#conformance-classes>`__.
-     |
-     |              .. deprecated:: 0.7.0
-     |                  Conformance can be altered on the client class directly
-     |
-     |          parameters: Optional dictionary of query string parameters to
-     |            include in all requests.
-     |          request_modifier: Optional callable that can be used to modify Request
-     |            objects before they are sent. If provided, the callable receives a
-     |            `request.Request` and must either modify the object directly or return
-     |            a new / modified request instance.
-     |          timeout: Optional float or (float, float) tuple following the semantics
-     |            defined by `Requests
-     |            <https://requests.readthedocs.io/en/latest/api/#main-interface>`__.
-     |          max_retries: The number of times to retry requests. Set to ``None`` to
-     |            disable retries.
-     |
-     |      Return:
-     |          StacApiIO : StacApiIO instance
-     |
-     |  rreeaadd__tteexxtt(self, source, *args, **kwargs) -> str
-     |      Follow only trusted HTTPS links, never a local file named by metadata.
-     |
-     |  rreeqquueesstt(self, href, method=None, headers=None, parameters=None) -> str
-     |      Read JSON over GET/POST with bounded redirects, size, and retries.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes defined here:
-     |
-     |  ____aabbssttrraaccttmmeetthhooddss____ = frozenset()
-     |
-     |  ____aannnnoottaattiioonnss____ = {}
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from pystac_client.stac_api_io.StacApiIO:
-     |
-     |  ggeett__ppaaggeess(
-     |      self,
-     |      url: str,
-     |      method: str | None = None,
-     |      parameters: dict[str, typing.Any] | None = None
-     |  ) -> collections.abc.Iterator[dict[str, typing.Any]]
-     |      Iterator that yields dictionaries for each page at a STAC paging
-     |      endpoint, e.g., /collections, /search
-     |
-     |      Return:
-     |          Dict[str, Any] : JSON content from a single page
-     |
-     |  ssttaacc__oobbjjeecctt__ffrroomm__ddiicctt(
-     |      self,
-     |      d: dict[str, typing.Any],
-     |      href: str | os.PathLike[str] | None = None,
-     |      root: Optional[ForwardRef('Catalog_Type')] = None,
-     |      preserve_dict: bool = True
-     |  ) -> 'STACObject_Type'
-     |      Deserializes a :class:`~pystac.STACObject` sub-class instance from a
-     |      dictionary.
-     |
-     |      Args:
-     |          d : The dictionary to deserialize
-     |          href : Optional href to associate with the STAC object
-     |          root : Optional root :class:`~pystac.Catalog` to associate with the
-     |              STAC object.
-     |          preserve_dict: If ``False``, the dict parameter ``d`` may be modified
-     |              during this method call. Otherwise the dict is not mutated.
-     |              Defaults to ``True``, which results results in a deepcopy of the
-     |              parameter. Set to ``False`` when possible to avoid the performance
-     |              hit of a deepcopy.
-     |
-     |  uuppddaattee(
-     |      self,
-     |      headers: dict[str, str] | None = None,
-     |      parameters: dict[str, typing.Any] | None = None,
-     |      request_modifier: collections.abc.Callable[[requests.models.Request], requests.models.Request | None] | None = None,
-     |      timeout: Union[float, tuple[float, float], tuple[float, None], NoneType] = None
-     |  ) -> None
-     |      Updates this StacApi's headers, parameters, and/or request_modifer.
-     |
-     |      Args:
-     |          headers : Optional dictionary of headers to include in all requests
-     |          parameters: Optional dictionary of query string parameters to
-     |            include in all requests.
-     |          request_modifier: Optional callable that can be used to modify Request
-     |            objects before they are sent. If provided, the callable receives a
-     |            `request.Request` and must either modify the object directly or return
-     |            a new / modified request instance.
-     |          timeout: Optional float or (float, float) tuple following the semantics
-     |            defined by `Requests
-     |            <https://requests.readthedocs.io/en/latest/api/#main-interface>`__.
-     |
-     |  wwrriittee__tteexxtt__ttoo__hhrreeff(self, href: str, *args: Any, **kwargs: Any) -> None
-     |      Writes text to file using UTF-8 encoding.
-     |
-     |      This implementation uses :func:`open` and therefore can only write to the local
-     |      file system.
-     |
-     |      Args:
-     |
-     |          href : The path to which the file will be written.
-     |          txt : The string content to write to the file.
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from pystac.stac_io.DefaultStacIO:
-     |
-     |  rreeaadd__tteexxtt__ffrroomm__hhrreeff(self, href: 'str') -> 'str'
-     |      Reads file as a UTF-8 string.
-     |
-     |      If ``href`` has a "scheme" (e.g. if it starts with "https://") then this will
-     |      use :func:`urllib.request.urlopen` (or func:`urllib3.PoolManager().request`
-     |      if available) to open the file and read the contents; otherwise, :func:`open`
-     |      will be used to open a local file.
-     |
-     |      Args:
-     |
-     |          href : The URI of the file to open.
-     |
-     |  wwrriittee__tteexxtt(self, dest: 'HREF', txt: 'str', *_: 'Any', **__: 'Any') -> 'None'
-     |      A concrete implementation of :meth:`StacIO.write_text
-     |      <pystac.StacIO.write_text>`. Converts the ``dest`` argument to a string (if it
-     |      is not already) and delegates to
-     |      W:meth:`~pystac.stac_io.DefaultStacIO.write_text_to_href` for
-     |      opening and reading the file.
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from pystac.stac_io.StacIO:
-     |
-     |  jjssoonn__dduummppss(self, json_dict: 'dict[str, Any]', *args: 'Any', **kwargs: 'Any') -> 'str'
-     |      Method used internally by :class:`StacIO` instances to serialize a dictionary
-     |      to a JSON string.
-     |
-     |      This method may be overwritten in :class:`StacIO` subclasses to provide custom
-     |      serialization logic. The method accepts arbitrary keyword arguments. These are
-     |      not used by the default implementation, but may be used by subclass
-     |      implementations.
-     |
-     |      Args:
-     |
-     |          json_dict : The dictionary to serialize
-     |
-     |  jjssoonn__llooaaddss(self, txt: 'str', *args: 'Any', **kwargs: 'Any') -> 'dict[str, Any]'
-     |      Method used internally by :class:`StacIO` instances to deserialize a
-     |      dictionary from a JSON string.
-     |
-     |      This method may be overwritten in :class:`StacIO` subclasses to provide custom
-     |      deserialization logic. The method accepts arbitrary keyword arguments. These are
-     |      not used by the default implementation, but may be used by subclass
-     |      implementations.
-     |
-     |      Args:
-     |
-     |          txt : The JSON string to deserialize to a dictionary.
-     |
-     |  rreeaadd__jjssoonn(self, source: 'HREF', *args: 'Any', **kwargs: 'Any') -> 'dict[str, Any]'
-     |      Read a dict from the given source.
-     |
-     |      See :func:`StacIO.read_text <pystac.StacIO.read_text>` for usage of
-     |      str vs Link as a parameter.
-     |
-     |      Args:
-     |          source : The source from which to read.
-     |          *args : Additional positional arguments to be passed to
-     |              :meth:`StacIO.read_text`.
-     |          **kwargs : Additional keyword arguments to be passed to
-     |              :meth:`StacIO.read_text`.
-     |
-     |      Returns:
-     |          dict: A dict representation of the JSON contained in the file at the
-     |          given source.
-     |
-     |  rreeaadd__ssttaacc__oobbjjeecctt(
-     |      self,
-     |      source: 'HREF',
-     |      root: 'Catalog | None' = None,
-     |      *args: 'Any',
-     |      **kwargs: 'Any'
-     |  ) -> 'STACObject'
-     |      Read a STACObject from a JSON file at the given source.
-     |
-     |      See :func:`StacIO.read_text <pystac.StacIO.read_text>` for usage of
-     |      str vs Link as a parameter.
-     |
-     |      Args:
-     |          source : The source from which to read.
-     |          root : Optional root of the catalog for this object.
-     |              If provided, the root's resolved object cache can be used to search for
-     |              previously resolved instances of the STAC object.
-     |          *args : Additional positional arguments to be passed to
-     |              :meth:`StacIO.read_json`.
-     |          **kwargs : Additional keyword arguments to be passed to
-     |              :meth:`StacIO.read_json`.
-     |
-     |      Returns:
-     |          STACObject: The deserialized STACObject from the serialized JSON
-     |          contained in the file at the given uri.
-     |
-     |  ssaavvee__jjssoonn(
-     |      self,
-     |      dest: 'HREF',
-     |      json_dict: 'dict[str, Any]',
-     |      *args: 'Any',
-     |      **kwargs: 'Any'
-     |  ) -> 'None'
-     |      Write a dict to the given URI as JSON.
-     |
-     |      See :func:`StacIO.write_text <pystac.StacIO.write_text>` for usage of
-     |      str vs Link as a parameter.
-     |
-     |      Args:
-     |          dest : The destination file to write the text to.
-     |          json_dict : The JSON dict to write.
-     |          *args : Additional positional arguments to be passed to
-     |              :meth:`StacIO.json_dumps`.
-     |          **kwargs : Additional keyword arguments to be passed to
-     |              :meth:`StacIO.json_dumps`.
-     |
-     |  ----------------------------------------------------------------------
-     |  Class methods inherited from pystac.stac_io.StacIO:
-     |
-     |  ddeeffaauulltt() -> 'StacIO'
-     |
-     |  sseett__ddeeffaauulltt(stac_io_class: 'Callable[[], StacIO]') -> 'None'
-     |      Set the default StacIO instance to use.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data descriptors inherited from pystac.stac_io.StacIO:
-     |
-     |  ____ddiicctt____
-     |      dictionary for instance variables
-     |
-     |  ____wweeaakkrreeff____
-     |      list of weak references to the object
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Use&nbsp;one&nbsp;anonymous&nbsp;session&nbsp;and&nbsp;three&nbsp;attempts&nbsp;per&nbsp;STAC&nbsp;or&nbsp;signing&nbsp;request.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.transport.html#BoundedIO">BoundedIO</a></dd>
+<dd><a href="pystac_client.stac_api_io.html#StacApiIO">pystac_client.stac_api_io.StacApiIO</a></dd>
+<dd><a href="pystac.stac_io.html#DefaultStacIO">pystac.stac_io.DefaultStacIO</a></dd>
+<dd><a href="pystac.stac_io.html#StacIO">pystac.stac_io.StacIO</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="BoundedIO-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Create&nbsp;a&nbsp;10&nbsp;s&nbsp;bounded&nbsp;session&nbsp;without&nbsp;environment&nbsp;credentials/proxies.</span></dd></dl>
 
-    class SSeerrvviicceeEErrrroorr(builtins.RuntimeError)
-     |  ServiceError(code: str, *, status: int | None = None, transient: bool = False)
-     |
-     |  A safe diagnostic that contains neither remote response bodies nor URLs.
-     |
-     |  Method resolution order:
-     |      ServiceError
-     |      builtins.RuntimeError
-     |      builtins.Exception
-     |      builtins.BaseException
-     |      builtins.object
-     |
-     |  Methods defined here:
-     |
-     |  ____iinniitt____(self, code: str, *, status: int | None = None, transient: bool = False)
-     |      Initialize self.  See help(type(self)) for accurate signature.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data descriptors defined here:
-     |
-     |  ____wweeaakkrreeff____
-     |      list of weak references to the object
-     |
-     |  ----------------------------------------------------------------------
-     |  Static methods inherited from builtins.RuntimeError:
-     |
-     |  ____nneeww____(*args, **kwargs) class method of builtins.RuntimeError
-     |      Create and return a new object.  See help(type) for accurate signature.
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from builtins.BaseException:
-     |
-     |  ____ggeettaattttrriibbuuttee____(self, name, /)
-     |      Return getattr(self, name).
-     |
-     |  ____rreedduuccee____(self, /)
-     |      Helper for pickle.
-     |
-     |  ____rreepprr____(self, /)
-     |      Return repr(self).
-     |
-     |  ____sseettssttaattee____(self, object, /)
-     |
-     |  ____ssttrr____(self, /)
-     |      Return str(self).
-     |
-     |  aadddd__nnoottee(self, object, /)
-     |      Exception.add_note(note) --
-     |      add a note to the exception
-     |
-     |  wwiitthh__ttrraacceebbaacckk(self, object, /)
-     |      Exception.with_traceback(tb) --
-     |      set self.__traceback__ to tb and return self.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data descriptors inherited from builtins.BaseException:
-     |
-     |  ____ccaauussee____
-     |      exception cause
-     |
-     |  ____ccoonntteexxtt____
-     |      exception context
-     |
-     |  ____ddiicctt____
-     |
-     |  ____ssuupppprreessss__ccoonntteexxtt____
-     |
-     |  ____ttrraacceebbaacckk____
-     |
-     |  aarrggss
+<dl><dt><a name="BoundedIO-read_text"><strong>read_text</strong></a>(self, source, *args, **kwargs) -&gt; str</dt><dd><span class="code">Follow&nbsp;only&nbsp;trusted&nbsp;HTTPS&nbsp;links,&nbsp;never&nbsp;a&nbsp;local&nbsp;file&nbsp;named&nbsp;by&nbsp;metadata.</span></dd></dl>
 
-FFUUNNCCTTIIOONNSS
-    vvaalliiddaattee__aasssseett__uurrll(provider: str, url: str) -> None
-        Restrict remote raster access to known public storage namespaces.
+<dl><dt><a name="BoundedIO-request"><strong>request</strong></a>(self, href, method=None, headers=None, parameters=None) -&gt; str</dt><dd><span class="code">Read&nbsp;JSON&nbsp;over&nbsp;GET/POST&nbsp;with&nbsp;bounded&nbsp;redirects,&nbsp;size,&nbsp;and&nbsp;retries.</span></dd></dl>
 
-    vvaalliiddaattee__sseerrvviiccee__uurrll(url: str) -> None
-        Reject local, authenticated, and unrelated service links before following them.
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
 
-DDAATTAA
-    CCAATTAALLOOGG__HHOOSSTTSS = {'earth-search.aws.element84.com', 'planetarycomputer....
-    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
-    TTRRAANNSSIIEENNTT = {429, 500, 502, 503, 504}
+<dl><dt><strong>__annotations__</strong> = {}</dl>
 
-FFIILLEE
-    demeter/stac/transport.py
+<hr>
+Methods inherited from <a href="pystac_client.stac_api_io.html#StacApiIO">pystac_client.stac_api_io.StacApiIO</a>:<br>
+<dl><dt><a name="BoundedIO-get_pages"><strong>get_pages</strong></a>(
+    self,
+    url: str,
+    method: str | None = None,
+    parameters: dict[str, typing.Any] | None = None
+) -&gt; collections.abc.Iterator[dict[str, typing.Any]]</dt><dd><span class="code">Iterator&nbsp;that&nbsp;yields&nbsp;dictionaries&nbsp;for&nbsp;each&nbsp;page&nbsp;at&nbsp;a&nbsp;STAC&nbsp;paging<br>
+endpoint,&nbsp;e.g.,&nbsp;/collections,&nbsp;/search<br>
+&nbsp;<br>
+Return:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Dict[str,&nbsp;Any]&nbsp;:&nbsp;JSON&nbsp;content&nbsp;from&nbsp;a&nbsp;single&nbsp;page</span></dd></dl>
 
+<dl><dt><a name="BoundedIO-stac_object_from_dict"><strong>stac_object_from_dict</strong></a>(
+    self,
+    d: dict[str, typing.Any],
+    href: str | os.PathLike[str] | None = None,
+    root: Optional[ForwardRef('Catalog_Type')] = None,
+    preserve_dict: bool = True
+) -&gt; 'STACObject_Type'</dt><dd><span class="code">Deserializes&nbsp;a&nbsp;:class:`~pystac.STACObject`&nbsp;sub-class&nbsp;instance&nbsp;from&nbsp;a<br>
+dictionary.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;d&nbsp;:&nbsp;The&nbsp;dictionary&nbsp;to&nbsp;deserialize<br>
+&nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;:&nbsp;Optional&nbsp;href&nbsp;to&nbsp;associate&nbsp;with&nbsp;the&nbsp;STAC&nbsp;object<br>
+&nbsp;&nbsp;&nbsp;&nbsp;root&nbsp;:&nbsp;Optional&nbsp;root&nbsp;:class:`~pystac.Catalog`&nbsp;to&nbsp;associate&nbsp;with&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STAC&nbsp;object.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;preserve_dict:&nbsp;If&nbsp;``False``,&nbsp;the&nbsp;dict&nbsp;parameter&nbsp;``d``&nbsp;may&nbsp;be&nbsp;modified<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;during&nbsp;this&nbsp;method&nbsp;call.&nbsp;Otherwise&nbsp;the&nbsp;dict&nbsp;is&nbsp;not&nbsp;mutated.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Defaults&nbsp;to&nbsp;``True``,&nbsp;which&nbsp;results&nbsp;results&nbsp;in&nbsp;a&nbsp;deepcopy&nbsp;of&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parameter.&nbsp;Set&nbsp;to&nbsp;``False``&nbsp;when&nbsp;possible&nbsp;to&nbsp;avoid&nbsp;the&nbsp;performance<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hit&nbsp;of&nbsp;a&nbsp;deepcopy.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-update"><strong>update</strong></a>(
+    self,
+    headers: dict[str, str] | None = None,
+    parameters: dict[str, typing.Any] | None = None,
+    request_modifier: collections.abc.Callable[[requests.models.Request], requests.models.Request | None] | None = None,
+    timeout: Union[float, tuple[float, float], tuple[float, None], NoneType] = None
+) -&gt; None</dt><dd><span class="code">Updates&nbsp;this&nbsp;StacApi's&nbsp;headers,&nbsp;parameters,&nbsp;and/or&nbsp;request_modifer.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;headers&nbsp;:&nbsp;Optional&nbsp;dictionary&nbsp;of&nbsp;headers&nbsp;to&nbsp;include&nbsp;in&nbsp;all&nbsp;requests<br>
+&nbsp;&nbsp;&nbsp;&nbsp;parameters:&nbsp;Optional&nbsp;dictionary&nbsp;of&nbsp;query&nbsp;string&nbsp;parameters&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;in&nbsp;all&nbsp;requests.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request_modifier:&nbsp;Optional&nbsp;callable&nbsp;that&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;modify&nbsp;Request<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;objects&nbsp;before&nbsp;they&nbsp;are&nbsp;sent.&nbsp;If&nbsp;provided,&nbsp;the&nbsp;callable&nbsp;receives&nbsp;a<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`request.Request`&nbsp;and&nbsp;must&nbsp;either&nbsp;modify&nbsp;the&nbsp;object&nbsp;directly&nbsp;or&nbsp;return<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;new&nbsp;/&nbsp;modified&nbsp;request&nbsp;instance.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;timeout:&nbsp;Optional&nbsp;float&nbsp;or&nbsp;(float,&nbsp;float)&nbsp;tuple&nbsp;following&nbsp;the&nbsp;semantics<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defined&nbsp;by&nbsp;`Requests<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<a href="https://requests.readthedocs.io/en/latest/api/#main-interface&gt;`__">https://requests.readthedocs.io/en/latest/api/#main-interface&gt;`__</a>.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-write_text_to_href"><strong>write_text_to_href</strong></a>(self, href: str, *args: Any, **kwargs: Any) -&gt; None</dt><dd><span class="code">Writes&nbsp;text&nbsp;to&nbsp;file&nbsp;using&nbsp;UTF-8&nbsp;encoding.<br>
+&nbsp;<br>
+This&nbsp;implementation&nbsp;uses&nbsp;:func:`open`&nbsp;and&nbsp;therefore&nbsp;can&nbsp;only&nbsp;write&nbsp;to&nbsp;the&nbsp;local<br>
+file&nbsp;system.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;:&nbsp;The&nbsp;path&nbsp;to&nbsp;which&nbsp;the&nbsp;file&nbsp;will&nbsp;be&nbsp;written.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;txt&nbsp;:&nbsp;The&nbsp;string&nbsp;content&nbsp;to&nbsp;write&nbsp;to&nbsp;the&nbsp;file.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="pystac.stac_io.html#DefaultStacIO">pystac.stac_io.DefaultStacIO</a>:<br>
+<dl><dt><a name="BoundedIO-read_text_from_href"><strong>read_text_from_href</strong></a>(self, href: 'str') -&gt; 'str'</dt><dd><span class="code">Reads&nbsp;file&nbsp;as&nbsp;a&nbsp;UTF-8&nbsp;string.<br>
+&nbsp;<br>
+If&nbsp;``href``&nbsp;has&nbsp;a&nbsp;"scheme"&nbsp;(e.g.&nbsp;if&nbsp;it&nbsp;starts&nbsp;with&nbsp;"https://")&nbsp;then&nbsp;this&nbsp;will<br>
+use&nbsp;:func:`urllib.request.urlopen`&nbsp;(or&nbsp;func:`urllib3.PoolManager().request`<br>
+if&nbsp;available)&nbsp;to&nbsp;open&nbsp;the&nbsp;file&nbsp;and&nbsp;read&nbsp;the&nbsp;contents;&nbsp;otherwise,&nbsp;:func:`open`<br>
+will&nbsp;be&nbsp;used&nbsp;to&nbsp;open&nbsp;a&nbsp;local&nbsp;file.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;href&nbsp;:&nbsp;The&nbsp;URI&nbsp;of&nbsp;the&nbsp;file&nbsp;to&nbsp;open.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-write_text"><strong>write_text</strong></a>(self, dest: 'HREF', txt: 'str', *_: 'Any', **__: 'Any') -&gt; 'None'</dt><dd><span class="code">A&nbsp;concrete&nbsp;implementation&nbsp;of&nbsp;:meth:`StacIO.write_text<br>
+&lt;pystac.StacIO.write_text&gt;`.&nbsp;Converts&nbsp;the&nbsp;``dest``&nbsp;argument&nbsp;to&nbsp;a&nbsp;string&nbsp;(if&nbsp;it<br>
+is&nbsp;not&nbsp;already)&nbsp;and&nbsp;delegates&nbsp;to<br>
+W:meth:`~pystac.stac_io.DefaultStacIO.write_text_to_href`&nbsp;for<br>
+opening&nbsp;and&nbsp;reading&nbsp;the&nbsp;file.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="pystac.stac_io.html#StacIO">pystac.stac_io.StacIO</a>:<br>
+<dl><dt><a name="BoundedIO-json_dumps"><strong>json_dumps</strong></a>(self, json_dict: 'dict[str, Any]', *args: 'Any', **kwargs: 'Any') -&gt; 'str'</dt><dd><span class="code">Method&nbsp;used&nbsp;internally&nbsp;by&nbsp;:class:`StacIO`&nbsp;instances&nbsp;to&nbsp;serialize&nbsp;a&nbsp;dictionary<br>
+to&nbsp;a&nbsp;JSON&nbsp;string.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;may&nbsp;be&nbsp;overwritten&nbsp;in&nbsp;:class:`StacIO`&nbsp;subclasses&nbsp;to&nbsp;provide&nbsp;custom<br>
+serialization&nbsp;logic.&nbsp;The&nbsp;method&nbsp;accepts&nbsp;arbitrary&nbsp;keyword&nbsp;arguments.&nbsp;These&nbsp;are<br>
+not&nbsp;used&nbsp;by&nbsp;the&nbsp;default&nbsp;implementation,&nbsp;but&nbsp;may&nbsp;be&nbsp;used&nbsp;by&nbsp;subclass<br>
+implementations.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;json_dict&nbsp;:&nbsp;The&nbsp;dictionary&nbsp;to&nbsp;serialize</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-json_loads"><strong>json_loads</strong></a>(self, txt: 'str', *args: 'Any', **kwargs: 'Any') -&gt; 'dict[str, Any]'</dt><dd><span class="code">Method&nbsp;used&nbsp;internally&nbsp;by&nbsp;:class:`StacIO`&nbsp;instances&nbsp;to&nbsp;deserialize&nbsp;a<br>
+dictionary&nbsp;from&nbsp;a&nbsp;JSON&nbsp;string.<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;may&nbsp;be&nbsp;overwritten&nbsp;in&nbsp;:class:`StacIO`&nbsp;subclasses&nbsp;to&nbsp;provide&nbsp;custom<br>
+deserialization&nbsp;logic.&nbsp;The&nbsp;method&nbsp;accepts&nbsp;arbitrary&nbsp;keyword&nbsp;arguments.&nbsp;These&nbsp;are<br>
+not&nbsp;used&nbsp;by&nbsp;the&nbsp;default&nbsp;implementation,&nbsp;but&nbsp;may&nbsp;be&nbsp;used&nbsp;by&nbsp;subclass<br>
+implementations.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;txt&nbsp;:&nbsp;The&nbsp;JSON&nbsp;string&nbsp;to&nbsp;deserialize&nbsp;to&nbsp;a&nbsp;dictionary.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-read_json"><strong>read_json</strong></a>(self, source: 'HREF', *args: 'Any', **kwargs: 'Any') -&gt; 'dict[str, Any]'</dt><dd><span class="code">Read&nbsp;a&nbsp;dict&nbsp;from&nbsp;the&nbsp;given&nbsp;source.<br>
+&nbsp;<br>
+See&nbsp;:func:`StacIO.read_text&nbsp;&lt;pystac.StacIO.read_text&gt;`&nbsp;for&nbsp;usage&nbsp;of<br>
+str&nbsp;vs&nbsp;Link&nbsp;as&nbsp;a&nbsp;parameter.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;source&nbsp;:&nbsp;The&nbsp;source&nbsp;from&nbsp;which&nbsp;to&nbsp;read.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*args&nbsp;:&nbsp;Additional&nbsp;positional&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.read_text`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**kwargs&nbsp;:&nbsp;Additional&nbsp;keyword&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.read_text`.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dict:&nbsp;A&nbsp;dict&nbsp;representation&nbsp;of&nbsp;the&nbsp;JSON&nbsp;contained&nbsp;in&nbsp;the&nbsp;file&nbsp;at&nbsp;the<br>
+&nbsp;&nbsp;&nbsp;&nbsp;given&nbsp;source.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-read_stac_object"><strong>read_stac_object</strong></a>(
+    self,
+    source: 'HREF',
+    root: 'Catalog | None' = None,
+    *args: 'Any',
+    **kwargs: 'Any'
+) -&gt; 'STACObject'</dt><dd><span class="code">Read&nbsp;a&nbsp;STACObject&nbsp;from&nbsp;a&nbsp;JSON&nbsp;file&nbsp;at&nbsp;the&nbsp;given&nbsp;source.<br>
+&nbsp;<br>
+See&nbsp;:func:`StacIO.read_text&nbsp;&lt;pystac.StacIO.read_text&gt;`&nbsp;for&nbsp;usage&nbsp;of<br>
+str&nbsp;vs&nbsp;Link&nbsp;as&nbsp;a&nbsp;parameter.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;source&nbsp;:&nbsp;The&nbsp;source&nbsp;from&nbsp;which&nbsp;to&nbsp;read.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;root&nbsp;:&nbsp;Optional&nbsp;root&nbsp;of&nbsp;the&nbsp;catalog&nbsp;for&nbsp;this&nbsp;object.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;provided,&nbsp;the&nbsp;root's&nbsp;resolved&nbsp;object&nbsp;cache&nbsp;can&nbsp;be&nbsp;used&nbsp;to&nbsp;search&nbsp;for<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;previously&nbsp;resolved&nbsp;instances&nbsp;of&nbsp;the&nbsp;STAC&nbsp;object.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*args&nbsp;:&nbsp;Additional&nbsp;positional&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.read_json`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**kwargs&nbsp;:&nbsp;Additional&nbsp;keyword&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.read_json`.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;STACObject:&nbsp;The&nbsp;deserialized&nbsp;STACObject&nbsp;from&nbsp;the&nbsp;serialized&nbsp;JSON<br>
+&nbsp;&nbsp;&nbsp;&nbsp;contained&nbsp;in&nbsp;the&nbsp;file&nbsp;at&nbsp;the&nbsp;given&nbsp;uri.</span></dd></dl>
+
+<dl><dt><a name="BoundedIO-save_json"><strong>save_json</strong></a>(
+    self,
+    dest: 'HREF',
+    json_dict: 'dict[str, Any]',
+    *args: 'Any',
+    **kwargs: 'Any'
+) -&gt; 'None'</dt><dd><span class="code">Write&nbsp;a&nbsp;dict&nbsp;to&nbsp;the&nbsp;given&nbsp;URI&nbsp;as&nbsp;JSON.<br>
+&nbsp;<br>
+See&nbsp;:func:`StacIO.write_text&nbsp;&lt;pystac.StacIO.write_text&gt;`&nbsp;for&nbsp;usage&nbsp;of<br>
+str&nbsp;vs&nbsp;Link&nbsp;as&nbsp;a&nbsp;parameter.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;dest&nbsp;:&nbsp;The&nbsp;destination&nbsp;file&nbsp;to&nbsp;write&nbsp;the&nbsp;text&nbsp;to.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;json_dict&nbsp;:&nbsp;The&nbsp;JSON&nbsp;dict&nbsp;to&nbsp;write.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;*args&nbsp;:&nbsp;Additional&nbsp;positional&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.json_dumps`.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**kwargs&nbsp;:&nbsp;Additional&nbsp;keyword&nbsp;arguments&nbsp;to&nbsp;be&nbsp;passed&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:meth:`StacIO.json_dumps`.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="pystac.stac_io.html#StacIO">pystac.stac_io.StacIO</a>:<br>
+<dl><dt><a name="BoundedIO-default"><strong>default</strong></a>() -&gt; 'StacIO'</dt></dl>
+
+<dl><dt><a name="BoundedIO-set_default"><strong>set_default</strong></a>(stac_io_class: 'Callable[[], StacIO]') -&gt; 'None'</dt><dd><span class="code">Set&nbsp;the&nbsp;default&nbsp;StacIO&nbsp;instance&nbsp;to&nbsp;use.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="pystac.stac_io.html#StacIO">pystac.stac_io.StacIO</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ServiceError">class <strong>ServiceError</strong></a>(<a href="builtins.html#RuntimeError">builtins.RuntimeError</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ServiceError">ServiceError</a>(code:&nbsp;str,&nbsp;*,&nbsp;status:&nbsp;int&nbsp;|&nbsp;None&nbsp;=&nbsp;None,&nbsp;transient:&nbsp;bool&nbsp;=&nbsp;False)<br>
+&nbsp;<br>
+A&nbsp;safe&nbsp;diagnostic&nbsp;that&nbsp;contains&nbsp;neither&nbsp;remote&nbsp;response&nbsp;bodies&nbsp;nor&nbsp;URLs.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.transport.html#ServiceError">ServiceError</a></dd>
+<dd><a href="builtins.html#RuntimeError">builtins.RuntimeError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ServiceError-__init__"><strong>__init__</strong></a>(self, code: str, *, status: int | None = None, transient: bool = False)</dt><dd><span class="code">Record&nbsp;a&nbsp;safe&nbsp;error&nbsp;code&nbsp;and&nbsp;optional&nbsp;HTTP/retry&nbsp;metadata,&nbsp;not&nbsp;a&nbsp;response.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Static methods inherited from <a href="builtins.html#RuntimeError">builtins.RuntimeError</a>:<br>
+<dl><dt><a name="ServiceError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#RuntimeError">builtins.RuntimeError</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="ServiceError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__reduce__"><strong>__reduce__</strong></a>(self, /)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__setstate__"><strong>__setstate__</strong></a>(self, object, /)</dt></dl>
+
+<dl><dt><a name="ServiceError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-add_note"><strong>add_note</strong></a>(self, object, /)</dt><dd><span class="code">Exception.<a href="#ServiceError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="ServiceError-with_traceback"><strong>with_traceback</strong></a>(self, object, /)</dt><dd><span class="code">Exception.<a href="#ServiceError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-validate_asset_url"><strong>validate_asset_url</strong></a>(provider: str, url: str) -&gt; None</dt><dd><span class="code">Restrict&nbsp;remote&nbsp;raster&nbsp;access&nbsp;to&nbsp;known&nbsp;public&nbsp;storage&nbsp;namespaces.</span></dd></dl>
+ <dl><dt><a name="-validate_service_url"><strong>validate_service_url</strong></a>(url: str) -&gt; None</dt><dd><span class="code">Reject&nbsp;local,&nbsp;authenticated,&nbsp;and&nbsp;unrelated&nbsp;service&nbsp;links&nbsp;before&nbsp;following&nbsp;them.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CATALOG_HOSTS</strong> = {'earth-search.aws.element84.com', 'planetarycomputer.microsoft.com', 'stac.dataspace.copernicus.eu'}<br>
+<strong>ROOTS</strong> = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu/v1', 'earth-search': 'https://earth-search.aws.element84.com/v1', 'planetary-computer': 'https://planetarycomputer.microsoft.com/api/stac/v1'}<br>
+<strong>TRANSIENT</strong> = {429, 500, 502, 503, 504}</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_retry_delay"><strong>_retry_delay</strong></a>(value: str | None) -&gt; float</dt><dd><span class="code">Parse&nbsp;Retry-After&nbsp;seconds/date,&nbsp;enforcing&nbsp;a&nbsp;5&nbsp;s&nbsp;floor&nbsp;and&nbsp;deferring&nbsp;over&nbsp;60&nbsp;s.</span></dd></dl>
+
+</body></html>

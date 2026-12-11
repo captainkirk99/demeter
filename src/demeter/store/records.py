@@ -1,4 +1,15 @@
-"""Validation, ingest, and chronological queries for embedding observations."""
+"""Validation, ingest, and chronological queries for embedding observations.
+
+Successful demeter-embed JSON records become immutable observations containing
+Clay's unnormalized 1024-value CLS vector and its acquisition/input/model
+provenance. This module validates the supported contract, encodes little-endian
+float32 blobs, rejects conflicting re-ingest, and retrieves chronological data.
+It never loads Clay or normalizes, pools, classifies, or compares embeddings;
+those responsibilities belong to the embedding adapter and planned detector.
+The implementation uses only the standard library, not NumPy or PyTorch.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import array
 import hashlib
@@ -61,6 +72,11 @@ def record_sha256(record: dict) -> str:
 
 
 def _require_json(value, name):
+    """Serialize a required provenance list/dict; reject non-container values.
+
+    name identifies the caller's field; errors intentionally expose only the
+    shared invalid_record code rather than its potentially sensitive content.
+    """
     if not isinstance(value, (dict, list)):
         raise ServiceError('invalid_record')
     return json.dumps(scrub(value), allow_nan=False)

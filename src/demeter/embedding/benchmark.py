@@ -1,4 +1,17 @@
-"""Isolated CPU/CUDA encoder benchmarks; repeated chips are throughput inputs only."""
+"""Isolated CPU/CUDA encoder benchmarks; repeated chips are throughput inputs only.
+
+The same accepted Sentinel-2 chip is passed to fresh subprocesses that initialize
+the checksum-gated frozen Clay encoder and measure warm inference separately
+from loading and input transfer. Repeated-chip batches test throughput and
+memory, not independent observations or agricultural accuracy. Numeric agreement
+and operator-supplied hourly prices support a provisional CPU/GPU worker choice;
+this module deploys no service and does not measure catalog publication latency.
+
+Clay/PyTorch are imported only inside measurement workers or numeric checks.
+Actual benchmark and economic acceptance remain separate from unit-test fakes.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import json
 import math
@@ -42,12 +55,18 @@ def worker_decision(cpu: dict, gpu: list[dict], *, numeric_passed: bool) -> dict
 
 
 def _sync(device):
+    """Wait for CUDA work before timing; CPU measurements need no synchronization."""
     if device == 'cuda':
         import torch
         torch.cuda.synchronize()
 
 
 def _measure(chip, checkpoint, device, hourly_usd):
+    """Load Clay and measure batch timings/memory in one isolated device process.
+
+    Return load/input costs, warm batch results and a reference CLS vector for
+    cross-device checks. Larger CUDA-batch OOMs are recorded, not hidden.
+    """
     import torch
     from demeter.embedding.model import build_datacube, compare_vectors, embed_chip, encoder_tokens, load_encoder
 
@@ -114,6 +133,7 @@ def _measure(chip, checkpoint, device, hourly_usd):
 
 
 def _worker(connection, chip, checkpoint, device, hourly_usd):
+    """Send one measurement or safe error over IPC, always closing the connection."""
     try:
         result = _measure(chip, checkpoint, device, hourly_usd)
         connection.send({'status': 'ok', **result})
@@ -125,6 +145,7 @@ def _worker(connection, chip, checkpoint, device, hourly_usd):
 
 
 def _device_benchmark(chip, checkpoint, device, hourly_usd):
+    """Run one spawned measurement worker, enforcing timeout and process cleanup."""
     context = multiprocessing.get_context('spawn')
     receiving, sending = context.Pipe(duplex=False)
     process = context.Process(target=_worker, args=(sending, chip, checkpoint, device, hourly_usd))

@@ -1,3 +1,5 @@
+"""Test immutable storage of synthetic Clay observations without loading a model."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 import json
@@ -18,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def record(**changes):
+    """Create a successful synthetic embedding record with configurable provenance."""
     base = {
         'schema_version': 1, 'preprocessing_version': 's2-c1-clay15-v1',
         'conditioning': 'omitted-zero-v1', 'generated_at': '2026-12-10T12:00:00Z',
@@ -44,6 +47,7 @@ def record(**changes):
 
 @pytest.fixture
 def store(tmp_path):
+    """Yield an isolated migrated SQLite store seeded with the public AOI."""
     db = open_store(tmp_path / 'store.sqlite', create=True)
     field_id = seed_public_field(db)
     yield db, field_id
@@ -51,6 +55,7 @@ def store(tmp_path):
 
 
 def test_open_store_requires_existing(tmp_path):
+    """Create databases only when the caller explicitly requests creation."""
     with pytest.raises(ValueError):
         open_store(tmp_path / 'missing.sqlite')
     db = open_store(tmp_path / 'new.sqlite', create=True)
@@ -59,6 +64,7 @@ def test_open_store_requires_existing(tmp_path):
 
 
 def test_migration_idempotent_and_versioned(tmp_path):
+    """Set the expected schema version and refuse a future database version."""
     db = open_store(tmp_path / 's.sqlite', create=True)
     assert db.execute('PRAGMA user_version').fetchone()[0] == SCHEMA_VERSION
     db.execute(f'PRAGMA user_version={SCHEMA_VERSION + 1}')
@@ -68,6 +74,7 @@ def test_migration_idempotent_and_versioned(tmp_path):
 
 
 def test_seed_public_field_idempotent(store):
+    """Seed the public context footprint without duplicating its stable field ID."""
     db, field_id = store
     assert field_id == 'central-valley-public-example'
     assert seed_public_field(db) == field_id
@@ -76,12 +83,14 @@ def test_seed_public_field_idempotent(store):
 
 
 def test_sensor_for_rejects_unknown():
+    """Accept the supported optical collection, not an unimplemented SAR contract."""
     assert sensor_for('sentinel-2-c1-l2a') == 'sentinel-2'
     with pytest.raises(ServiceError):
         sensor_for('sentinel-1-grd')
 
 
 def test_embedding_round_trip_exact():
+    """Round-trip exactly representable float32 values and reject wrong dimensions."""
     values = [i * 0.25 - 100 for i in range(1024)]
     blob = encode_embedding(values)
     assert len(blob) == 4096
@@ -91,6 +100,7 @@ def test_embedding_round_trip_exact():
 
 
 def test_ingest_insert_duplicate_conflict(store):
+    """Insert once, tolerate identical re-ingest and refuse conflicting vectors."""
     db, field_id = store
     result = ingest_record(db, record(), field_id=field_id)
     assert result['outcome'] == 'inserted'
@@ -101,6 +111,7 @@ def test_ingest_insert_duplicate_conflict(store):
 
 
 def test_ingest_new_preprocessing_is_distinct_row(store):
+    """Reject unsupported preprocessing while allowing distinct same-contract items."""
     db, field_id = store
     first = ingest_record(db, record(), field_id=field_id)
     changed = record(preprocessing_version='s2-c1-clay15-v2')
@@ -113,6 +124,7 @@ def test_ingest_new_preprocessing_is_distinct_row(store):
 
 
 def test_ingest_validation_rejections(store):
+    """Refuse failed, incompatible, malformed or nonfinite observation records."""
     db, field_id = store
     bad = [
         record(status='error', reason='no_usable_scene'),
@@ -129,12 +141,14 @@ def test_ingest_validation_rejections(store):
 
 
 def test_unknown_field_rejected(store):
+    """Require an existing field association before inserting an observation."""
     db, _ = store
     with pytest.raises(ServiceError):
         ingest_record(db, record(), field_id='nope')
 
 
 def test_list_observations_chronological_and_filtered(store):
+    """Order metadata by acquisition time and apply field/date/contract filters."""
     db, field_id = store
     ingest_record(db, record(item_id='B', acquisition_time='2026-12-05T18:00:00Z'), field_id=field_id)
     ingest_record(db, record(item_id='A', acquisition_time='2026-12-01T18:00:00Z'), field_id=field_id)
@@ -149,6 +163,7 @@ def test_list_observations_chronological_and_filtered(store):
 
 
 def test_get_embedding_hit_and_miss(store):
+    """Decode an existing vector at float32 precision and report a missing ID."""
     db, field_id = store
     inserted = ingest_record(db, record(), field_id=field_id)
     stored = get_embedding(db, inserted['observation_id'])
@@ -158,6 +173,7 @@ def test_get_embedding_hit_and_miss(store):
 
 
 def test_cli_init_ingest_list_show(tmp_path, capsys):
+    """Exercise local store commands, duplicate/conflict outcomes and input errors."""
     db_path = tmp_path / 'cli.sqlite'
     assert main(['init', '--db', str(db_path)]) == 0
     assert 'central-valley-public-example' in capsys.readouterr().out
@@ -190,6 +206,7 @@ def test_cli_init_ingest_list_show(tmp_path, capsys):
 
 
 def test_store_modules_are_unsigned():
+    """Keep the storage implementation free of signed URLs and HTTP acquisition."""
     for path in (ROOT / 'src/demeter/store').glob('*.py'):
         text = path.read_text()
         assert not re.search(r'[?&](sig|token|se|sp|sv|X-Amz-Signature)=', text, flags=re.I), path
@@ -197,6 +214,7 @@ def test_store_modules_are_unsigned():
 
 
 def test_store_needs_no_optional_imports():
+    """Keep storage importable in the test environment without loading Clay."""
     import demeter.store.cli
     import demeter.store.db
     import demeter.store.records

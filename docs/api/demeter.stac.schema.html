@@ -1,525 +1,450 @@
-Python Library Documentation: module demeter.stac.schema in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.schema</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.schema</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/schema.py">demeter/stac/schema.py</a></td></tr></table>
+    <p><span class="code">Shared&nbsp;schema-1&nbsp;records,&nbsp;fixed&nbsp;experiment&nbsp;configuration,&nbsp;and&nbsp;safe&nbsp;serialization.<br>
+&nbsp;<br>
+Provider&nbsp;routes&nbsp;and&nbsp;band&nbsp;names&nbsp;describe&nbsp;catalog/probe&nbsp;assets,&nbsp;not&nbsp;Clay's&nbsp;full<br>
+ten-band&nbsp;tensor&nbsp;contract.&nbsp;Public&nbsp;AOI&nbsp;loaders&nbsp;also&nbsp;locate&nbsp;the&nbsp;demonstration<br>
+context&nbsp;chip;&nbsp;UTC&nbsp;helpers&nbsp;and&nbsp;unsigned&nbsp;JSON&nbsp;serialization&nbsp;preserve&nbsp;acquisition<br>
+identity&nbsp;without&nbsp;credentials.&nbsp;This&nbsp;module&nbsp;neither&nbsp;initializes&nbsp;Clay&nbsp;nor&nbsp;interprets<br>
+embeddings.&nbsp;Its&nbsp;schemas&nbsp;keep&nbsp;discovery/provenance&nbsp;distinct&nbsp;from&nbsp;the&nbsp;separately<br>
+versioned&nbsp;model&nbsp;input&nbsp;and&nbsp;the&nbsp;later&nbsp;observation-store/change-detection&nbsp;layers.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.schema - Shared schema-1 records, fixed experiment configuration, and safe serialization.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="tempfile.html">tempfile</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
 
-CCLLAASSSSEESS
-    builtins.dict(builtins.object)
-        AssetRecord
-        CatalogResult
-        ItemRecord
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#dict">builtins.dict</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="demeter.stac.schema.html#AssetRecord">AssetRecord</a>
+</dt><dt class="heading-text"><a href="demeter.stac.schema.html#CatalogResult">CatalogResult</a>
+</dt><dt class="heading-text"><a href="demeter.stac.schema.html#ItemRecord">ItemRecord</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AssetRecord">class <strong>AssetRecord</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
 
-    class AAsssseettRReeccoorrdd(builtins.dict)
-     |  Normalized per-asset metadata persisted in a manifest item.
-     |
-     |  Method resolution order:
-     |      AssetRecord
-     |      builtins.dict
-     |      builtins.object
-     |
-     |  Data descriptors defined here:
-     |
-     |  ____ddiicctt____
-     |      dictionary for instance variables
-     |
-     |  ____wweeaakkrreeff____
-     |      list of weak references to the object
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes defined here:
-     |
-     |  ____aannnnoottaattiioonnss____ = {'href': <class 'str'>, 'key': <class 'str'>, 'proje...
-     |
-     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'href', 'key', 'projection', 'roles', 't...
-     |
-     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
-     |
-     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
-     |
-     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
-     |
-     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'href', 'key', 'projection', 'roles', '...
-     |
-     |  ____ttoottaall____ = True
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from builtins.dict:
-     |
-     |  ____ccoonnttaaiinnss____(self, key, /)
-     |      True if the dictionary has the specified key, else False.
-     |
-     |  ____ddeelliitteemm____(self, key, /)
-     |      Delete self[key].
-     |
-     |  ____eeqq____(self, value, /)
-     |      Return self==value.
-     |
-     |  ____ggee____(self, value, /)
-     |      Return self>=value.
-     |
-     |  ____ggeettaattttrriibbuuttee____(self, name, /)
-     |      Return getattr(self, name).
-     |
-     |  ____ggeettiitteemm____(self, key, /)
-     |      Return self[key].
-     |
-     |  ____ggtt____(self, value, /)
-     |      Return self>value.
-     |
-     |  ____iinniitt____(self, /, *args, **kwargs)
-     |      Initialize self.  See help(type(self)) for accurate signature.
-     |
-     |  ____iioorr____(self, value, /)
-     |      Return self|=value.
-     |
-     |  ____iitteerr____(self, /)
-     |      Implement iter(self).
-     |
-     |  ____llee____(self, value, /)
-     |      Return self<=value.
-     |
-     |  ____lleenn____(self, /)
-     |      Return len(self).
-     |
-     |  ____lltt____(self, value, /)
-     |      Return self<value.
-     |
-     |  ____nnee____(self, value, /)
-     |      Return self!=value.
-     |
-     |  ____oorr____(self, value, /)
-     |      Return self|value.
-     |
-     |  ____rreepprr____(self, /)
-     |      Return repr(self).
-     |
-     |  ____rreevveerrsseedd____(self, /)
-     |      Return a reverse iterator over the dict keys.
-     |
-     |  ____rroorr____(self, value, /)
-     |      Return value|self.
-     |
-     |  ____sseettiitteemm____(self, key, value, /)
-     |      Set self[key] to value.
-     |
-     |  ____ssiizzeeooff____(self, /)
-     |      Return the size of the dict in memory, in bytes.
-     |
-     |  cclleeaarr(self, /)
-     |      Remove all items from the dict.
-     |
-     |  ccooppyy(self, /)
-     |      Return a shallow copy of the dict.
-     |
-     |  ggeett(self, key, default=None, /)
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  iitteemmss(self, /)
-     |      Return a set-like object providing a view on the dict's items.
-     |
-     |  kkeeyyss(self, /)
-     |      Return a set-like object providing a view on the dict's keys.
-     |
-     |  ppoopp(self, key, default=<unrepresentable>, /)
-     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
-     |
-     |      If the key is not found, return the default if given; otherwise,
-     |      raise a KeyError.
-     |
-     |  ppooppiitteemm(self, /)
-     |      Remove and return a (key, value) pair as a 2-tuple.
-     |
-     |      Pairs are returned in LIFO (last-in, first-out) order.
-     |      Raises KeyError if the dict is empty.
-     |
-     |  sseettddeeffaauulltt(self, key, default=None, /)
-     |      Insert key with a value of default if key is not in the dictionary.
-     |
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  uuppddaattee(...)
-     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
-     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
-     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
-     |      In either case, this is followed by: for k in F:  D[k] = F[k]
-     |
-     |  vvaalluueess(self, /)
-     |      Return an object providing a view on the dict's values.
-     |
-     |  ----------------------------------------------------------------------
-     |  Class methods inherited from builtins.dict:
-     |
-     |  ____ccllaassss__ggeettiitteemm____(object, /)
-     |      See PEP 585
-     |
-     |  ffrroommkkeeyyss(iterable, value=None, /)
-     |      Create a new dictionary with keys from iterable and values set to value.
-     |
-     |  ----------------------------------------------------------------------
-     |  Static methods inherited from builtins.dict:
-     |
-     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
-     |      Create and return a new object.  See help(type) for accurate signature.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes inherited from builtins.dict:
-     |
-     |  ____hhaasshh____ = None
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Normalized&nbsp;per-asset&nbsp;metadata&nbsp;persisted&nbsp;in&nbsp;a&nbsp;manifest&nbsp;item.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.schema.html#AssetRecord">AssetRecord</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'href': &lt;class 'str'&gt;, 'key': &lt;class 'str'&gt;, 'projection': &lt;class 'dict'&gt;, 'roles': list[str], 'type': str | None}</dl>
 
-    class CCaattaallooggRReessuulltt(builtins.dict)
-     |  Result of one provider/collection search: items plus status and errors.
-     |
-     |  Method resolution order:
-     |      CatalogResult
-     |      builtins.dict
-     |      builtins.object
-     |
-     |  Data descriptors defined here:
-     |
-     |  ____ddiicctt____
-     |      dictionary for instance variables
-     |
-     |  ____wweeaakkrreeff____
-     |      list of weak references to the object
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes defined here:
-     |
-     |  ____aannnnoottaattiioonnss____ = {'collection': <class 'str'>, 'collection_metadata':...
-     |
-     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'collection', 'collection_metadata', 'co...
-     |
-     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
-     |
-     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
-     |
-     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
-     |
-     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'collection', 'collection_metadata', 'c...
-     |
-     |  ____ttoottaall____ = True
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from builtins.dict:
-     |
-     |  ____ccoonnttaaiinnss____(self, key, /)
-     |      True if the dictionary has the specified key, else False.
-     |
-     |  ____ddeelliitteemm____(self, key, /)
-     |      Delete self[key].
-     |
-     |  ____eeqq____(self, value, /)
-     |      Return self==value.
-     |
-     |  ____ggee____(self, value, /)
-     |      Return self>=value.
-     |
-     |  ____ggeettaattttrriibbuuttee____(self, name, /)
-     |      Return getattr(self, name).
-     |
-     |  ____ggeettiitteemm____(self, key, /)
-     |      Return self[key].
-     |
-     |  ____ggtt____(self, value, /)
-     |      Return self>value.
-     |
-     |  ____iinniitt____(self, /, *args, **kwargs)
-     |      Initialize self.  See help(type(self)) for accurate signature.
-     |
-     |  ____iioorr____(self, value, /)
-     |      Return self|=value.
-     |
-     |  ____iitteerr____(self, /)
-     |      Implement iter(self).
-     |
-     |  ____llee____(self, value, /)
-     |      Return self<=value.
-     |
-     |  ____lleenn____(self, /)
-     |      Return len(self).
-     |
-     |  ____lltt____(self, value, /)
-     |      Return self<value.
-     |
-     |  ____nnee____(self, value, /)
-     |      Return self!=value.
-     |
-     |  ____oorr____(self, value, /)
-     |      Return self|value.
-     |
-     |  ____rreepprr____(self, /)
-     |      Return repr(self).
-     |
-     |  ____rreevveerrsseedd____(self, /)
-     |      Return a reverse iterator over the dict keys.
-     |
-     |  ____rroorr____(self, value, /)
-     |      Return value|self.
-     |
-     |  ____sseettiitteemm____(self, key, value, /)
-     |      Set self[key] to value.
-     |
-     |  ____ssiizzeeooff____(self, /)
-     |      Return the size of the dict in memory, in bytes.
-     |
-     |  cclleeaarr(self, /)
-     |      Remove all items from the dict.
-     |
-     |  ccooppyy(self, /)
-     |      Return a shallow copy of the dict.
-     |
-     |  ggeett(self, key, default=None, /)
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  iitteemmss(self, /)
-     |      Return a set-like object providing a view on the dict's items.
-     |
-     |  kkeeyyss(self, /)
-     |      Return a set-like object providing a view on the dict's keys.
-     |
-     |  ppoopp(self, key, default=<unrepresentable>, /)
-     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
-     |
-     |      If the key is not found, return the default if given; otherwise,
-     |      raise a KeyError.
-     |
-     |  ppooppiitteemm(self, /)
-     |      Remove and return a (key, value) pair as a 2-tuple.
-     |
-     |      Pairs are returned in LIFO (last-in, first-out) order.
-     |      Raises KeyError if the dict is empty.
-     |
-     |  sseettddeeffaauulltt(self, key, default=None, /)
-     |      Insert key with a value of default if key is not in the dictionary.
-     |
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  uuppddaattee(...)
-     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
-     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
-     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
-     |      In either case, this is followed by: for k in F:  D[k] = F[k]
-     |
-     |  vvaalluueess(self, /)
-     |      Return an object providing a view on the dict's values.
-     |
-     |  ----------------------------------------------------------------------
-     |  Class methods inherited from builtins.dict:
-     |
-     |  ____ccllaassss__ggeettiitteemm____(object, /)
-     |      See PEP 585
-     |
-     |  ffrroommkkeeyyss(iterable, value=None, /)
-     |      Create a new dictionary with keys from iterable and values set to value.
-     |
-     |  ----------------------------------------------------------------------
-     |  Static methods inherited from builtins.dict:
-     |
-     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
-     |      Create and return a new object.  See help(type) for accurate signature.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes inherited from builtins.dict:
-     |
-     |  ____hhaasshh____ = None
+<dl><dt><strong>__mutable_keys__</strong> = frozenset({'href', 'key', 'projection', 'roles', 'type'})</dl>
 
-    class IItteemmRReeccoorrdd(builtins.dict)
-     |  Normalized STAC item: unsigned metadata only, never signed URLs.
-     |
-     |  Method resolution order:
-     |      ItemRecord
-     |      builtins.dict
-     |      builtins.object
-     |
-     |  Data descriptors defined here:
-     |
-     |  ____ddiicctt____
-     |      dictionary for instance variables
-     |
-     |  ____wweeaakkrreeff____
-     |      list of weak references to the object
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes defined here:
-     |
-     |  ____aannnnoottaattiioonnss____ = {'assets': dict[str, demeter.stac.schema.AssetRecord...
-     |
-     |  ____mmuuttaabbllee__kkeeyyss____ = frozenset({'assets', 'bbox', 'collection', 'created...
-     |
-     |  ____ooppttiioonnaall__kkeeyyss____ = frozenset()
-     |
-     |  ____oorriigg__bbaasseess____ = (<function TypedDict>,)
-     |
-     |  ____rreeaaddoonnllyy__kkeeyyss____ = frozenset()
-     |
-     |  ____rreeqquuiirreedd__kkeeyyss____ = frozenset({'assets', 'bbox', 'collection', 'create...
-     |
-     |  ____ttoottaall____ = True
-     |
-     |  ----------------------------------------------------------------------
-     |  Methods inherited from builtins.dict:
-     |
-     |  ____ccoonnttaaiinnss____(self, key, /)
-     |      True if the dictionary has the specified key, else False.
-     |
-     |  ____ddeelliitteemm____(self, key, /)
-     |      Delete self[key].
-     |
-     |  ____eeqq____(self, value, /)
-     |      Return self==value.
-     |
-     |  ____ggee____(self, value, /)
-     |      Return self>=value.
-     |
-     |  ____ggeettaattttrriibbuuttee____(self, name, /)
-     |      Return getattr(self, name).
-     |
-     |  ____ggeettiitteemm____(self, key, /)
-     |      Return self[key].
-     |
-     |  ____ggtt____(self, value, /)
-     |      Return self>value.
-     |
-     |  ____iinniitt____(self, /, *args, **kwargs)
-     |      Initialize self.  See help(type(self)) for accurate signature.
-     |
-     |  ____iioorr____(self, value, /)
-     |      Return self|=value.
-     |
-     |  ____iitteerr____(self, /)
-     |      Implement iter(self).
-     |
-     |  ____llee____(self, value, /)
-     |      Return self<=value.
-     |
-     |  ____lleenn____(self, /)
-     |      Return len(self).
-     |
-     |  ____lltt____(self, value, /)
-     |      Return self<value.
-     |
-     |  ____nnee____(self, value, /)
-     |      Return self!=value.
-     |
-     |  ____oorr____(self, value, /)
-     |      Return self|value.
-     |
-     |  ____rreepprr____(self, /)
-     |      Return repr(self).
-     |
-     |  ____rreevveerrsseedd____(self, /)
-     |      Return a reverse iterator over the dict keys.
-     |
-     |  ____rroorr____(self, value, /)
-     |      Return value|self.
-     |
-     |  ____sseettiitteemm____(self, key, value, /)
-     |      Set self[key] to value.
-     |
-     |  ____ssiizzeeooff____(self, /)
-     |      Return the size of the dict in memory, in bytes.
-     |
-     |  cclleeaarr(self, /)
-     |      Remove all items from the dict.
-     |
-     |  ccooppyy(self, /)
-     |      Return a shallow copy of the dict.
-     |
-     |  ggeett(self, key, default=None, /)
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  iitteemmss(self, /)
-     |      Return a set-like object providing a view on the dict's items.
-     |
-     |  kkeeyyss(self, /)
-     |      Return a set-like object providing a view on the dict's keys.
-     |
-     |  ppoopp(self, key, default=<unrepresentable>, /)
-     |      D.pop(k[,d]) -> v, remove specified key and return the corresponding value.
-     |
-     |      If the key is not found, return the default if given; otherwise,
-     |      raise a KeyError.
-     |
-     |  ppooppiitteemm(self, /)
-     |      Remove and return a (key, value) pair as a 2-tuple.
-     |
-     |      Pairs are returned in LIFO (last-in, first-out) order.
-     |      Raises KeyError if the dict is empty.
-     |
-     |  sseettddeeffaauulltt(self, key, default=None, /)
-     |      Insert key with a value of default if key is not in the dictionary.
-     |
-     |      Return the value for key if key is in the dictionary, else default.
-     |
-     |  uuppddaattee(...)
-     |      D.update([E, ]**F) -> None.  Update D from mapping/iterable E and F.
-     |      If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k]
-     |      If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
-     |      In either case, this is followed by: for k in F:  D[k] = F[k]
-     |
-     |  vvaalluueess(self, /)
-     |      Return an object providing a view on the dict's values.
-     |
-     |  ----------------------------------------------------------------------
-     |  Class methods inherited from builtins.dict:
-     |
-     |  ____ccllaassss__ggeettiitteemm____(object, /)
-     |      See PEP 585
-     |
-     |  ffrroommkkeeyyss(iterable, value=None, /)
-     |      Create a new dictionary with keys from iterable and values set to value.
-     |
-     |  ----------------------------------------------------------------------
-     |  Static methods inherited from builtins.dict:
-     |
-     |  ____nneeww____(*args, **kwargs) class method of builtins.dict
-     |      Create and return a new object.  See help(type) for accurate signature.
-     |
-     |  ----------------------------------------------------------------------
-     |  Data and other attributes inherited from builtins.dict:
-     |
-     |  ____hhaasshh____ = None
+<dl><dt><strong>__optional_keys__</strong> = frozenset()</dl>
 
-FFUUNNCCTTIIOONNSS
-    llooaadd__eexxaammppllee__aaooii() -> dict
-        Return the fixed public polygon geometry for STAC intersects queries.
+<dl><dt><strong>__orig_bases__</strong> = (&lt;function TypedDict&gt;,)</dl>
 
-    llooaadd__eexxaammppllee__cceenntteerr() -> tuple[float, float]
-        Return the longitude/latitude area centroid of the public example polygon.
+<dl><dt><strong>__readonly_keys__</strong> = frozenset()</dl>
 
-        This planar geographic centroid selects one demonstration chip, not a
-        geodesic regional aggregate or a promise of complete imagery coverage.
+<dl><dt><strong>__required_keys__</strong> = frozenset({'href', 'key', 'projection', 'roles', 'type'})</dl>
 
-    llooaadd__eexxaammppllee__ffeeaattuurree() -> dict
-        Load the packaged synthetic, public example AOI Feature.
+<dl><dt><strong>__total__</strong> = True</dl>
 
-    ppaarrssee__ttiimmee(value: str) -> datetime.datetime
-        Parse an ISO8601 timestamp with a required timezone and normalize to UTC.
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="AssetRecord-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
 
-    rreeaadd__mmaanniiffeesstt(path: pathlib._local.Path) -> dict
-        Read schema 1 and enforce the fixed public AOI and each configured route.
+<dl><dt><a name="AssetRecord-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
 
-    ssccrruubb(value: Any) -> Any
-        Recursively remove URL query strings and nonfinite values from output.
+<dl><dt><a name="AssetRecord-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
 
-    ttiimmeessttaammpp(value: datetime.datetime) -> str
-        Serialize an aware timestamp as UTC RFC3339.
+<dl><dt><a name="AssetRecord-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
 
-    uunnssiiggnneedd__uurrll(value: str) -> str
-        Remove URL user info, query credentials, and fragments before persistence.
+<dl><dt><a name="AssetRecord-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
 
-    uuttcc__nnooww() -> datetime.datetime
-        Return an aware UTC wall-clock timestamp.
+<dl><dt><a name="AssetRecord-__getitem__"><strong>__getitem__</strong></a>(self, key, /)</dt><dd><span class="code">Return&nbsp;self[key].</span></dd></dl>
 
-    wwrriittee__jjssoonn(value: Any, destination: pathlib._local.Path) -> None
-        Atomically write sanitized strict JSON; the parent directory must exist.
+<dl><dt><a name="AssetRecord-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
 
-DDAATTAA
-    OOPPTTIICCAALL = ('blue', 'green', 'red', 'nir', 'swir16', 'swir22')
-    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
-    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
-    UUTTCC = datetime.timezone.utc
+<dl><dt><a name="AssetRecord-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
 
-FFIILLEE
-    demeter/stac/schema.py
+<dl><dt><a name="AssetRecord-__ior__"><strong>__ior__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|=value.</span></dd></dl>
 
+<dl><dt><a name="AssetRecord-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__or__"><strong>__or__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__reversed__"><strong>__reversed__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-__sizeof__"><strong>__sizeof__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-clear"><strong>clear</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-copy"><strong>copy</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-items"><strong>items</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;items.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-keys"><strong>keys</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-pop"><strong>pop</strong></a>(self, key, default=&lt;unrepresentable&gt;, /)</dt><dd><span class="code">D.<a href="#AssetRecord-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-popitem"><strong>popitem</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;as&nbsp;a&nbsp;2-tuple.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;(last-in,&nbsp;first-out)&nbsp;order.<br>
+Raises&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-setdefault"><strong>setdefault</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-update"><strong>update</strong></a>(...)</dt><dd><span class="code">D.<a href="#AssetRecord-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;mapping/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#AssetRecord-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E.<a href="#AssetRecord-keys">keys</a>():&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;lacks&nbsp;a&nbsp;.<a href="#AssetRecord-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k&nbsp;in&nbsp;F:&nbsp;&nbsp;D[k]&nbsp;=&nbsp;F[k]</span></dd></dl>
+
+<dl><dt><a name="AssetRecord-values"><strong>values</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;an&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;values.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="AssetRecord-__class_getitem__"><strong>__class_getitem__</strong></a>(object, /)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<dl><dt><a name="AssetRecord-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None, /)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="AssetRecord-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="CatalogResult">class <strong>CatalogResult</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Result&nbsp;of&nbsp;one&nbsp;provider/collection&nbsp;search:&nbsp;items&nbsp;plus&nbsp;status&nbsp;and&nbsp;errors.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.schema.html#CatalogResult">CatalogResult</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'collection': &lt;class 'str'&gt;, 'collection_metadata': &lt;class 'dict'&gt;, 'complete': &lt;class 'bool'&gt;, 'completed_at': &lt;class 'str'&gt;, 'error_code': str | None, 'error_message': str | None, 'items': list[demeter.stac.schema.ItemRecord], 'provider': &lt;class 'str'&gt;, 'query_end': &lt;class 'str'&gt;, 'query_start': &lt;class 'str'&gt;, ...}</dl>
+
+<dl><dt><strong>__mutable_keys__</strong> = frozenset({'collection', 'collection_metadata', 'complete', 'completed_at', 'error_code', 'error_message', ...})</dl>
+
+<dl><dt><strong>__optional_keys__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (&lt;function TypedDict&gt;,)</dl>
+
+<dl><dt><strong>__readonly_keys__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__required_keys__</strong> = frozenset({'collection', 'collection_metadata', 'complete', 'completed_at', 'error_code', 'error_message', ...})</dl>
+
+<dl><dt><strong>__total__</strong> = True</dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="CatalogResult-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__getitem__"><strong>__getitem__</strong></a>(self, key, /)</dt><dd><span class="code">Return&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__ior__"><strong>__ior__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|=value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__or__"><strong>__or__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__reversed__"><strong>__reversed__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-__sizeof__"><strong>__sizeof__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-clear"><strong>clear</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-copy"><strong>copy</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-items"><strong>items</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;items.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-keys"><strong>keys</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-pop"><strong>pop</strong></a>(self, key, default=&lt;unrepresentable&gt;, /)</dt><dd><span class="code">D.<a href="#CatalogResult-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-popitem"><strong>popitem</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;as&nbsp;a&nbsp;2-tuple.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;(last-in,&nbsp;first-out)&nbsp;order.<br>
+Raises&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-setdefault"><strong>setdefault</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-update"><strong>update</strong></a>(...)</dt><dd><span class="code">D.<a href="#CatalogResult-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;mapping/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#CatalogResult-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E.<a href="#CatalogResult-keys">keys</a>():&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;lacks&nbsp;a&nbsp;.<a href="#CatalogResult-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k&nbsp;in&nbsp;F:&nbsp;&nbsp;D[k]&nbsp;=&nbsp;F[k]</span></dd></dl>
+
+<dl><dt><a name="CatalogResult-values"><strong>values</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;an&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;values.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="CatalogResult-__class_getitem__"><strong>__class_getitem__</strong></a>(object, /)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<dl><dt><a name="CatalogResult-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None, /)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="CatalogResult-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ItemRecord">class <strong>ItemRecord</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Normalized&nbsp;STAC&nbsp;item:&nbsp;unsigned&nbsp;metadata&nbsp;only,&nbsp;never&nbsp;signed&nbsp;URLs.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.schema.html#ItemRecord">ItemRecord</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'assets': dict[str, demeter.stac.schema.AssetRecord], 'bbox': list | None, 'collection': &lt;class 'str'&gt;, 'created': str | None, 'datetime': str | None, 'end_datetime': str | None, 'geometry': dict | None, 'id': &lt;class 'str'&gt;, 'instrument_mode': str | None, 'license': str | None, ...}</dl>
+
+<dl><dt><strong>__mutable_keys__</strong> = frozenset({'assets', 'bbox', 'collection', 'created', 'datetime', 'end_datetime', ...})</dl>
+
+<dl><dt><strong>__optional_keys__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__orig_bases__</strong> = (&lt;function TypedDict&gt;,)</dl>
+
+<dl><dt><strong>__readonly_keys__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__required_keys__</strong> = frozenset({'assets', 'bbox', 'collection', 'created', 'datetime', 'end_datetime', ...})</dl>
+
+<dl><dt><strong>__total__</strong> = True</dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="ItemRecord-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__getitem__"><strong>__getitem__</strong></a>(self, key, /)</dt><dd><span class="code">Return&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__ior__"><strong>__ior__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|=value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__or__"><strong>__or__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__reversed__"><strong>__reversed__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-__sizeof__"><strong>__sizeof__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;size&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-clear"><strong>clear</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-copy"><strong>copy</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-items"><strong>items</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;items.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-keys"><strong>keys</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;set-like&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-pop"><strong>pop</strong></a>(self, key, default=&lt;unrepresentable&gt;, /)</dt><dd><span class="code">D.<a href="#ItemRecord-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-popitem"><strong>popitem</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;as&nbsp;a&nbsp;2-tuple.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;(last-in,&nbsp;first-out)&nbsp;order.<br>
+Raises&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-setdefault"><strong>setdefault</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-update"><strong>update</strong></a>(...)</dt><dd><span class="code">D.<a href="#ItemRecord-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;mapping/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#ItemRecord-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E.<a href="#ItemRecord-keys">keys</a>():&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;lacks&nbsp;a&nbsp;.<a href="#ItemRecord-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k&nbsp;in&nbsp;F:&nbsp;&nbsp;D[k]&nbsp;=&nbsp;F[k]</span></dd></dl>
+
+<dl><dt><a name="ItemRecord-values"><strong>values</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;an&nbsp;object&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>'s&nbsp;values.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="ItemRecord-__class_getitem__"><strong>__class_getitem__</strong></a>(object, /)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<dl><dt><a name="ItemRecord-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None, /)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="ItemRecord-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;object.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-load_example_aoi"><strong>load_example_aoi</strong></a>() -&gt; dict</dt><dd><span class="code">Return&nbsp;the&nbsp;fixed&nbsp;public&nbsp;polygon&nbsp;geometry&nbsp;for&nbsp;STAC&nbsp;intersects&nbsp;queries.</span></dd></dl>
+ <dl><dt><a name="-load_example_center"><strong>load_example_center</strong></a>() -&gt; tuple[float, float]</dt><dd><span class="code">Return&nbsp;the&nbsp;longitude/latitude&nbsp;area&nbsp;centroid&nbsp;of&nbsp;the&nbsp;public&nbsp;example&nbsp;polygon.<br>
+&nbsp;<br>
+This&nbsp;planar&nbsp;geographic&nbsp;centroid&nbsp;selects&nbsp;one&nbsp;demonstration&nbsp;chip,&nbsp;not&nbsp;a<br>
+geodesic&nbsp;regional&nbsp;aggregate&nbsp;or&nbsp;a&nbsp;promise&nbsp;of&nbsp;complete&nbsp;imagery&nbsp;coverage.</span></dd></dl>
+ <dl><dt><a name="-load_example_feature"><strong>load_example_feature</strong></a>() -&gt; dict</dt><dd><span class="code">Load&nbsp;the&nbsp;packaged&nbsp;synthetic,&nbsp;public&nbsp;example&nbsp;AOI&nbsp;Feature.</span></dd></dl>
+ <dl><dt><a name="-parse_time"><strong>parse_time</strong></a>(value: str) -&gt; datetime.datetime</dt><dd><span class="code">Parse&nbsp;an&nbsp;ISO8601&nbsp;timestamp&nbsp;with&nbsp;a&nbsp;required&nbsp;timezone&nbsp;and&nbsp;normalize&nbsp;to&nbsp;UTC.</span></dd></dl>
+ <dl><dt><a name="-read_manifest"><strong>read_manifest</strong></a>(path: pathlib._local.Path) -&gt; dict</dt><dd><span class="code">Read&nbsp;schema&nbsp;1&nbsp;and&nbsp;enforce&nbsp;the&nbsp;fixed&nbsp;public&nbsp;AOI&nbsp;and&nbsp;each&nbsp;configured&nbsp;route.</span></dd></dl>
+ <dl><dt><a name="-scrub"><strong>scrub</strong></a>(value: Any) -&gt; Any</dt><dd><span class="code">Recursively&nbsp;remove&nbsp;URL&nbsp;query&nbsp;strings&nbsp;and&nbsp;nonfinite&nbsp;values&nbsp;from&nbsp;output.</span></dd></dl>
+ <dl><dt><a name="-timestamp"><strong>timestamp</strong></a>(value: datetime.datetime) -&gt; str</dt><dd><span class="code">Serialize&nbsp;an&nbsp;aware&nbsp;timestamp&nbsp;as&nbsp;UTC&nbsp;<a href="https://www.rfc-editor.org/rfc/rfc3339.txt">RFC3339</a>.</span></dd></dl>
+ <dl><dt><a name="-unsigned_url"><strong>unsigned_url</strong></a>(value: str) -&gt; str</dt><dd><span class="code">Remove&nbsp;URL&nbsp;user&nbsp;info,&nbsp;query&nbsp;credentials,&nbsp;and&nbsp;fragments&nbsp;before&nbsp;persistence.</span></dd></dl>
+ <dl><dt><a name="-utc_now"><strong>utc_now</strong></a>() -&gt; datetime.datetime</dt><dd><span class="code">Return&nbsp;an&nbsp;aware&nbsp;UTC&nbsp;wall-clock&nbsp;timestamp.</span></dd></dl>
+ <dl><dt><a name="-write_json"><strong>write_json</strong></a>(value: Any, destination: pathlib._local.Path) -&gt; None</dt><dd><span class="code">Atomically&nbsp;write&nbsp;sanitized&nbsp;strict&nbsp;JSON;&nbsp;the&nbsp;parent&nbsp;directory&nbsp;must&nbsp;exist.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>OPTICAL</strong> = ('blue', 'green', 'red', 'nir', 'swir16', 'swir22')<br>
+<strong>PAIRS</strong> = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': 'vh', 'vv': 'vv'}, 'instrument_mode': 'IW', 'probe': ['vv', 'vh'], 'quality': []}, ('earth-search', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('earth-search', 'sentinel-2-c1-l2a'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'scl'], 'quality': ['scl']}, ('planetary-computer', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('planetary-computer', 'modis-09A1-061'): {'bands': {'band1': 'sur_refl_b01', 'band2': 'sur_refl_b02', 'band3': 'sur_refl_b03', 'band4': 'sur_refl_b04', 'band5': 'sur_refl_b05', 'band6': 'sur_refl_b06', 'band7': 'sur_refl_b07'}, 'probe': ['sur_refl_b01', 'sur_refl_state_500m'], 'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year']}, ('planetary-computer', 'modis-43A4-061'): {'bands': {'band1': 'Nadir_Reflectance_Band1', 'band2': 'Nadir_Reflectance_Band2', 'band3': 'Nadir_Reflectance_Band3', 'band4': 'Nadir_Reflectance_Band4', 'band5': 'Nadir_Reflectance_Band5', 'band6': 'Nadir_Reflectance_Band6', 'band7': 'Nadir_Reflectance_Band7'}, 'probe': ['Nadir_Reflectance_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band1'], 'quality': ['BRDF_Albedo_Band_Mandatory_Quality_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band2', 'BRDF_Albedo_Band_Mandatory_Quality_Band3', 'BRDF_Albedo_Band_Mandatory_Quality_Band4', 'BRDF_Albedo_Band_Mandatory_Quality_Band5', 'BRDF_Albedo_Band_Mandatory_Quality_Band6', 'BRDF_Albedo_Band_Mandatory_Quality_Band7']}, ('planetary-computer', 'sentinel-2-l2a'): {'bands': {'blue': 'B02', 'green': 'B03', 'nir': 'B08', 'red': 'B04', 'swir16': 'B11', 'swir22': 'B12'}, 'probe': ['B04', 'SCL'], 'quality': ['SCL']}}<br>
+<strong>ROOTS</strong> = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu/v1', 'earth-search': 'https://earth-search.aws.element84.com/v1', 'planetary-computer': 'https://planetarycomputer.microsoft.com/api/stac/v1'}<br>
+<strong>UTC</strong> = datetime.timezone.utc</td></tr></table>
+</body></html>

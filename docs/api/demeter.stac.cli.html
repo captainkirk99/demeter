@@ -1,12 +1,39 @@
-Python Library Documentation: module demeter.stac.cli in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.cli</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.cli</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/cli.py">demeter/stac/cli.py</a></td></tr></table>
+    <p><span class="code">Command-line&nbsp;entry&nbsp;point&nbsp;for&nbsp;the&nbsp;fixed&nbsp;public&nbsp;STAC&nbsp;experiment.<br>
+&nbsp;<br>
+The&nbsp;demeter-stac&nbsp;commands&nbsp;discover&nbsp;scenes,&nbsp;probe&nbsp;small&nbsp;raster&nbsp;windows,&nbsp;collect<br>
+first-seen&nbsp;polling&nbsp;state,&nbsp;report&nbsp;timing&nbsp;bounds,&nbsp;and&nbsp;test&nbsp;Sentinel-1&nbsp;chipping<br>
+feasibility.&nbsp;They&nbsp;establish&nbsp;data&nbsp;access&nbsp;before&nbsp;the&nbsp;separate&nbsp;demeter-embed&nbsp;Clay<br>
+path,&nbsp;but&nbsp;do&nbsp;not&nbsp;load&nbsp;a&nbsp;checkpoint,&nbsp;create&nbsp;Clay&nbsp;embeddings,&nbsp;or&nbsp;detect&nbsp;events.<br>
+Public&nbsp;AOI&nbsp;and&nbsp;no-paid-fallback&nbsp;restrictions&nbsp;apply&nbsp;to&nbsp;every&nbsp;command;&nbsp;nonzero<br>
+exit&nbsp;statuses&nbsp;distinguish&nbsp;incomplete&nbsp;evidence&nbsp;from&nbsp;successful&nbsp;operations.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.cli - Command-line entry point for the fixed public STAC experiment.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    mmaaiinn(argv: list[str] | None = None) -> int
-        Run search/probe/watch/report; return 0 for success, 1 incomplete, 2 bad input.
-
-FFIILLEE
-    demeter/stac/cli.py
-
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>(argv: list[str] | None = None) -&gt; int</dt><dd><span class="code">Run&nbsp;search/probe/watch/report;&nbsp;return&nbsp;0&nbsp;for&nbsp;success,&nbsp;1&nbsp;incomplete,&nbsp;2&nbsp;bad&nbsp;input.</span></dd></dl>
+</td></tr></table>
+</body></html>

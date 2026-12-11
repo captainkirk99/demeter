@@ -1,4 +1,14 @@
-"""SQLite schema, versioned migrations, and the seeded public field."""
+"""SQLite schema, versioned migrations, and the seeded public field.
+
+The observation database preserves successful Clay results together with their
+acquisition, grid, quality and model-contract provenance. A minimal public AOI
+row associates context chips with the demonstration experiment, not a private
+field-only aggregate. This module manages connections/schema and seeds that
+row; it does not import Clay, recompute vectors, select baselines, or infer
+agricultural conditions. Polling state is a separate database in stac.watch.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import json
 import sqlite3

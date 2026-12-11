@@ -1,40 +1,67 @@
-Python Library Documentation: module demeter.stac.watch in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.watch</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.watch</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/watch.py">demeter/stac/watch.py</a></td></tr></table>
+    <p><span class="code">Restartable,&nbsp;explicitly&nbsp;experimental&nbsp;first-seen&nbsp;catalog&nbsp;polling.<br>
+&nbsp;<br>
+Each&nbsp;poll&nbsp;searches&nbsp;configured&nbsp;routes&nbsp;and&nbsp;transactionally&nbsp;records&nbsp;first-seen<br>
+items&nbsp;plus&nbsp;query&nbsp;success/failure&nbsp;in&nbsp;an&nbsp;AOI-bound&nbsp;SQLite&nbsp;experiment.&nbsp;Restarting<br>
+preserves&nbsp;history;&nbsp;failed/capped&nbsp;searches&nbsp;cannot&nbsp;establish&nbsp;absence&nbsp;evidence.<br>
+The&nbsp;scheduler&nbsp;skips&nbsp;missed&nbsp;slots&nbsp;instead&nbsp;of&nbsp;building&nbsp;a&nbsp;queue&nbsp;of&nbsp;delayed&nbsp;polls.<br>
+No&nbsp;imagery&nbsp;or&nbsp;Clay&nbsp;encoder&nbsp;is&nbsp;used:&nbsp;this&nbsp;measures&nbsp;catalog&nbsp;availability,&nbsp;not<br>
+model&nbsp;inference,&nbsp;quality-screened&nbsp;observations,&nbsp;or&nbsp;pass-to-alert&nbsp;delivery.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.watch - Restartable, explicitly experimental first-seen catalog polling.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    ooppeenn__ssttaattee(path: pathlib._local.Path, *, create: bool = False) -> sqlite3.Connection
-        Open schema-1 state; require matching AOI identity before polling writes.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-open_state"><strong>open_state</strong></a>(path: pathlib._local.Path, *, create: bool = False) -&gt; sqlite3.Connection</dt><dd><span class="code">Open&nbsp;schema-1&nbsp;state;&nbsp;require&nbsp;matching&nbsp;AOI&nbsp;identity&nbsp;before&nbsp;polling&nbsp;writes.<br>
+&nbsp;<br>
+New&nbsp;states&nbsp;bind&nbsp;their&nbsp;public&nbsp;AOI.&nbsp;Untagged&nbsp;historical&nbsp;states&nbsp;remain&nbsp;readable<br>
+for&nbsp;reports&nbsp;but&nbsp;cannot&nbsp;be&nbsp;resumed&nbsp;under&nbsp;a&nbsp;different&nbsp;query&nbsp;experiment.</span></dd></dl>
+ <dl><dt><a name="-poll_once"><strong>poll_once</strong></a>(state_path: pathlib._local.Path, *, now, lookback_days: int = 60) -&gt; dict</dt><dd><span class="code">Poll&nbsp;all&nbsp;routes&nbsp;and&nbsp;commit&nbsp;each&nbsp;completed&nbsp;result,&nbsp;preserving&nbsp;first-seen&nbsp;time.<br>
+&nbsp;<br>
+Failed&nbsp;or&nbsp;capped&nbsp;queries&nbsp;cannot&nbsp;establish&nbsp;absence&nbsp;evidence.&nbsp;The&nbsp;first&nbsp;complete<br>
+query&nbsp;establishes&nbsp;a&nbsp;baseline;&nbsp;items&nbsp;seen&nbsp;before&nbsp;it&nbsp;remain&nbsp;left-censored.</span></dd></dl>
+ <dl><dt><a name="-watch"><strong>watch</strong></a>(
+    state_path: pathlib._local.Path,
+    *,
+    duration_hours: float,
+    interval_seconds: int,
+    lookback_days: int = 60,
+    clock=&lt;function utc_now at 0x…&gt;,
+    monotonic=&lt;built-in function monotonic&gt;,
+    sleep=&lt;built-in function sleep&gt;
+) -&gt; int</dt><dd><span class="code">Poll&nbsp;sequentially&nbsp;on&nbsp;scheduled&nbsp;slots;&nbsp;restart&nbsp;state&nbsp;without&nbsp;rewriting&nbsp;history.<br>
+&nbsp;<br>
+Clock,&nbsp;monotonic&nbsp;timer,&nbsp;and&nbsp;sleeper&nbsp;can&nbsp;be&nbsp;injected&nbsp;in&nbsp;offline&nbsp;tests.&nbsp;Missed<br>
+slots&nbsp;are&nbsp;skipped,&nbsp;never&nbsp;queued.&nbsp;Ctrl-C&nbsp;preserves&nbsp;completed&nbsp;transactions.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        New states bind their public AOI. Untagged historical states remain readable
-        for reports but cannot be resumed under a different query experiment.
-
-    ppoollll__oonnccee(state_path: pathlib._local.Path, *, now, lookback_days: int = 60) -> dict
-        Poll all routes and commit each completed result, preserving first-seen time.
-
-        Failed or capped queries cannot establish absence evidence. The first complete
-        query establishes a baseline; items seen before it remain left-censored.
-
-    wwaattcchh(
-        state_path: pathlib._local.Path,
-        *,
-        duration_hours: float,
-        interval_seconds: int,
-        lookback_days: int = 60,
-        clock=<function utc_now at 0x…>,
-        monotonic=<built-in function monotonic>,
-        sleep=<built-in function sleep>
-    ) -> int
-        Poll sequentially on scheduled slots; restart state without rewriting history.
-
-        Clock, monotonic timer, and sleeper can be injected in offline tests. Missed
-        slots are skipped, never queued. Ctrl-C preserves completed transactions.
-
-DDAATTAA
-    DDDDLL = '\nCREATE TABLE polls (\n id INTEGER PRIMARY KEY, p...REATE TABL...
-    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
-
-FFIILLEE
-    demeter/stac/watch.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DDL</strong> = '<span class="repr">\n</span>CREATE TABLE polls (<span class="repr">\n</span> id INTEGER PRIMARY KEY, p...REATE TABLE experiment (aoi_json TEXT NOT NULL);<span class="repr">\n</span>'<br>
+<strong>PAIRS</strong> = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': 'vh', 'vv': 'vv'}, 'instrument_mode': 'IW', 'probe': ['vv', 'vh'], 'quality': []}, ('earth-search', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('earth-search', 'sentinel-2-c1-l2a'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'scl'], 'quality': ['scl']}, ('planetary-computer', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('planetary-computer', 'modis-09A1-061'): {'bands': {'band1': 'sur_refl_b01', 'band2': 'sur_refl_b02', 'band3': 'sur_refl_b03', 'band4': 'sur_refl_b04', 'band5': 'sur_refl_b05', 'band6': 'sur_refl_b06', 'band7': 'sur_refl_b07'}, 'probe': ['sur_refl_b01', 'sur_refl_state_500m'], 'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year']}, ('planetary-computer', 'modis-43A4-061'): {'bands': {'band1': 'Nadir_Reflectance_Band1', 'band2': 'Nadir_Reflectance_Band2', 'band3': 'Nadir_Reflectance_Band3', 'band4': 'Nadir_Reflectance_Band4', 'band5': 'Nadir_Reflectance_Band5', 'band6': 'Nadir_Reflectance_Band6', 'band7': 'Nadir_Reflectance_Band7'}, 'probe': ['Nadir_Reflectance_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band1'], 'quality': ['BRDF_Albedo_Band_Mandatory_Quality_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band2', 'BRDF_Albedo_Band_Mandatory_Quality_Band3', 'BRDF_Albedo_Band_Mandatory_Quality_Band4', 'BRDF_Albedo_Band_Mandatory_Quality_Band5', 'BRDF_Albedo_Band_Mandatory_Quality_Band6', 'BRDF_Albedo_Band_Mandatory_Quality_Band7']}, ('planetary-computer', 'sentinel-2-l2a'): {'bands': {'blue': 'B02', 'green': 'B03', 'nir': 'B08', 'red': 'B04', 'swir16': 'B11', 'swir22': 'B12'}, 'probe': ['B04', 'SCL'], 'quality': ['SCL']}}</td></tr></table>
+</body></html>

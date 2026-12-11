@@ -1,3 +1,5 @@
+"""Test catalog discovery/transport before Clay input preparation, entirely offline."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 from datetime import UTC, datetime
@@ -15,6 +17,7 @@ END = datetime(2026, 12, 1, tzinfo=UTC)
 
 
 def make_item(collection, item_id='one', platform='landsat-9'):
+    """Construct a public synthetic STAC item with collection-appropriate defaults."""
     item = pystac.Item(item_id, load_example_aoi(), [-122.45, 35.0, -118.75, 40.2], START,
                        {'platform': platform}, collection=collection)
     if collection == 'sentinel-1-grd':
@@ -23,9 +26,11 @@ def make_item(collection, item_id='one', platform='landsat-9'):
 
 
 def fake_client(monkeypatch, items):
+    """Install a catalog double and return its captured search arguments."""
     calls = []
 
     def search(**kwargs):
+        """Record one search and expose the supplied item/page iterator."""
         calls.append(kwargs)
         return SimpleNamespace(items=lambda: iter(items))
 
@@ -37,6 +42,7 @@ def fake_client(monkeypatch, items):
 
 @pytest.mark.parametrize('provider,collection', PAIRS)
 def test_all_routes_and_pagination_interface(monkeypatch, provider, collection):
+    """Check explicit routes, AOI, page size, deduplication and inherited license."""
     item = make_item(collection)
     calls = fake_client(monkeypatch, [item, item, make_item(collection, 'second')])
     result = catalog.query_catalog(provider, collection, start=START, end=END)
@@ -48,6 +54,7 @@ def test_all_routes_and_pagination_interface(monkeypatch, provider, collection):
 
 
 def test_landsat_restriction_and_raw_cap(monkeypatch):
+    """Filter older Landsat platforms while counting raw items toward the safety cap."""
     fake_client(monkeypatch, [make_item('landsat-c2-l2', 'old', 'landsat-7'), make_item('landsat-c2-l2')])
     result = catalog.query_catalog('earth-search', 'landsat-c2-l2', start=START, end=END)
     assert [i['id'] for i in result['items']] == ['one']
@@ -56,6 +63,7 @@ def test_landsat_restriction_and_raw_cap(monkeypatch):
 
 
 def test_empty_and_invalid_bounds(monkeypatch):
+    """Distinguish a valid empty result from unsupported routes or reversed dates."""
     fake_client(monkeypatch, [])
     result = catalog.query_catalog('earth-search', 'landsat-c2-l2', start=START, end=END)
     assert result['status'] == 'empty' and result['complete']
@@ -66,7 +74,9 @@ def test_empty_and_invalid_bounds(monkeypatch):
 
 
 def test_late_page_failure_preserves_partial_items(monkeypatch):
+    """Retain earlier-page items but mark the overall search incomplete."""
     def pages():
+        """Yield one item before simulating an unavailable later page."""
         yield make_item('landsat-c2-l2')
         raise ServiceError('http_error', status=503)
 
@@ -77,7 +87,9 @@ def test_late_page_failure_preserves_partial_items(monkeypatch):
 
 
 def test_missing_collection_and_continue(monkeypatch):
+    """Report unavailable collections without dropping independent provider routes."""
     def fail(*args, **kwargs):
+        """Simulate a terminal missing-collection HTTP response."""
         raise ServiceError('http_error', status=404)
 
     monkeypatch.setattr(catalog.Client, 'open', fail)
@@ -87,6 +99,7 @@ def test_missing_collection_and_continue(monkeypatch):
 
 
 def test_asset_inheritance(monkeypatch):
+    """Inherit collection asset definitions without retaining a signed href."""
     item = make_item('landsat-c2-l2')
     item.add_asset('red', pystac.Asset('https://landsateuwest.blob.core.windows.net/a.tif?sig=SECRET'))
     metadata = {'license': 'public-domain', 'item_assets': {'red': {'raster:bands': [{'scale': 0.1}], 'type': 'image/tiff'}}}
@@ -98,24 +111,30 @@ def test_asset_inheritance(monkeypatch):
 
 class Response:
     def __init__(self, status=200, headers=None, content=b'{}'):
+        """Create an in-memory requests response double."""
         self.status_code, self.headers, self.content = status, headers or {}, content
 
     def __enter__(self):
+        """Expose the response inside the transport's context manager."""
         return self
 
     def __exit__(self, *args):
+        """Propagate any exception from the simulated response context."""
         return False
 
     def iter_content(self, **kwargs):
+        """Yield a single synthetic streaming response chunk."""
         yield self.content
 
 
 @pytest.mark.parametrize('status,attempts', [(400, 1), (401, 1), (403, 1), (404, 1), (429, 3), (500, 3), (503, 3)])
 def test_http_attempt_limits(monkeypatch, status, attempts):
+    """Bound retries by status and retain explicit transport timeouts/isolation."""
     io = transport.BoundedIO()
     calls, waits = [], []
 
     def request(*args, **kwargs):
+        """Record each attempted request and return the configured HTTP status."""
         calls.append(kwargs)
         return Response(status)
 
@@ -130,11 +149,13 @@ def test_http_attempt_limits(monkeypatch, status, attempts):
 
 
 def test_network_retry_and_retry_after(monkeypatch):
+    """Honor bounded Retry-After waits and defer requests requiring excessive delay."""
     io = transport.BoundedIO()
     waits = []
     calls = iter([transport.requests.Timeout(), Response(429, {'Retry-After': '8'}), Response()])
 
     def request(*args, **kwargs):
+        """Replay a timeout, rate limit and success without using the network."""
         result = next(calls)
         if isinstance(result, Exception):
             raise result
@@ -152,11 +173,13 @@ def test_network_retry_and_retry_after(monkeypatch):
 @pytest.mark.parametrize('url', ['file:///etc/passwd', 'http://earth-search.aws.element84.com/v1',
                                 'https://earth-search.aws.element84.com.evil.test/', 'https://u:p@earth-search.aws.element84.com/'])
 def test_untrusted_service_links_rejected(url):
+    """Reject local, insecure, spoofed-host and authenticated service links."""
     with pytest.raises(ServiceError):
         transport.BoundedIO().read_text(url)
 
 
 def test_redirect_rejected_before_following(monkeypatch):
+    """Do not follow a catalog redirect to an untrusted destination."""
     io = transport.BoundedIO()
     monkeypatch.setattr(io.session, 'request', lambda *a, **k: Response(302, {'Location': 'http://127.0.0.1/'}))
     with pytest.raises(ServiceError, match='redirect'):
@@ -164,6 +187,7 @@ def test_redirect_rejected_before_following(monkeypatch):
 
 
 def sar_item(collection='sentinel-1-grd', item_id='s1', mode='IW', platform='sentinel-1c'):
+    """Add instrument, orbit and polarization metadata to a synthetic SAR item."""
     item = make_item(collection, item_id, platform)
     item.properties['sar:instrument_mode'] = mode
     item.properties['sat:orbit_state'] = 'descending'
@@ -174,6 +198,7 @@ def sar_item(collection='sentinel-1-grd', item_id='s1', mode='IW', platform='sen
 
 
 def test_sentinel1_route_exists_and_iw_filtering(monkeypatch):
+    """Keep IW items and their SAR provenance without restricting newer platforms."""
     assert ('copernicus-dataspace', 'sentinel-1-grd') in PAIRS
     fake_client(monkeypatch, [sar_item(item_id='iw'), sar_item(item_id='ew', mode='EW')])
     result = catalog.query_catalog('copernicus-dataspace', 'sentinel-1-grd', start=START, end=END)
@@ -185,6 +210,7 @@ def test_sentinel1_route_exists_and_iw_filtering(monkeypatch):
 
 
 def test_sentinel1_fallback_product_type_and_missing_properties(monkeypatch):
+    """Use product-type fallback conservatively when explicit instrument mode is absent."""
     item = sar_item(item_id='fallback')
     del item.properties['sar:instrument_mode']
     assert catalog.is_iw_grd(item)

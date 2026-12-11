@@ -1,4 +1,19 @@
-"""Bounded, public-AOI Sentinel-2 Collection 1 chipping and Clay normalization."""
+"""Bounded, public-AOI Sentinel-2 Collection 1 chipping and Clay normalization.
+
+Clay requires physically interpretable spectral channels, not arbitrary image
+colors. This module searches Earth Search, selects a usable observation, reads
+a 256x256 context chip at the public AOI centroid, aligns ten bands to a 10 m
+grid, applies asset scale/offset, and screens nodata and SCL classes. Values
+are converted to the pinned Clay training-unit interpretation and standardized;
+invalid pixels are mean-filled only after the joint quality gate passes.
+
+The returned pixels, mask, and unsigned provenance feed model.build_datacube.
+This module never initializes Clay or computes embeddings, spectral indices,
+field-only aggregates, or change scores. Radiometry compatibility with training
+remains an empirical acceptance gate; correct tensor shape alone is not proof.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import math
 import time
@@ -16,6 +31,7 @@ MAX_CANDIDATES = 20
 
 
 def _query_items(*, start, end):
+    """Return raw Earth Search items in UTC bounds, failing on the pagination cap."""
     from pystac_client import Client
 
     io = BoundedIO()
@@ -66,12 +82,18 @@ def select_scene(*, start: datetime, end: datetime, item_id: str | None = None) 
 
 
 def _open_raster(href):
+    """Open a previously validated raster asset inside the caller's GDAL context."""
     import rasterio
 
     return rasterio.open(href)
 
 
 def _asset(item, key):
+    """Return a trusted HTTPS TIFF href and required finite asset radiometry.
+
+    Reflectance bands require positive scale plus offset/nodata; SCL requires
+    nodata only. Reject missing metadata instead of inventing sensor values.
+    """
     try:
         asset = item['assets'][key]
         href = asset['href']
@@ -92,6 +114,7 @@ def _asset(item, key):
 
 
 def _validate_grid(dataset, resolution):
+    """Require a projected metre-based, single-band, north-up grid at the resolution."""
     import numpy as np
 
     t = dataset.transform
@@ -102,6 +125,12 @@ def _validate_grid(dataset, resolution):
 
 
 def _read_aligned(href, radiometry, *, transform, crs, quality=False):
+    """Read a bounded source window onto the 256x256 target grid plus validity.
+
+    Mask nodata before interpolation; reflectance becomes 10000xreflectance
+    with bilinear resampling. SCL stays categorical with nearest resampling.
+    Reject incompatible CRS, edge coverage and unexpectedly large windows.
+    """
     import numpy as np
     from rasterio.enums import Resampling
     from rasterio.warp import reproject
@@ -137,6 +166,13 @@ def _read_aligned(href, radiometry, *, transform, crs, quality=False):
 
 
 def _read_chip(item):
+    """Prepare one ten-band Clay chip, joint quality mask and unsigned provenance.
+
+    Center and snap the public AOI to B02, align SCL and spectral bands,
+    standardize against pinned metadata, and require 95% joint validity.
+    Return pixels [10,256,256] with invalid normalized locations set to zero;
+    no encoder is loaded and no pixels are written to disk.
+    """
     import numpy as np
     from rasterio.warp import transform as project
     from rasterio.windows import Window

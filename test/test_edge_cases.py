@@ -1,3 +1,5 @@
+"""Test acquisition/timing edge cases without invoking the downstream Clay model."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 import importlib
@@ -18,6 +20,7 @@ NOW = datetime(2026, 12, 9, tzinfo=UTC)
 
 
 def test_sanitized_interval_fixture():
+    """Preserve MODIS interval semantics and radiometry from unsigned fixtures."""
     path = Path(__file__).parent / 'fixtures/stac/modis-interval.json'
     value = catalog.normalize_item('planetary-computer', pystac.Item.from_dict(json.loads(path.read_text())), observed_at=NOW)
     assert value['datetime'] is None
@@ -25,7 +28,9 @@ def test_sanitized_interval_fixture():
 
 
 def test_api_errors_are_sanitized_and_routes_continue(monkeypatch):
+    """Report every failed route without leaking remote exception URL signatures."""
     def fail(*args, **kwargs):
+        """Raise a synthetic API error containing a disposable test signature."""
         raise APIError('bad https://example.org/a?sig=TEST_SECRET')
 
     monkeypatch.setattr(catalog.Client, 'open', fail)
@@ -35,6 +40,7 @@ def test_api_errors_are_sanitized_and_routes_continue(monkeypatch):
 
 
 def test_atomic_serialization_failure_retains_previous_file(tmp_path):
+    """Keep previous evidence intact on serialization failure and sanitize NaN."""
     path = tmp_path / 'evidence.json'
     write_json({'old': True}, path)
     with pytest.raises(TypeError):
@@ -45,6 +51,7 @@ def test_atomic_serialization_failure_retains_previous_file(tmp_path):
 
 
 def test_coverage_tolerates_completion_jitter_but_not_duplicates():
+    """Allow small timing jitter while rejecting duplicate-slot and failure inflation."""
     polls = [{'completed_at': timestamp(NOW + timedelta(seconds=n * 900 + (n % 3))), 'complete': True}
              for n in range(674)]
     assert _coverage(polls)['campaign_complete']
@@ -55,10 +62,12 @@ def test_coverage_tolerates_completion_jitter_but_not_duplicates():
 
 
 def test_revised_observation_time_is_excluded_without_rewriting_first_seen(monkeypatch, tmp_path):
+    """Mark revised acquisition timestamps anomalous without changing first-seen time."""
     state = tmp_path / 'state.sqlite'
     observations = []
 
     def query(p, c, *, start, end):
+        """Return current synthetic observations with deterministic poll timestamps."""
         return {'provider': p, 'collection': c, 'items': [dict(i, provider=p, collection=c) for i in observations],
                 'status': 'ok', 'complete': True, 'started_at': timestamp(end), 'completed_at': timestamp(end)}
 

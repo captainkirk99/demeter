@@ -1,24 +1,52 @@
-Python Library Documentation: module demeter.embedding.cli in demeter.embedding
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.embedding.cli</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.embedding.html" class="white">embedding</a>.cli</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/embedding/cli.py">demeter/embedding/cli.py</a></td></tr></table>
+    <p><span class="code">demeter-embed:&nbsp;run&nbsp;a&nbsp;public&nbsp;Sentinel-2&nbsp;chip&nbsp;or&nbsp;benchmark&nbsp;CPU&nbsp;and&nbsp;CUDA.<br>
+&nbsp;<br>
+The&nbsp;run&nbsp;command&nbsp;connects&nbsp;bounded,&nbsp;quality-screened&nbsp;optical&nbsp;input&nbsp;preparation<br>
+to&nbsp;the&nbsp;frozen&nbsp;Clay&nbsp;encoder,&nbsp;checks&nbsp;repeated&nbsp;CLS&nbsp;vectors&nbsp;numerically,&nbsp;and&nbsp;writes<br>
+a&nbsp;schema-1&nbsp;observation&nbsp;candidate&nbsp;with&nbsp;model/input&nbsp;provenance.&nbsp;benchmark&nbsp;uses<br>
+the&nbsp;same&nbsp;chip&nbsp;for&nbsp;isolated&nbsp;CPU/CUDA&nbsp;measurements.&nbsp;Neither&nbsp;command&nbsp;detects&nbsp;crop<br>
+stress,&nbsp;flooding,&nbsp;or&nbsp;fire;&nbsp;a&nbsp;successful&nbsp;embedding&nbsp;is&nbsp;an&nbsp;intermediate&nbsp;feature.<br>
+Optional&nbsp;ML&nbsp;imports&nbsp;are&nbsp;deferred&nbsp;until&nbsp;execution&nbsp;so&nbsp;help&nbsp;remains&nbsp;lightweight.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.<br>
+&nbsp;<br>
+Usage:&nbsp;demeter-embed&nbsp;run&nbsp;--start&nbsp;UTC&nbsp;--end&nbsp;UTC&nbsp;--checkpoint&nbsp;FILE&nbsp;--device&nbsp;cpu|cuda<br>
+--output&nbsp;JSON;&nbsp;demeter-embed&nbsp;benchmark&nbsp;additionally&nbsp;requires&nbsp;--cpu-hourly-usd<br>
+and&nbsp;--gpu-hourly-usd.&nbsp;Checkpoints&nbsp;and&nbsp;imagery&nbsp;are&nbsp;never&nbsp;downloaded&nbsp;implicitly.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.embedding.cli - demeter-embed: run a public Sentinel-2 chip or benchmark CPU and CUDA.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-DDEESSCCRRIIPPTTIIOONN
-    Usage: demeter-embed run --start UTC --end UTC --checkpoint FILE --device cpu|cuda
-    --output JSON; demeter-embed benchmark additionally requires --cpu-hourly-usd
-    and --gpu-hourly-usd. Checkpoints and imagery are never downloaded implicitly.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>(argv: list[str] | None = None) -&gt; int</dt><dd><span class="code">Write&nbsp;strict&nbsp;unsigned&nbsp;JSON;&nbsp;exit&nbsp;0&nbsp;success,&nbsp;1&nbsp;operation&nbsp;failure,&nbsp;2&nbsp;bad&nbsp;input.</span></dd></dl>
+ <dl><dt><a name="-parser"><strong>parser</strong></a>() -&gt; argparse.ArgumentParser</dt><dd><span class="code">Build&nbsp;an&nbsp;import-safe&nbsp;CLI&nbsp;parser&nbsp;without&nbsp;importing&nbsp;optional&nbsp;ML&nbsp;packages.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    mmaaiinn(argv: list[str] | None = None) -> int
-        Write strict unsigned JSON; exit 0 success, 1 operation failure, 2 bad input.
-
-    ppaarrsseerr() -> argparse.ArgumentParser
-        Build an import-safe CLI parser without importing optional ML packages.
-
-DDAATTAA
-    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
-    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
-
-FFIILLEE
-    demeter/embedding/cli.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CONDITIONING</strong> = 'omitted-zero-v1'<br>
+<strong>PREPROCESSING_VERSION</strong> = 's2-c1-clay15-v1'</td></tr></table>
+</body></html>

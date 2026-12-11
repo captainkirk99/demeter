@@ -1,20 +1,44 @@
-Python Library Documentation: module demeter.store.cli in demeter.store
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.store.cli</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.store.html" class="white">store</a>.cli</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/store/cli.py">demeter/store/cli.py</a></td></tr></table>
+    <p><span class="code">demeter-store:&nbsp;initialize,&nbsp;ingest,&nbsp;and&nbsp;list&nbsp;stored&nbsp;embedding&nbsp;observations.<br>
+&nbsp;<br>
+The&nbsp;CLI&nbsp;persists&nbsp;successful&nbsp;Clay&nbsp;observation&nbsp;candidates,&nbsp;lists&nbsp;chronological<br>
+metadata,&nbsp;or&nbsp;shows&nbsp;one&nbsp;decoded&nbsp;vector&nbsp;using&nbsp;the&nbsp;stdlib&nbsp;SQLite&nbsp;store.&nbsp;Clay&nbsp;is<br>
+not&nbsp;initialized&nbsp;or&nbsp;run&nbsp;here:&nbsp;inputs&nbsp;are&nbsp;existing&nbsp;local&nbsp;demeter-embed&nbsp;outputs,<br>
+not&nbsp;pixels&nbsp;or&nbsp;checkpoints.&nbsp;Listing/showing&nbsp;a&nbsp;vector&nbsp;does&nbsp;not&nbsp;assign&nbsp;it&nbsp;a&nbsp;health<br>
+meaning&nbsp;or&nbsp;create&nbsp;an&nbsp;alert;&nbsp;immutable&nbsp;ingest&nbsp;and&nbsp;provenance&nbsp;support&nbsp;later&nbsp;work.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.<br>
+&nbsp;<br>
+Usage:&nbsp;demeter-store&nbsp;init&nbsp;--db&nbsp;PATH;&nbsp;demeter-store&nbsp;ingest&nbsp;--db&nbsp;PATH&nbsp;FILE...;<br>
+demeter-store&nbsp;list&nbsp;--db&nbsp;PATH&nbsp;[--field&nbsp;ID]&nbsp;[--start&nbsp;UTC]&nbsp;[--end&nbsp;UTC]&nbsp;[--json].<br>
+The&nbsp;store&nbsp;never&nbsp;uses&nbsp;the&nbsp;network;&nbsp;unsigned&nbsp;local&nbsp;JSON&nbsp;files&nbsp;only.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.store.cli - demeter-store: initialize, ingest, and list stored embedding observations.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-DDEESSCCRRIIPPTTIIOONN
-    Usage: demeter-store init --db PATH; demeter-store ingest --db PATH FILE...;
-    demeter-store list --db PATH [--field ID] [--start UTC] [--end UTC] [--json].
-    The store never uses the network; unsigned local JSON files only.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>(argv: list[str] | None = None) -&gt; int</dt><dd><span class="code">Run&nbsp;init/ingest/list/show;&nbsp;return&nbsp;0&nbsp;success,&nbsp;1&nbsp;failure,&nbsp;2&nbsp;bad&nbsp;input.</span></dd></dl>
+ <dl><dt><a name="-parser"><strong>parser</strong></a>() -&gt; argparse.ArgumentParser</dt><dd><span class="code">Build&nbsp;the&nbsp;import-safe&nbsp;store&nbsp;CLI&nbsp;parser.</span></dd></dl>
+</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_default_field"><strong>_default_field</strong></a>(db) -&gt; str</dt><dd><span class="code">Return&nbsp;the&nbsp;first&nbsp;seeded&nbsp;field&nbsp;ID,&nbsp;or&nbsp;fail&nbsp;when&nbsp;the&nbsp;store&nbsp;contains&nbsp;no&nbsp;field.</span></dd></dl>
 
-FFUUNNCCTTIIOONNSS
-    mmaaiinn(argv: list[str] | None = None) -> int
-        Run init/ingest/list/show; return 0 success, 1 failure, 2 bad input.
-
-    ppaarrsseerr() -> argparse.ArgumentParser
-        Build the import-safe store CLI parser.
-
-FFIILLEE
-    demeter/store/cli.py
-
+</body></html>

@@ -1,29 +1,54 @@
-Python Library Documentation: module demeter.store.db in demeter.store
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.store.db</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.store.html" class="white">store</a>.db</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/store/db.py">demeter/store/db.py</a></td></tr></table>
+    <p><span class="code">SQLite&nbsp;schema,&nbsp;versioned&nbsp;migrations,&nbsp;and&nbsp;the&nbsp;seeded&nbsp;public&nbsp;field.<br>
+&nbsp;<br>
+The&nbsp;observation&nbsp;database&nbsp;preserves&nbsp;successful&nbsp;Clay&nbsp;results&nbsp;together&nbsp;with&nbsp;their<br>
+acquisition,&nbsp;grid,&nbsp;quality&nbsp;and&nbsp;model-contract&nbsp;provenance.&nbsp;A&nbsp;minimal&nbsp;public&nbsp;AOI<br>
+row&nbsp;associates&nbsp;context&nbsp;chips&nbsp;with&nbsp;the&nbsp;demonstration&nbsp;experiment,&nbsp;not&nbsp;a&nbsp;private<br>
+field-only&nbsp;aggregate.&nbsp;This&nbsp;module&nbsp;manages&nbsp;connections/schema&nbsp;and&nbsp;seeds&nbsp;that<br>
+row;&nbsp;it&nbsp;does&nbsp;not&nbsp;import&nbsp;Clay,&nbsp;recompute&nbsp;vectors,&nbsp;select&nbsp;baselines,&nbsp;or&nbsp;infer<br>
+agricultural&nbsp;conditions.&nbsp;Polling&nbsp;state&nbsp;is&nbsp;a&nbsp;separate&nbsp;database&nbsp;in&nbsp;stac.watch.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.store.db - SQLite schema, versioned migrations, and the seeded public field.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    mmiiggrraattee(conn: sqlite3.Connection) -> None
-        Apply pending schema migrations; idempotent and transactional.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-migrate"><strong>migrate</strong></a>(conn: sqlite3.Connection) -&gt; None</dt><dd><span class="code">Apply&nbsp;pending&nbsp;schema&nbsp;migrations;&nbsp;idempotent&nbsp;and&nbsp;transactional.</span></dd></dl>
+ <dl><dt><a name="-open_store"><strong>open_store</strong></a>(path: pathlib._local.Path, *, create: bool = False) -&gt; sqlite3.Connection</dt><dd><span class="code">Open&nbsp;a&nbsp;migrated&nbsp;observation&nbsp;store;&nbsp;create&nbsp;only&nbsp;when&nbsp;explicitly&nbsp;asked.<br>
+&nbsp;<br>
+Mirrors&nbsp;watch.open_state&nbsp;conventions:&nbsp;missing&nbsp;databases&nbsp;are&nbsp;refused&nbsp;unless<br>
+``create``,&nbsp;and&nbsp;a&nbsp;newer&nbsp;schema&nbsp;version&nbsp;is&nbsp;an&nbsp;error,&nbsp;never&nbsp;a&nbsp;downgrade.</span></dd></dl>
+ <dl><dt><a name="-seed_public_field"><strong>seed_public_field</strong></a>(conn: sqlite3.Connection) -&gt; str</dt><dd><span class="code">Insert&nbsp;the&nbsp;packaged&nbsp;public&nbsp;AOI&nbsp;as&nbsp;a&nbsp;field&nbsp;row;&nbsp;return&nbsp;its&nbsp;field_id.<br>
+&nbsp;<br>
+The&nbsp;stored&nbsp;footprint&nbsp;records&nbsp;where&nbsp;context&nbsp;chips&nbsp;are&nbsp;centered,&nbsp;not&nbsp;a<br>
+polygon-masked&nbsp;field&nbsp;aggregate.&nbsp;Field-level&nbsp;sampling&nbsp;and&nbsp;aggregation<br>
+remain&nbsp;explicit&nbsp;later&nbsp;work.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-    ooppeenn__ssttoorree(path: pathlib._local.Path, *, create: bool = False) -> sqlite3.Connection
-        Open a migrated observation store; create only when explicitly asked.
-
-        Mirrors watch.open_state conventions: missing databases are refused unless
-        ``create``, and a newer schema version is an error, never a downgrade.
-
-    sseeeedd__ppuubblliicc__ffiieelldd(conn: sqlite3.Connection) -> str
-        Insert the packaged public AOI as a field row; return its field_id.
-
-        The stored footprint records where context chips are centered, not a
-        polygon-masked field aggregate. Field-level sampling and aggregation
-        remain explicit later work.
-
-DDAATTAA
-    MMIIGGRRAATTIIOONNSS = ['\nCREATE TABLE fields (\n  field_id TEXT PRIMARY K...im...
-    SSCCHHEEMMAA__VVEERRSSIIOONN = 1
-
-FFIILLEE
-    demeter/store/db.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>MIGRATIONS</strong> = ['<span class="repr">\n</span>CREATE TABLE fields (<span class="repr">\n</span>  field_id TEXT PRIMARY K...ime ON observations(field_id, acquisition_time);<span class="repr">\n</span>']<br>
+<strong>SCHEMA_VERSION</strong> = 1</td></tr></table>
+</body></html>

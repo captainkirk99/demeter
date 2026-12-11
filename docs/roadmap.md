@@ -60,7 +60,7 @@ factor, or make a multi-day composite into an instantaneous view of a field.
 
 - Build an installable Python query/probe CLI for one public example polygon: Sentinel-2 L2A and Landsat 8/9 C2 L2 on Planetary Computer and Earth Search; two MODIS reflectance products on Planetary Computer.
 - Inventory bands, quality metadata, observation windows, and access constraints; verify bounded reflectance/quality raster reads without paid fallback.
-- Collect seven days of 15-minute first-seen observations; report publication bounds, outages, censoring, and MODIS composite-product lag separately.
+- Collect seven hours of 15-minute first-seen observations; report publication bounds, outages, censoring, and MODIS composite-product lag separately.
 - Add offline Python 3.13 PR tests and a manually triggered live smoke job; document evidence and the v0.3 handoff.
 - Out of scope: Copernicus/Sentinel-1 (sprint 2), Clay chips/embeddings (v0.3), MODIS fusion (v0.8), and production ingestion (v0.9).
 Plan: [docs/plan/v0.2-sprint1-stac-query-prototype.md](plan/v0.2-sprint1-stac-query-prototype.md)
@@ -165,24 +165,13 @@ Plan: [docs/plan/v0.3-sprint2-embedding-store.md](plan/v0.3-sprint2-embedding-st
 
 ### Sprint 1 - Change Detection
 
-This is the transition from feature extraction to an agricultural hypothesis.
-The experiment compares an observation with a field's history and asks whether
-the change is meaningful, rather than treating every vector movement as an event.
-Seasonal growth, harvest, soil exposure, view conditions, and remaining cloud
-contamination can all change an optical scene without indicating crop stress.
-The comparison method and baseline must therefore be tested against such cases.
-
-Spectral indices provide independent, interpretable reference signals derived
-from the imagery, not decoded from individual embedding dimensions. For example,
-NDVI compares near-infrared and red reflectance; water and burn indices use other
-band combinations. Agreement with an index can support an interpretation but
-is not sufficient ground truth. Known events and unchanged controls are needed
-to assess whether Clay-based features add useful information. Thresholds and
-baseline statistics must avoid using future observations when evaluating an
-earlier detection, or apparent accuracy can be inflated by temporal leakage.
-
-- Build rolling per-field baseline statistics over embedding time series.
-- Implement detectors that flag significant change across three event families: vegetation-condition change, flooding, and fire; validate against NDVI, water/flood indices, and SWIR burn indices on known events (drought, flood, wildfire) over test fields.
+- Use frozen Clay v1.5 as a feature extractor: one 1024-value CLS embedding per usable Sentinel-2 context chip, without training or event classification.
+- Score cosine distance to a bounded, strictly earlier compatible history; freeze thresholds on an earlier calibration interval to prevent temporal leakage.
+- Compute and persist versioned NDVI, MNDWI, and NBR summaries from the same quality-screened reflectance, separately from embeddings; they are evidence, not ground truth.
+- Compare Clay scores with index-only baselines on a small documented vegetation/flood/burn event-and-control evaluation at the fixed public chip, not a field-only or whole-valley representation.
+- Preserve offline Python 3.13 CI and separate live acceptance; unfinished secure installation, radiometry, and real-inference gates remain v0.3 prerequisites.
+- Out of scope: alert semantics (sprint 2), field selection (v0.5), SAR/fusion (v0.7), broad accuracy validation (v0.8), and causal or active-fire diagnoses.
+Plan: [docs/plan/v0.4-sprint1-change-detection.md](plan/v0.4-sprint1-change-detection.md)
 
 ### Sprint 2 - Alert Semantics
 

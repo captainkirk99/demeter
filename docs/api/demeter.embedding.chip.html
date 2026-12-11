@@ -1,36 +1,91 @@
-Python Library Documentation: module demeter.embedding.chip in demeter.embedding
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.embedding.chip</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.embedding.html" class="white">embedding</a>.chip</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/embedding/chip.py">demeter/embedding/chip.py</a></td></tr></table>
+    <p><span class="code">Bounded,&nbsp;public-AOI&nbsp;Sentinel-2&nbsp;Collection&nbsp;1&nbsp;chipping&nbsp;and&nbsp;Clay&nbsp;normalization.<br>
+&nbsp;<br>
+Clay&nbsp;requires&nbsp;physically&nbsp;interpretable&nbsp;spectral&nbsp;channels,&nbsp;not&nbsp;arbitrary&nbsp;image<br>
+colors.&nbsp;This&nbsp;module&nbsp;searches&nbsp;Earth&nbsp;Search,&nbsp;selects&nbsp;a&nbsp;usable&nbsp;observation,&nbsp;reads<br>
+a&nbsp;256x256&nbsp;context&nbsp;chip&nbsp;at&nbsp;the&nbsp;public&nbsp;AOI&nbsp;centroid,&nbsp;aligns&nbsp;ten&nbsp;bands&nbsp;to&nbsp;a&nbsp;10&nbsp;m<br>
+grid,&nbsp;applies&nbsp;asset&nbsp;scale/offset,&nbsp;and&nbsp;screens&nbsp;nodata&nbsp;and&nbsp;SCL&nbsp;classes.&nbsp;Values<br>
+are&nbsp;converted&nbsp;to&nbsp;the&nbsp;pinned&nbsp;Clay&nbsp;training-unit&nbsp;interpretation&nbsp;and&nbsp;standardized;<br>
+invalid&nbsp;pixels&nbsp;are&nbsp;mean-filled&nbsp;only&nbsp;after&nbsp;the&nbsp;joint&nbsp;quality&nbsp;gate&nbsp;passes.<br>
+&nbsp;<br>
+The&nbsp;returned&nbsp;pixels,&nbsp;mask,&nbsp;and&nbsp;unsigned&nbsp;provenance&nbsp;feed&nbsp;model.build_datacube.<br>
+This&nbsp;module&nbsp;never&nbsp;initializes&nbsp;Clay&nbsp;or&nbsp;computes&nbsp;embeddings,&nbsp;spectral&nbsp;indices,<br>
+field-only&nbsp;aggregates,&nbsp;or&nbsp;change&nbsp;scores.&nbsp;Radiometry&nbsp;compatibility&nbsp;with&nbsp;training<br>
+remains&nbsp;an&nbsp;empirical&nbsp;acceptance&nbsp;gate;&nbsp;correct&nbsp;tensor&nbsp;shape&nbsp;alone&nbsp;is&nbsp;not&nbsp;proof.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.embedding.chip - Bounded, public-AOI Sentinel-2 Collection 1 chipping and Clay normalization.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    rreeaadd__cchhiipp(item: dict) -> dict
-        Read bounded source windows into a quality-gated normalized ten-band chip.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-read_chip"><strong>read_chip</strong></a>(item: dict) -&gt; dict</dt><dd><span class="code">Read&nbsp;bounded&nbsp;source&nbsp;windows&nbsp;into&nbsp;a&nbsp;quality-gated&nbsp;normalized&nbsp;ten-band&nbsp;chip.<br>
+&nbsp;<br>
+Raw&nbsp;nodata&nbsp;is&nbsp;removed&nbsp;before&nbsp;radiometry/interpolation.&nbsp;SCL&nbsp;4/5/6&nbsp;and&nbsp;finite<br>
+values&nbsp;in&nbsp;every&nbsp;band&nbsp;must&nbsp;cover&nbsp;at&nbsp;least&nbsp;95%&nbsp;of&nbsp;the&nbsp;whole&nbsp;context&nbsp;chip.<br>
+Invalid&nbsp;pixels&nbsp;are&nbsp;zero-filled&nbsp;only&nbsp;after&nbsp;upstream&nbsp;standardization.</span></dd></dl>
+ <dl><dt><a name="-select_scene"><strong>select_scene</strong></a>(
+    *,
+    start: datetime.datetime,
+    end: datetime.datetime,
+    item_id: str | None = None
+) -&gt; dict</dt><dd><span class="code">Search&nbsp;all&nbsp;pages,&nbsp;then&nbsp;return&nbsp;the&nbsp;newest&nbsp;usable&nbsp;chip&nbsp;and&nbsp;rejection&nbsp;evidence.<br>
+&nbsp;<br>
+Only&nbsp;the&nbsp;packaged&nbsp;public&nbsp;AOI&nbsp;and&nbsp;Earth&nbsp;Search&nbsp;v1&nbsp;Collection&nbsp;1&nbsp;are&nbsp;supported.<br>
+At&nbsp;most&nbsp;20&nbsp;candidates&nbsp;are&nbsp;read.&nbsp;Incomplete&nbsp;catalog&nbsp;traversal&nbsp;is&nbsp;never&nbsp;accepted.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        Raw nodata is removed before radiometry/interpolation. SCL 4/5/6 and finite
-        values in every band must cover at least 95% of the whole context chip.
-        Invalid pixels are zero-filled only after upstream standardization.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>BANDS</strong> = ('blue', 'green', 'red', 'rededge1', 'rededge2', 'rededge3', 'nir', 'nir08', 'swir16', 'swir22')<br>
+<strong>COLLECTION</strong> = 'sentinel-2-c1-l2a'<br>
+<strong>CONDITIONING</strong> = 'omitted-zero-v1'<br>
+<strong>MAX_CANDIDATES</strong> = 20<br>
+<strong>MAX_ITEMS</strong> = 5000<br>
+<strong>PREPROCESSING_VERSION</strong> = 's2-c1-clay15-v1'<br>
+<strong>ROOTS</strong> = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu/v1', 'earth-search': 'https://earth-search.aws.element84.com/v1', 'planetary-computer': 'https://planetarycomputer.microsoft.com/api/stac/v1'}</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_asset"><strong>_asset</strong></a>(item, key)</dt><dd><span class="code">Return&nbsp;a&nbsp;trusted&nbsp;HTTPS&nbsp;TIFF&nbsp;href&nbsp;and&nbsp;required&nbsp;finite&nbsp;asset&nbsp;radiometry.<br>
+&nbsp;<br>
+Reflectance&nbsp;bands&nbsp;require&nbsp;positive&nbsp;scale&nbsp;plus&nbsp;offset/nodata;&nbsp;SCL&nbsp;requires<br>
+nodata&nbsp;only.&nbsp;Reject&nbsp;missing&nbsp;metadata&nbsp;instead&nbsp;of&nbsp;inventing&nbsp;sensor&nbsp;values.</span></dd></dl>
 
-    sseelleecctt__sscceennee(
-        *,
-        start: datetime.datetime,
-        end: datetime.datetime,
-        item_id: str | None = None
-    ) -> dict
-        Search all pages, then return the newest usable chip and rejection evidence.
+<dl><dt><a name="-_open_raster"><strong>_open_raster</strong></a>(href)</dt><dd><span class="code">Open&nbsp;a&nbsp;previously&nbsp;validated&nbsp;raster&nbsp;asset&nbsp;inside&nbsp;the&nbsp;caller's&nbsp;GDAL&nbsp;context.</span></dd></dl>
 
-        Only the packaged public AOI and Earth Search v1 Collection 1 are supported.
-        At most 20 candidates are read. Incomplete catalog traversal is never accepted.
+<dl><dt><a name="-_query_items"><strong>_query_items</strong></a>(*, start, end)</dt><dd><span class="code">Return&nbsp;raw&nbsp;Earth&nbsp;Search&nbsp;items&nbsp;in&nbsp;UTC&nbsp;bounds,&nbsp;failing&nbsp;on&nbsp;the&nbsp;pagination&nbsp;cap.</span></dd></dl>
 
-DDAATTAA
-    BBAANNDDSS = ('blue', 'green', 'red', 'rededge1', 'rededge2', 'rededge3', '...
-    CCOOLLLLEECCTTIIOONN = 'sentinel-2-c1-l2a'
-    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
-    MMAAXX__CCAANNDDIIDDAATTEESS = 20
-    MMAAXX__IITTEEMMSS = 5000
-    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
-    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
+<dl><dt><a name="-_read_aligned"><strong>_read_aligned</strong></a>(href, radiometry, *, transform, crs, quality=False)</dt><dd><span class="code">Read&nbsp;a&nbsp;bounded&nbsp;source&nbsp;window&nbsp;onto&nbsp;the&nbsp;256x256&nbsp;target&nbsp;grid&nbsp;plus&nbsp;validity.<br>
+&nbsp;<br>
+Mask&nbsp;nodata&nbsp;before&nbsp;interpolation;&nbsp;reflectance&nbsp;becomes&nbsp;10000xreflectance<br>
+with&nbsp;bilinear&nbsp;resampling.&nbsp;SCL&nbsp;stays&nbsp;categorical&nbsp;with&nbsp;nearest&nbsp;resampling.<br>
+Reject&nbsp;incompatible&nbsp;CRS,&nbsp;edge&nbsp;coverage&nbsp;and&nbsp;unexpectedly&nbsp;large&nbsp;windows.</span></dd></dl>
 
-FFIILLEE
-    demeter/embedding/chip.py
+<dl><dt><a name="-_read_chip"><strong>_read_chip</strong></a>(item)</dt><dd><span class="code">Prepare&nbsp;one&nbsp;ten-band&nbsp;Clay&nbsp;chip,&nbsp;joint&nbsp;quality&nbsp;mask&nbsp;and&nbsp;unsigned&nbsp;provenance.<br>
+&nbsp;<br>
+Center&nbsp;and&nbsp;snap&nbsp;the&nbsp;public&nbsp;AOI&nbsp;to&nbsp;B02,&nbsp;align&nbsp;SCL&nbsp;and&nbsp;spectral&nbsp;bands,<br>
+standardize&nbsp;against&nbsp;pinned&nbsp;metadata,&nbsp;and&nbsp;require&nbsp;95%&nbsp;joint&nbsp;validity.<br>
+Return&nbsp;pixels&nbsp;[10,256,256]&nbsp;with&nbsp;invalid&nbsp;normalized&nbsp;locations&nbsp;set&nbsp;to&nbsp;zero;<br>
+no&nbsp;encoder&nbsp;is&nbsp;loaded&nbsp;and&nbsp;no&nbsp;pixels&nbsp;are&nbsp;written&nbsp;to&nbsp;disk.</span></dd></dl>
 
+<dl><dt><a name="-_validate_grid"><strong>_validate_grid</strong></a>(dataset, resolution)</dt><dd><span class="code">Require&nbsp;a&nbsp;projected&nbsp;metre-based,&nbsp;single-band,&nbsp;north-up&nbsp;grid&nbsp;at&nbsp;the&nbsp;resolution.</span></dd></dl>
+
+</body></html>

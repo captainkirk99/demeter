@@ -1,44 +1,68 @@
-Python Library Documentation: module demeter.stac.catalog in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.catalog</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.catalog</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/catalog.py">demeter/stac/catalog.py</a></td></tr></table>
+    <p><span class="code">Query&nbsp;the&nbsp;fixed&nbsp;public&nbsp;AOI&nbsp;and&nbsp;preserve&nbsp;provider-specific&nbsp;metadata.<br>
+&nbsp;<br>
+Each&nbsp;provider/collection&nbsp;is&nbsp;searched&nbsp;independently&nbsp;with&nbsp;pagination,&nbsp;explicit<br>
+item&nbsp;caps&nbsp;and&nbsp;platform&nbsp;filtering.&nbsp;Unsigned&nbsp;manifests&nbsp;retain&nbsp;band,&nbsp;radiometry,<br>
+projection&nbsp;and&nbsp;observation-time&nbsp;metadata&nbsp;needed&nbsp;to&nbsp;investigate&nbsp;downstream<br>
+inputs.&nbsp;Catalog&nbsp;access&nbsp;does&nbsp;not&nbsp;prove&nbsp;free&nbsp;pixels,&nbsp;usable&nbsp;coverage,&nbsp;or&nbsp;quality.<br>
+This&nbsp;module&nbsp;does&nbsp;not&nbsp;initialize&nbsp;Clay&nbsp;or&nbsp;produce&nbsp;model&nbsp;tensors&nbsp;or&nbsp;embeddings;<br>
+the&nbsp;optical&nbsp;embedding&nbsp;reader&nbsp;performs&nbsp;its&nbsp;own&nbsp;raw-item&nbsp;query&nbsp;for&nbsp;its&nbsp;stricter<br>
+ten-band&nbsp;contract&nbsp;rather&nbsp;than&nbsp;mistaking&nbsp;this&nbsp;normalized&nbsp;manifest&nbsp;for&nbsp;that&nbsp;input.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.catalog - Query the fixed public AOI and preserve provider-specific metadata.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="pystac.html">pystac</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    nnoorrmmaalliizzee__iitteemm(
-        provider: str,
-        item: pystac.item.Item,
-        *,
-        observed_at: datetime.datetime,
-        collection_metadata: dict | None = None
-    ) -> dict
-        Normalize one item without fetching links or retaining signed URLs.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-normalize_item"><strong>normalize_item</strong></a>(
+    provider: str,
+    item: pystac.item.Item,
+    *,
+    observed_at: datetime.datetime,
+    collection_metadata: dict | None = None
+) -&gt; dict</dt><dd><span class="code">Normalize&nbsp;one&nbsp;item&nbsp;without&nbsp;fetching&nbsp;links&nbsp;or&nbsp;retaining&nbsp;signed&nbsp;URLs.<br>
+&nbsp;<br>
+Collection&nbsp;metadata&nbsp;optionally&nbsp;supplies&nbsp;license&nbsp;and&nbsp;item-assets&nbsp;defaults.<br>
+Missing&nbsp;scale,&nbsp;nodata,&nbsp;wavelengths,&nbsp;and&nbsp;timestamps&nbsp;remain&nbsp;null.</span></dd></dl>
+ <dl><dt><a name="-query_catalog"><strong>query_catalog</strong></a>(
+    provider: str,
+    collection: str,
+    *,
+    start,
+    end,
+    max_items: int = 5000
+) -&gt; dict</dt><dd><span class="code">Search&nbsp;all&nbsp;pages&nbsp;for&nbsp;one&nbsp;configured&nbsp;route,&nbsp;reporting&nbsp;partial&nbsp;results&nbsp;honestly.<br>
+&nbsp;<br>
+Datetimes&nbsp;must&nbsp;be&nbsp;aware&nbsp;and&nbsp;ordered.&nbsp;The&nbsp;safety&nbsp;cap&nbsp;counts&nbsp;raw&nbsp;items&nbsp;before<br>
+platform&nbsp;filtering/deduplication;&nbsp;reaching&nbsp;it&nbsp;always&nbsp;marks&nbsp;the&nbsp;query&nbsp;incomplete.</span></dd></dl>
+ <dl><dt><a name="-search_all"><strong>search_all</strong></a>(*, start, end) -&gt; list[dict]</dt><dd><span class="code">Search&nbsp;all&nbsp;configured&nbsp;routes&nbsp;independently,&nbsp;retaining&nbsp;each&nbsp;success&nbsp;or&nbsp;failure.</span></dd></dl>
+ <dl><dt><a name="-write_manifest"><strong>write_manifest</strong></a>(results: list[dict], destination: pathlib._local.Path) -&gt; None</dt><dd><span class="code">Atomically&nbsp;write&nbsp;schema-1&nbsp;results&nbsp;and&nbsp;the&nbsp;fixed&nbsp;public&nbsp;experiment&nbsp;context.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        Collection metadata optionally supplies license and item-assets defaults.
-        Missing scale, nodata, wavelengths, and timestamps remain null.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>PAIRS</strong> = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': 'vh', 'vv': 'vv'}, 'instrument_mode': 'IW', 'probe': ['vv', 'vh'], 'quality': []}, ('earth-search', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('earth-search', 'sentinel-2-c1-l2a'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'scl'], 'quality': ['scl']}, ('planetary-computer', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('planetary-computer', 'modis-09A1-061'): {'bands': {'band1': 'sur_refl_b01', 'band2': 'sur_refl_b02', 'band3': 'sur_refl_b03', 'band4': 'sur_refl_b04', 'band5': 'sur_refl_b05', 'band6': 'sur_refl_b06', 'band7': 'sur_refl_b07'}, 'probe': ['sur_refl_b01', 'sur_refl_state_500m'], 'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year']}, ('planetary-computer', 'modis-43A4-061'): {'bands': {'band1': 'Nadir_Reflectance_Band1', 'band2': 'Nadir_Reflectance_Band2', 'band3': 'Nadir_Reflectance_Band3', 'band4': 'Nadir_Reflectance_Band4', 'band5': 'Nadir_Reflectance_Band5', 'band6': 'Nadir_Reflectance_Band6', 'band7': 'Nadir_Reflectance_Band7'}, 'probe': ['Nadir_Reflectance_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band1'], 'quality': ['BRDF_Albedo_Band_Mandatory_Quality_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band2', 'BRDF_Albedo_Band_Mandatory_Quality_Band3', 'BRDF_Albedo_Band_Mandatory_Quality_Band4', 'BRDF_Albedo_Band_Mandatory_Quality_Band5', 'BRDF_Albedo_Band_Mandatory_Quality_Band6', 'BRDF_Albedo_Band_Mandatory_Quality_Band7']}, ('planetary-computer', 'sentinel-2-l2a'): {'bands': {'blue': 'B02', 'green': 'B03', 'nir': 'B08', 'red': 'B04', 'swir16': 'B11', 'swir22': 'B12'}, 'probe': ['B04', 'SCL'], 'quality': ['SCL']}}<br>
+<strong>ROOTS</strong> = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu/v1', 'earth-search': 'https://earth-search.aws.element84.com/v1', 'planetary-computer': 'https://planetarycomputer.microsoft.com/api/stac/v1'}</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_time"><strong>_time</strong></a>(value)</dt><dd><span class="code">Normalize&nbsp;a&nbsp;present&nbsp;provider&nbsp;timestamp&nbsp;to&nbsp;UTC,&nbsp;preserving&nbsp;absence&nbsp;as&nbsp;None.</span></dd></dl>
 
-    qquueerryy__ccaattaalloogg(
-        provider: str,
-        collection: str,
-        *,
-        start,
-        end,
-        max_items: int = 5000
-    ) -> dict
-        Search all pages for one configured route, reporting partial results honestly.
-
-        Datetimes must be aware and ordered. The safety cap counts raw items before
-        platform filtering/deduplication; reaching it always marks the query incomplete.
-
-    sseeaarrcchh__aallll(*, start, end) -> list[dict]
-        Search all configured routes independently, retaining each success or failure.
-
-    wwrriittee__mmaanniiffeesstt(results: list[dict], destination: pathlib._local.Path) -> None
-        Atomically write schema-1 results and the fixed public experiment context.
-
-DDAATTAA
-    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
-    RROOOOTTSS = {'copernicus-dataspace': 'https://stac.dataspace.copernicus.eu...
-
-FFIILLEE
-    demeter/stac/catalog.py
-
+</body></html>

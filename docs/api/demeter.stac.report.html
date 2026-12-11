@@ -1,21 +1,66 @@
-Python Library Documentation: module demeter.stac.report in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.report</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.report</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/report.py">demeter/stac/report.py</a></td></tr></table>
+    <p><span class="code">Conservative&nbsp;timing&nbsp;bounds&nbsp;and&nbsp;explicit&nbsp;monitoring-coverage&nbsp;accounting.<br>
+&nbsp;<br>
+Read&nbsp;polling&nbsp;state&nbsp;to&nbsp;distinguish&nbsp;acquisition&nbsp;time,&nbsp;first-seen&nbsp;availability,<br>
+left&nbsp;censoring,&nbsp;outages&nbsp;and&nbsp;MODIS&nbsp;composite&nbsp;observation&nbsp;windows.&nbsp;The&nbsp;seven-hour<br>
+campaign&nbsp;gate&nbsp;applies&nbsp;to&nbsp;the&nbsp;original&nbsp;six&nbsp;routes,&nbsp;with&nbsp;CDSE&nbsp;reported&nbsp;separately.<br>
+This&nbsp;is&nbsp;catalog-publication&nbsp;evidence,&nbsp;not&nbsp;Clay&nbsp;inference&nbsp;timing&nbsp;or&nbsp;alert&nbsp;latency.<br>
+No&nbsp;imagery,&nbsp;checkpoint&nbsp;or&nbsp;embedding&nbsp;is&nbsp;consumed;&nbsp;the&nbsp;report&nbsp;explains&nbsp;how&nbsp;much<br>
+usable&nbsp;discovery&nbsp;evidence&nbsp;exists&nbsp;before&nbsp;any&nbsp;downstream&nbsp;model&nbsp;processing.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.report - Conservative timing bounds and explicit monitoring-coverage accounting.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="statistics.html">statistics</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    bbuuiilldd__rreeppoorrtt(state_path: pathlib._local.Path) -> dict
-        Report per-route first-seen bounds; never equate composite lag to pass latency.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-build_report"><strong>build_report</strong></a>(state_path: pathlib._local.Path) -&gt; dict</dt><dd><span class="code">Report&nbsp;per-route&nbsp;first-seen&nbsp;bounds;&nbsp;never&nbsp;equate&nbsp;composite&nbsp;lag&nbsp;to&nbsp;pass&nbsp;latency.<br>
+&nbsp;<br>
+Coverage&nbsp;requires&nbsp;a&nbsp;seven-hour&nbsp;window&nbsp;with&nbsp;&gt;=90%&nbsp;occupied&nbsp;15-minute&nbsp;slots<br>
+for&nbsp;the&nbsp;original&nbsp;six&nbsp;routes;&nbsp;CDSE&nbsp;is&nbsp;reported&nbsp;but&nbsp;not&nbsp;a&nbsp;completion&nbsp;gate.<br>
+Three&nbsp;trailing&nbsp;failed&nbsp;polls&nbsp;flag&nbsp;persistent&nbsp;failure.<br>
+No-sample&nbsp;statistics&nbsp;are&nbsp;null&nbsp;rather&nbsp;than&nbsp;a&nbsp;claimed&nbsp;zero&nbsp;latency.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        Coverage requires a seven-day window with >=90% occupied 15-minute slots,
-        separately for all routes. Three trailing failed polls flag persistent failure.
-        No-sample statistics are null rather than a claimed zero latency.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CAMPAIGN_PAIRS</strong> = (('planetary-computer', 'sentinel-2-l2a'), ('earth-search', 'sentinel-2-c1-l2a'), ('planetary-computer', 'landsat-c2-l2'), ('earth-search', 'landsat-c2-l2'), ('planetary-computer', 'modis-09A1-061'), ('planetary-computer', 'modis-43A4-061'))<br>
+<strong>CAMPAIGN_SECONDS</strong> = 25200<br>
+<strong>INTERVAL</strong> = 900<br>
+<strong>PAIRS</strong> = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': 'vh', 'vv': 'vv'}, 'instrument_mode': 'IW', 'probe': ['vv', 'vh'], 'quality': []}, ('earth-search', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('earth-search', 'sentinel-2-c1-l2a'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'scl'], 'quality': ['scl']}, ('planetary-computer', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('planetary-computer', 'modis-09A1-061'): {'bands': {'band1': 'sur_refl_b01', 'band2': 'sur_refl_b02', 'band3': 'sur_refl_b03', 'band4': 'sur_refl_b04', 'band5': 'sur_refl_b05', 'band6': 'sur_refl_b06', 'band7': 'sur_refl_b07'}, 'probe': ['sur_refl_b01', 'sur_refl_state_500m'], 'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year']}, ('planetary-computer', 'modis-43A4-061'): {'bands': {'band1': 'Nadir_Reflectance_Band1', 'band2': 'Nadir_Reflectance_Band2', 'band3': 'Nadir_Reflectance_Band3', 'band4': 'Nadir_Reflectance_Band4', 'band5': 'Nadir_Reflectance_Band5', 'band6': 'Nadir_Reflectance_Band6', 'band7': 'Nadir_Reflectance_Band7'}, 'probe': ['Nadir_Reflectance_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band1'], 'quality': ['BRDF_Albedo_Band_Mandatory_Quality_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band2', 'BRDF_Albedo_Band_Mandatory_Quality_Band3', 'BRDF_Albedo_Band_Mandatory_Quality_Band4', 'BRDF_Albedo_Band_Mandatory_Quality_Band5', 'BRDF_Albedo_Band_Mandatory_Quality_Band6', 'BRDF_Albedo_Band_Mandatory_Quality_Band7']}, ('planetary-computer', 'sentinel-2-l2a'): {'bands': {'blue': 'B02', 'green': 'B03', 'nir': 'B08', 'red': 'B04', 'swir16': 'B11', 'swir22': 'B12'}, 'probe': ['B04', 'SCL'], 'quality': ['SCL']}}</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_coverage"><strong>_coverage</strong></a>(polls)</dt><dd><span class="code">Measure&nbsp;distinct&nbsp;occupied&nbsp;15-minute&nbsp;slots&nbsp;over&nbsp;a&nbsp;seven-hour&nbsp;complete&nbsp;span.<br>
+&nbsp;<br>
+Duplicate&nbsp;polls&nbsp;cannot&nbsp;fill&nbsp;extra&nbsp;slots.&nbsp;Return&nbsp;gaps&nbsp;and&nbsp;trailing&nbsp;failures<br>
+separately;&nbsp;at&nbsp;least&nbsp;90%&nbsp;coverage&nbsp;and&nbsp;fewer&nbsp;than&nbsp;three&nbsp;trailing&nbsp;failures<br>
+are&nbsp;required&nbsp;for&nbsp;this&nbsp;route's&nbsp;campaign_complete&nbsp;flag.</span></dd></dl>
 
-DDAATTAA
-    CCAAMMPPAAIIGGNN__SSEECCOONNDDSS = 604800
-    IINNTTEERRVVAALL = 900
-    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+<dl><dt><a name="-_stats"><strong>_stats</strong></a>(values)</dt><dd><span class="code">Return&nbsp;count,&nbsp;median&nbsp;and&nbsp;nearest-rank&nbsp;p95&nbsp;seconds,&nbsp;or&nbsp;nulls&nbsp;without&nbsp;samples.</span></dd></dl>
 
-FFIILLEE
-    demeter/stac/report.py
+<dl><dt><a name="-_timing"><strong>_timing</strong></a>(row, polls, composite)</dt><dd><span class="code">Derive&nbsp;conservative&nbsp;publication&nbsp;bounds&nbsp;from&nbsp;first-seen&nbsp;and&nbsp;prior&nbsp;absence.<br>
+&nbsp;<br>
+Keep&nbsp;baseline/partial&nbsp;observations&nbsp;censored&nbsp;and&nbsp;timestamp&nbsp;anomalies&nbsp;out&nbsp;of<br>
+statistics.&nbsp;Composite&nbsp;products&nbsp;use&nbsp;observation&nbsp;end,&nbsp;not&nbsp;an&nbsp;invented&nbsp;pass.</span></dd></dl>
 
+</body></html>

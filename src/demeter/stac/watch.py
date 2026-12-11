@@ -1,4 +1,14 @@
-"""Restartable, explicitly experimental first-seen catalog polling."""
+"""Restartable, explicitly experimental first-seen catalog polling.
+
+Each poll searches configured routes and transactionally records first-seen
+items plus query success/failure in an AOI-bound SQLite experiment. Restarting
+preserves history; failed/capped searches cannot establish absence evidence.
+The scheduler skips missed slots instead of building a queue of delayed polls.
+No imagery or Clay encoder is used: this measures catalog availability, not
+model inference, quality-screened observations, or pass-to-alert delivery.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import json
 import math

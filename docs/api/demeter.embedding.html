@@ -1,34 +1,55 @@
-Python Library Documentation: package demeter.embedding in demeter
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.embedding</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.embedding</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/embedding/__init__.py">demeter/embedding/__init__.py</a></td></tr></table>
+    <p><span class="code">Optional&nbsp;Clay&nbsp;v1.5&nbsp;single-chip&nbsp;inference&nbsp;for&nbsp;the&nbsp;public&nbsp;California&nbsp;Central&nbsp;Valley&nbsp;example.<br>
+&nbsp;<br>
+This&nbsp;package&nbsp;separates&nbsp;physical&nbsp;input&nbsp;preparation&nbsp;(chip),&nbsp;frozen&nbsp;encoder<br>
+inference&nbsp;(model),&nbsp;orchestration&nbsp;(cli),&nbsp;and&nbsp;device&nbsp;measurements&nbsp;(benchmark).<br>
+Clay&nbsp;produces&nbsp;one&nbsp;unnormalized&nbsp;1024-value&nbsp;CLS&nbsp;vector,&nbsp;not&nbsp;a&nbsp;crop-health&nbsp;label.<br>
+Constants&nbsp;here&nbsp;bind&nbsp;that&nbsp;vector&nbsp;to&nbsp;a&nbsp;checkpoint,&nbsp;upstream&nbsp;code&nbsp;revision,<br>
+normalization&nbsp;metadata,&nbsp;and&nbsp;explicit&nbsp;zero&nbsp;time/location&nbsp;conditioning&nbsp;contract.<br>
+&nbsp;<br>
+Install&nbsp;the&nbsp;embedding&nbsp;extra&nbsp;separately&nbsp;from&nbsp;the&nbsp;stacchip&nbsp;dev&nbsp;environment,<br>
+only&nbsp;after&nbsp;the&nbsp;dependency-security&nbsp;blocker&nbsp;documented&nbsp;in&nbsp;README&nbsp;is&nbsp;resolved.<br>
+No&nbsp;model&nbsp;or&nbsp;imagery&nbsp;is&nbsp;downloaded&nbsp;by&nbsp;importing&nbsp;this&nbsp;package.&nbsp;Source-level<br>
+interfaces&nbsp;do&nbsp;not&nbsp;establish&nbsp;that&nbsp;real&nbsp;inference&nbsp;acceptance&nbsp;has&nbsp;passed.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Package Contents</strong></td></tr>
 
-NNAAMMEE
-    demeter.embedding - Optional Clay v1.5 single-chip inference for the public California Central Valley example.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="demeter.embedding.benchmark.html">benchmark</a><br>
+</td><td class="multicolumn"><a href="demeter.embedding.chip.html">chip</a><br>
+</td><td class="multicolumn"><a href="demeter.embedding.cli.html">cli</a><br>
+</td><td class="multicolumn"><a href="demeter.embedding.model.html">model</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-DDEESSCCRRIIPPTTIIOONN
-    Install the embedding extra separately from the stacchip dev environment.
-    No model or imagery is downloaded by importing this package.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-metadata_bytes"><strong>metadata_bytes</strong></a>() -&gt; bytes</dt><dd><span class="code">Return&nbsp;the&nbsp;packaged&nbsp;upstream&nbsp;metadata,&nbsp;reformatted&nbsp;as&nbsp;JSON-compatible&nbsp;YAML.</span></dd></dl>
+ <dl><dt><a name="-metadata_sha256"><strong>metadata_sha256</strong></a>() -&gt; str</dt><dd><span class="code">Return&nbsp;the&nbsp;SHA-256&nbsp;of&nbsp;the&nbsp;installed&nbsp;metadata&nbsp;resource.</span></dd></dl>
+ <dl><dt><a name="-sensor_metadata"><strong>sensor_metadata</strong></a>() -&gt; dict</dt><dd><span class="code">Return&nbsp;the&nbsp;pinned&nbsp;Sentinel-2&nbsp;band&nbsp;order&nbsp;and&nbsp;DN-scale&nbsp;training&nbsp;statistics.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-PPAACCKKAAGGEE  CCOONNTTEENNTTSS
-    benchmark
-    chip
-    cli
-    model
-
-FFUUNNCCTTIIOONNSS
-    mmeettaaddaattaa__bbyytteess() -> bytes
-        Return the packaged upstream metadata, reformatted as JSON-compatible YAML.
-
-    mmeettaaddaattaa__sshhaa225566() -> str
-        Return the SHA-256 of the installed metadata resource.
-
-    sseennssoorr__mmeettaaddaattaa() -> dict
-        Return the pinned Sentinel-2 band order and DN-scale training statistics.
-
-DDAATTAA
-    CCHHEECCKKPPOOIINNTT__SSHHAA225566 = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604...
-    CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
-    PPRREEPPRROOCCEESSSSIINNGG__VVEERRSSIIOONN = 's2-c1-clay15-v1'
-    UUPPSSTTRREEAAMM__RREEVVIISSIIOONN = 'f14e698f3c237cabf8d28dec669a362d66625381'
-
-FFIILLEE
-    demeter/embedding/__init__.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CHECKPOINT_SHA256</strong> = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604edf7f531d4798d0'<br>
+<strong>CONDITIONING</strong> = 'omitted-zero-v1'<br>
+<strong>PREPROCESSING_VERSION</strong> = 's2-c1-clay15-v1'<br>
+<strong>UPSTREAM_REVISION</strong> = 'f14e698f3c237cabf8d28dec669a362d66625381'</td></tr></table>
+</body></html>

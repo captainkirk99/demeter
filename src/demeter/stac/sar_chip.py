@@ -4,6 +4,13 @@ The decision recorded by this experiment is empirical: "stacchip" only when
 ``NoDataMaskChipIndexer`` builds an index for a real GRD item and ``Chipper``
 reads a bounded chip window back successfully; anything else is evidence for
 a separate SAR reader.
+
+This module never loads Clay. A successful raw-amplitude GRD window establishes
+a chip access path, not terrain correction, calibration, model compatibility,
+or flood detection. The later SAR sprint must define and validate those inputs
+before reusing the frozen encoder; the optical embedding path is independent.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
 """
 
 import numpy as np

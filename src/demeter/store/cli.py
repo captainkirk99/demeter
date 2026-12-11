@@ -1,5 +1,13 @@
 """demeter-store: initialize, ingest, and list stored embedding observations.
 
+The CLI persists successful Clay observation candidates, lists chronological
+metadata, or shows one decoded vector using the stdlib SQLite store. Clay is
+not initialized or run here: inputs are existing local demeter-embed outputs,
+not pixels or checkpoints. Listing/showing a vector does not assign it a health
+meaning or create an alert; immutable ingest and provenance support later work.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+
 Usage: demeter-store init --db PATH; demeter-store ingest --db PATH FILE...;
 demeter-store list --db PATH [--field ID] [--start UTC] [--end UTC] [--json].
 The store never uses the network; unsigned local JSON files only.
@@ -89,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _default_field(db) -> str:
+    """Return the first seeded field ID, or fail when the store contains no field."""
     row = db.execute('SELECT field_id FROM fields ORDER BY field_id LIMIT 1').fetchone()
     if row is None:
         raise ServiceError('no_fields')

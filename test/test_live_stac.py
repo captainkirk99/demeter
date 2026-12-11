@@ -1,3 +1,5 @@
+"""Manually test catalog/pixel access, not Clay inference or model readiness."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 from datetime import timedelta
@@ -14,6 +16,7 @@ pytestmark = pytest.mark.live
 
 
 def test_live_catalog_and_asset_routes():
+    """Require readable routes or their explicit known no-paid-access limitations."""
     end = utc_now()
     directory = Path('artifacts/stac-spike')
     directory.mkdir(parents=True, exist_ok=True)

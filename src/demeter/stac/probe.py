@@ -1,4 +1,14 @@
-"""Read only tiny representative raster windows, with no paid-access fallback."""
+"""Read only tiny representative raster windows, with no paid-access fallback.
+
+For each configured route, probe the newest item with its required assets and
+report whether bounded reflectance/quality or VV/VH reads are possible. Signing,
+credentials, retry limits and log redaction stay inside the access operation.
+The centered windows prove transport/decoding only: they are not AOI-centered,
+quality-screened, calibrated Clay chips. No checkpoint is loaded and no feature
+vector is computed here; embedding.chip owns the model-input contract.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import json
 import logging
@@ -25,6 +35,7 @@ GDAL_OPTIONS = {
 
 
 def _sign(href: str) -> str:
+    """Sign an Azure asset in memory using bounded token transport; never persist it."""
     parts = urlsplit(href)
     account = parts.hostname.split('.')[0]
     container = parts.path.strip('/').split('/')[0]
@@ -52,6 +63,7 @@ class _RedactLog(logging.Filter):
 
 @contextmanager
 def _safe_raster_logs():
+    """Temporarily redact rasterio diagnostics so signed URLs cannot escape via logs."""
     loggers = [logging.getLogger(name) for name in
                ('rasterio._env', 'rasterio._err', 'rasterio._io', 'rasterio._base', 'rasterio.env', 'rasterio')]
     redactor = _RedactLog()
@@ -87,6 +99,11 @@ def _read_window(href: str, env: dict | None = None) -> dict:
 
 
 def _probe_one(provider: str, key: str, asset: dict) -> dict:
+    """Return sanitized access/read metadata for one asset using bounded retries.
+
+    Sign PC assets only in memory and scope CDSE credentials to reads. Access
+    denial and requester-pays are reported explicitly, never bypassed.
+    """
     result = {name: None for name in (
         'shape', 'dtype', 'crs', 'transform', 'nodata', 'scale', 'offset', 'masked_fraction',
         'error_code', 'error_message')}
@@ -165,6 +182,7 @@ def probe_assets(manifest: dict) -> dict:
             output['assets'] = [{'asset_key': key, 'status': status} for key in keys]
         else:
             def order(item):
+                """Rank candidates by acquisition/interval-end time, then item ID."""
                 value = item.get('datetime') or item.get('end_datetime')
                 return (parse_time(value), item['id'])
 

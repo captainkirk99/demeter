@@ -1,4 +1,20 @@
-"""Checksum-gated, frozen Clay encoder adapter with no automatic downloads."""
+"""Checksum-gated, frozen Clay encoder adapter with no automatic downloads.
+
+This is the only module that constructs the production Clay model. A trusted
+local checkpoint is restored strictly while suppressing the teacher's hidden
+weight download; only the encoder is retained, frozen, and moved to the chosen
+device. build_datacube supplies standardized spectral pixels, wavelengths,
+10 m ground sample distance, and deliberately zero time/location tensors.
+embed_chip extracts a single unnormalized 1024-value CLS representation.
+
+There is no training, temporal baseline, event classifier, or alert generation
+here. Quality screening belongs to chip.py; storage and later change detection
+consume the vector and its contract separately. Real-checkpoint compatibility,
+radiometry, and CPU/GPU acceptance remain gates, not guarantees of this adapter.
+See docs/clay_v0_4.md for initialization examples and the planned detector role.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import hashlib
 import importlib
@@ -36,6 +52,7 @@ def verify_checkpoint(checkpoint: Path) -> dict:
 
 
 def _device(device):
+    """Validate explicit cpu/cuda selection; raise instead of falling back from CUDA."""
     import torch
 
     if device not in ('cpu', 'cuda'):
@@ -48,9 +65,17 @@ def _device(device):
 def load_encoder(checkpoint: Path, *, device: str) -> object:
     """Strictly restore the trusted v1.5 checkpoint and return only its encoder.
 
+    checkpoint is an existing local Path whose SHA-256 must match the pinned
+    artifact before deserialization. device is explicitly 'cpu' or 'cuda';
+    unavailable CUDA raises ServiceError rather than selecting another device.
+    The returned encoder is eval-mode float32 with gradients disabled and
+    demeter_metrics containing hash/load/transfer measurements.
+
     Teacher construction is serialized and temporarily forced offline; its
     weights must still restore strictly. Only the verified checkpoint may use
     Lightning's trusted-pickle path. No installed upstream files are modified.
+    Missing dependencies, hash mismatch and unsupported devices fail explicitly;
+    loading errors do not authorize a different checkpoint or relaxed restoration.
     """
     verification = verify_checkpoint(checkpoint)
     require_embedding()
@@ -63,6 +88,7 @@ def load_encoder(checkpoint: Path, *, device: str) -> object:
     with _LOAD_LOCK, as_file(files('demeter.embedding').joinpath('data/clay15-metadata.yaml')) as metadata_path:
         create = upstream.timm.create_model
         def offline_teacher(*args, **kwargs):
+            """Construct the checkpoint's teacher architecture without a weight download."""
             kwargs['pretrained'] = False
             return create(*args, **kwargs)
         with patch.object(upstream.timm, 'create_model', offline_teacher):

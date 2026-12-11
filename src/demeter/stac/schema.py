@@ -1,4 +1,14 @@
-"""Shared schema-1 records, fixed experiment configuration, and safe serialization."""
+"""Shared schema-1 records, fixed experiment configuration, and safe serialization.
+
+Provider routes and band names describe catalog/probe assets, not Clay's full
+ten-band tensor contract. Public AOI loaders also locate the demonstration
+context chip; UTC helpers and unsigned JSON serialization preserve acquisition
+identity without credentials. This module neither initializes Clay nor interprets
+embeddings. Its schemas keep discovery/provenance distinct from the separately
+versioned model input and the later observation-store/change-detection layers.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import json
 import math

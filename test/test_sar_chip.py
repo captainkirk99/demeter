@@ -1,3 +1,5 @@
+"""Test Sentinel-1 chip feasibility with fakes; no Clay SAR inference is claimed."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 import json
@@ -11,6 +13,7 @@ from demeter.stac.schema import write_json
 
 
 def record(item_id='s1-iw', dt='2026-12-01T00:00:00Z'):
+    """Create a normalized synthetic IW GRD record with unsigned VV metadata."""
     return {'provider': 'copernicus-dataspace', 'collection': 'sentinel-1-grd', 'id': item_id,
             'datetime': dt, 'end_datetime': dt, 'instrument_mode': 'IW', 'orbit_state': 'descending',
             'polarizations': ['VV', 'VH'], 'product_type': 'IW_GRDH_1S',
@@ -21,45 +24,55 @@ def record(item_id='s1-iw', dt='2026-12-01T00:00:00Z'):
 
 
 def manifest(*records):
+    """Wrap synthetic SAR records as a single-route feasibility manifest."""
     return {'schema_version': 1,
             'results': [{'provider': 'copernicus-dataspace', 'collection': 'sentinel-1-grd',
                          'items': list(records)}]}
 
 
 def fake_stacchip(monkeypatch, indexer_ok=True, chip_ok=True):
+    """Install configurable stacchip doubles without opening remote rasters."""
     class Indexer:
         def __init__(self, item, nodata_mask=None, chip_size=256):
+            """Retain item/mask arguments and configure synthetic projection validity."""
             self.item = item
             self.nodata_mask = nodata_mask
             self._shape = [512, 512] if indexer_ok else None
 
         @property
         def shape(self):
+            """Return a synthetic raster shape or simulate missing projection metadata."""
             if not indexer_ok:
                 raise ValueError('Could not determine proj:shape')
             return self._shape
 
         @property
         def size(self):
+            """Report four available synthetic chips."""
             return 4
 
         @property
         def x_size(self):
+            """Report two synthetic chips along the horizontal grid axis."""
             return 2
 
         def create_index(self):
+            """Build a four-row fake index or simulate indexer failure."""
             if not indexer_ok:
                 raise ValueError('no proj')
             return types.SimpleNamespace(num_rows=4)
 
     class Chipper:
         def __init__(self, indexer, assets=None):
+            """Retain the fake indexer without opening any data assets."""
             self.indexer = indexer
 
         def __len__(self):
+            """Return the number of synthetic chips available from the indexer."""
             return self.indexer.size
 
         def __getitem__(self, index):
+            """Return a bounded uint16 chip or simulate credentialed storage failure."""
             if not chip_ok:
                 raise OSError('s3 read failed')
             import numpy as np
@@ -75,6 +88,7 @@ def fake_stacchip(monkeypatch, indexer_ok=True, chip_ok=True):
 
 
 def test_item_from_record_round_trip():
+    """Restore SAR properties and asset projection without accepting optical records."""
     item = sar_chip.item_from_record(record())
     assert item.id == 's1-iw' and item.collection_id == 'sentinel-1-grd'
     assert item.properties['sar:instrument_mode'] == 'IW'
@@ -86,6 +100,7 @@ def test_item_from_record_round_trip():
 
 
 def test_newest_iw_record_selection():
+    """Select newest or explicitly named records and fail when no candidate exists."""
     older, newer = record('a', '2026-11-01T00:00:00Z'), record('b', '2026-12-01T00:00:00Z')
     selected = sar_chip.newest_iw_record(manifest(older, newer))
     assert selected['id'] == 'b'
@@ -97,6 +112,7 @@ def test_newest_iw_record_selection():
 
 
 def test_chip_check_success(monkeypatch):
+    """Report successful fake indexing/reading without exposing test credentials."""
     fake_stacchip(monkeypatch)
     monkeypatch.setenv('CDSE_S3_ACCESS_KEY', 'TESTKEY')
     monkeypatch.setenv('CDSE_S3_SECRET_KEY', 'TESTSECRET')
@@ -106,6 +122,7 @@ def test_chip_check_success(monkeypatch):
 
 
 def test_stacchip_dependency_imports():
+    """Verify installed stacchip interfaces import without exercising remote reads."""
     from stacchip.chipper import Chipper
     from stacchip.indexer import NoDataMaskChipIndexer
 
@@ -118,10 +135,12 @@ def test_stacchip_dependency_imports():
     (ModuleNotFoundError(name='pyarrow'), 'stacchip_dependency_missing'),
 ])
 def test_chip_check_import_diagnostics(monkeypatch, error, code):
+    """Distinguish absent, incompatible and transitively missing stacchip installs."""
     import builtins
     original = builtins.__import__
 
     def importing(name, *args, **kwargs):
+        """Fail only stacchip imports while preserving normal Python imports."""
         if name.startswith('stacchip'):
             raise error
         return original(name, *args, **kwargs)
@@ -131,6 +150,7 @@ def test_chip_check_import_diagnostics(monkeypatch, error, code):
 
 
 def test_chip_check_indexer_failure(monkeypatch):
+    """Keep projection/indexer failure separate from successful chip evidence."""
     fake_stacchip(monkeypatch, indexer_ok=False)
     monkeypatch.setenv('CDSE_S3_ACCESS_KEY', 'TESTKEY')
     monkeypatch.setenv('CDSE_S3_SECRET_KEY', 'TESTSECRET')
@@ -140,6 +160,7 @@ def test_chip_check_indexer_failure(monkeypatch):
 
 
 def test_chip_check_requires_credentials(monkeypatch):
+    """Permit metadata indexing but prevent uncredentialed CDSE chip reads."""
     fake_stacchip(monkeypatch)
     monkeypatch.delenv('CDSE_S3_ACCESS_KEY', raising=False)
     monkeypatch.delenv('CDSE_S3_SECRET_KEY', raising=False)
@@ -149,6 +170,7 @@ def test_chip_check_requires_credentials(monkeypatch):
 
 
 def test_chip_check_chipper_failure(monkeypatch):
+    """Preserve successful index evidence when subsequent chip reading fails."""
     fake_stacchip(monkeypatch, chip_ok=False)
     monkeypatch.setenv('CDSE_S3_ACCESS_KEY', 'TESTKEY')
     monkeypatch.setenv('CDSE_S3_SECRET_KEY', 'TESTSECRET')
@@ -158,6 +180,7 @@ def test_chip_check_chipper_failure(monkeypatch):
 
 
 def test_cli_s1_chip_check(monkeypatch, tmp_path):
+    """Map passing/failed chip evidence and invalid manifests to CLI exit codes."""
     from demeter.stac import cli
     manifest_path = tmp_path / 'manifest.json'
     write_json(manifest(record()), manifest_path)

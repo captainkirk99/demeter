@@ -1,3 +1,5 @@
+"""Test public experiment/provenance schemas used before and around Clay inputs."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 import json
@@ -11,6 +13,7 @@ from demeter.stac.schema import PAIRS, load_example_aoi, parse_time, scrub, writ
 
 
 def test_aoi_and_pairs():
+    """Check the fixed Central Valley polygon, centroid and explicit catalog routes."""
     aoi = load_example_aoi()
     assert aoi['type'] == 'Polygon'
     assert aoi['coordinates'][0][0] == [-122.45, 40.2]
@@ -26,6 +29,7 @@ def test_aoi_and_pairs():
 
 
 def test_polygon_covers_representative_valley_cities():
+    """Verify winding and inclusion of representative public valley locations."""
     ring = load_example_aoi()['coordinates'][0]
     area = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(ring, ring[1:]))
     assert area > 0
@@ -39,6 +43,7 @@ def test_polygon_covers_representative_valley_cities():
 
 
 def test_time_and_redaction(tmp_path):
+    """Normalize aware UTC timestamps and strip signed URLs during atomic output."""
     assert parse_time('2026-12-09T01:00:00+01:00') == datetime(2026, 12, 9, tzinfo=UTC)
     with pytest.raises(ValueError):
         parse_time('2026-12-09')
@@ -51,6 +56,7 @@ def test_time_and_redaction(tmp_path):
 
 
 def test_normalize_interval_and_missing_metadata():
+    """Preserve MODIS intervals and missing asset metadata rather than inventing it."""
     item = pystac.Item('example', load_example_aoi(), [-122.45, 35.0, -118.75, 40.2], None,
                        {'start_datetime': '2026-11-01T00:00:00Z', 'end_datetime': '2026-11-08T00:00:00Z'},
                        collection='modis-09A1-061')

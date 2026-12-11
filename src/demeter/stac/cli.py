@@ -1,4 +1,14 @@
-"""Command-line entry point for the fixed public STAC experiment."""
+"""Command-line entry point for the fixed public STAC experiment.
+
+The demeter-stac commands discover scenes, probe small raster windows, collect
+first-seen polling state, report timing bounds, and test Sentinel-1 chipping
+feasibility. They establish data access before the separate demeter-embed Clay
+path, but do not load a checkpoint, create Clay embeddings, or detect events.
+Public AOI and no-paid-fallback restrictions apply to every command; nonzero
+exit statuses distinguish incomplete evidence from successful operations.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import argparse
 import sqlite3

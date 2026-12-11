@@ -1,44 +1,76 @@
-Python Library Documentation: module demeter.embedding.model in demeter.embedding
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.embedding.model</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.embedding.html" class="white">embedding</a>.model</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/embedding/model.py">demeter/embedding/model.py</a></td></tr></table>
+    <p><span class="code">Checksum-gated,&nbsp;frozen&nbsp;Clay&nbsp;encoder&nbsp;adapter&nbsp;with&nbsp;no&nbsp;automatic&nbsp;downloads.<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;the&nbsp;only&nbsp;module&nbsp;that&nbsp;constructs&nbsp;the&nbsp;production&nbsp;Clay&nbsp;model.&nbsp;A&nbsp;trusted<br>
+local&nbsp;checkpoint&nbsp;is&nbsp;restored&nbsp;strictly&nbsp;while&nbsp;suppressing&nbsp;the&nbsp;teacher's&nbsp;hidden<br>
+weight&nbsp;download;&nbsp;only&nbsp;the&nbsp;encoder&nbsp;is&nbsp;retained,&nbsp;frozen,&nbsp;and&nbsp;moved&nbsp;to&nbsp;the&nbsp;chosen<br>
+device.&nbsp;build_datacube&nbsp;supplies&nbsp;standardized&nbsp;spectral&nbsp;pixels,&nbsp;wavelengths,<br>
+10&nbsp;m&nbsp;ground&nbsp;sample&nbsp;distance,&nbsp;and&nbsp;deliberately&nbsp;zero&nbsp;time/location&nbsp;tensors.<br>
+embed_chip&nbsp;extracts&nbsp;a&nbsp;single&nbsp;unnormalized&nbsp;1024-value&nbsp;CLS&nbsp;representation.<br>
+&nbsp;<br>
+There&nbsp;is&nbsp;no&nbsp;training,&nbsp;temporal&nbsp;baseline,&nbsp;event&nbsp;classifier,&nbsp;or&nbsp;alert&nbsp;generation<br>
+here.&nbsp;Quality&nbsp;screening&nbsp;belongs&nbsp;to&nbsp;chip.py;&nbsp;storage&nbsp;and&nbsp;later&nbsp;change&nbsp;detection<br>
+consume&nbsp;the&nbsp;vector&nbsp;and&nbsp;its&nbsp;contract&nbsp;separately.&nbsp;Real-checkpoint&nbsp;compatibility,<br>
+radiometry,&nbsp;and&nbsp;CPU/GPU&nbsp;acceptance&nbsp;remain&nbsp;gates,&nbsp;not&nbsp;guarantees&nbsp;of&nbsp;this&nbsp;adapter.<br>
+See&nbsp;docs/clay_v0_4.md&nbsp;for&nbsp;initialization&nbsp;examples&nbsp;and&nbsp;the&nbsp;planned&nbsp;detector&nbsp;role.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.embedding.model - Checksum-gated, frozen Clay encoder adapter with no automatic downloads.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="importlib.html">importlib</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    bbuuiilldd__ddaattaaccuubbee(chip: dict, *, device: str) -> dict
-        Build float32 encoder inputs; wavelengths use micrometres, gsd metres.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-build_datacube"><strong>build_datacube</strong></a>(chip: dict, *, device: str) -&gt; dict</dt><dd><span class="code">Build&nbsp;float32&nbsp;encoder&nbsp;inputs;&nbsp;wavelengths&nbsp;use&nbsp;micrometres,&nbsp;gsd&nbsp;metres.<br>
+&nbsp;<br>
+Time&nbsp;and&nbsp;location&nbsp;conditioning&nbsp;are&nbsp;deliberately&nbsp;omitted&nbsp;as&nbsp;zero&nbsp;[B,4]<br>
+tensors;&nbsp;the&nbsp;real&nbsp;acquisition&nbsp;and&nbsp;center&nbsp;remain&nbsp;in&nbsp;output&nbsp;provenance.</span></dd></dl>
+ <dl><dt><a name="-compare_vectors"><strong>compare_vectors</strong></a>(first, second, *, same_device: bool = False) -&gt; dict</dt><dd><span class="code">Check&nbsp;finite&nbsp;CLS&nbsp;vectors&nbsp;using&nbsp;numeric&nbsp;tolerances&nbsp;and&nbsp;cosine&nbsp;similarity.</span></dd></dl>
+ <dl><dt><a name="-embed_chip"><strong>embed_chip</strong></a>(encoder: object, datacube: dict)</dt><dd><span class="code">Return&nbsp;the&nbsp;unnormalized&nbsp;CLS-token&nbsp;embedding&nbsp;as&nbsp;float32&nbsp;NumPy&nbsp;[B,1024].</span></dd></dl>
+ <dl><dt><a name="-encoder_tokens"><strong>encoder_tokens</strong></a>(encoder: object, datacube: dict)</dt><dd><span class="code">Run&nbsp;frozen&nbsp;float32&nbsp;inference&nbsp;and&nbsp;validate&nbsp;the&nbsp;full&nbsp;256-pixel&nbsp;token&nbsp;layout.</span></dd></dl>
+ <dl><dt><a name="-environment"><strong>environment</strong></a>() -&gt; dict</dt><dd><span class="code">Return&nbsp;selected&nbsp;dependency&nbsp;versions&nbsp;and&nbsp;resource&nbsp;hashes,&nbsp;never&nbsp;env&nbsp;vars.</span></dd></dl>
+ <dl><dt><a name="-load_encoder"><strong>load_encoder</strong></a>(checkpoint: pathlib._local.Path, *, device: str) -&gt; object</dt><dd><span class="code">Strictly&nbsp;restore&nbsp;the&nbsp;trusted&nbsp;v1.5&nbsp;checkpoint&nbsp;and&nbsp;return&nbsp;only&nbsp;its&nbsp;encoder.<br>
+&nbsp;<br>
+checkpoint&nbsp;is&nbsp;an&nbsp;existing&nbsp;local&nbsp;Path&nbsp;whose&nbsp;SHA-256&nbsp;must&nbsp;match&nbsp;the&nbsp;pinned<br>
+artifact&nbsp;before&nbsp;deserialization.&nbsp;device&nbsp;is&nbsp;explicitly&nbsp;'cpu'&nbsp;or&nbsp;'cuda';<br>
+unavailable&nbsp;CUDA&nbsp;raises&nbsp;ServiceError&nbsp;rather&nbsp;than&nbsp;selecting&nbsp;another&nbsp;device.<br>
+The&nbsp;returned&nbsp;encoder&nbsp;is&nbsp;eval-mode&nbsp;float32&nbsp;with&nbsp;gradients&nbsp;disabled&nbsp;and<br>
+demeter_metrics&nbsp;containing&nbsp;hash/load/transfer&nbsp;measurements.<br>
+&nbsp;<br>
+Teacher&nbsp;construction&nbsp;is&nbsp;serialized&nbsp;and&nbsp;temporarily&nbsp;forced&nbsp;offline;&nbsp;its<br>
+weights&nbsp;must&nbsp;still&nbsp;restore&nbsp;strictly.&nbsp;Only&nbsp;the&nbsp;verified&nbsp;checkpoint&nbsp;may&nbsp;use<br>
+Lightning's&nbsp;trusted-pickle&nbsp;path.&nbsp;No&nbsp;installed&nbsp;upstream&nbsp;files&nbsp;are&nbsp;modified.<br>
+Missing&nbsp;dependencies,&nbsp;hash&nbsp;mismatch&nbsp;and&nbsp;unsupported&nbsp;devices&nbsp;fail&nbsp;explicitly;<br>
+loading&nbsp;errors&nbsp;do&nbsp;not&nbsp;authorize&nbsp;a&nbsp;different&nbsp;checkpoint&nbsp;or&nbsp;relaxed&nbsp;restoration.</span></dd></dl>
+ <dl><dt><a name="-require_embedding"><strong>require_embedding</strong></a>() -&gt; None</dt><dd><span class="code">Fail&nbsp;actionably&nbsp;before&nbsp;networking&nbsp;when&nbsp;the&nbsp;optional&nbsp;ML&nbsp;install&nbsp;is&nbsp;absent.</span></dd></dl>
+ <dl><dt><a name="-verify_checkpoint"><strong>verify_checkpoint</strong></a>(checkpoint: pathlib._local.Path) -&gt; dict</dt><dd><span class="code">Hash&nbsp;a&nbsp;local&nbsp;file&nbsp;before&nbsp;deserialization;&nbsp;reject&nbsp;any&nbsp;unrecognized&nbsp;artifact.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        Time and location conditioning are deliberately omitted as zero [B,4]
-        tensors; the real acquisition and center remain in output provenance.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CHECKPOINT_SHA256</strong> = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604edf7f531d4798d0'<br>
+<strong>UPSTREAM_REVISION</strong> = 'f14e698f3c237cabf8d28dec669a362d66625381'</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_device"><strong>_device</strong></a>(device)</dt><dd><span class="code">Validate&nbsp;explicit&nbsp;cpu/cuda&nbsp;selection;&nbsp;raise&nbsp;instead&nbsp;of&nbsp;falling&nbsp;back&nbsp;from&nbsp;CUDA.</span></dd></dl>
 
-    ccoommppaarree__vveeccttoorrss(first, second, *, same_device: bool = False) -> dict
-        Check finite CLS vectors using numeric tolerances and cosine similarity.
-
-    eemmbbeedd__cchhiipp(encoder: object, datacube: dict)
-        Return the unnormalized CLS-token embedding as float32 NumPy [B,1024].
-
-    eennccooddeerr__ttookkeennss(encoder: object, datacube: dict)
-        Run frozen float32 inference and validate the full 256-pixel token layout.
-
-    eennvviirroonnmmeenntt() -> dict
-        Return selected dependency versions and resource hashes, never env vars.
-
-    llooaadd__eennccooddeerr(checkpoint: pathlib._local.Path, *, device: str) -> object
-        Strictly restore the trusted v1.5 checkpoint and return only its encoder.
-
-        Teacher construction is serialized and temporarily forced offline; its
-        weights must still restore strictly. Only the verified checkpoint may use
-        Lightning's trusted-pickle path. No installed upstream files are modified.
-
-    rreeqquuiirree__eemmbbeeddddiinngg() -> None
-        Fail actionably before networking when the optional ML install is absent.
-
-    vveerriiffyy__cchheecckkppooiinntt(checkpoint: pathlib._local.Path) -> dict
-        Hash a local file before deserialization; reject any unrecognized artifact.
-
-DDAATTAA
-    CCHHEECCKKPPOOIINNTT__SSHHAA225566 = '21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604...
-    UUPPSSTTRREEAAMM__RREEVVIISSIIOONN = 'f14e698f3c237cabf8d28dec669a362d66625381'
-
-FFIILLEE
-    demeter/embedding/model.py
-
+</body></html>

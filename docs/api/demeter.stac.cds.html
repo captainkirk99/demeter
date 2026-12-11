@@ -1,32 +1,54 @@
-Python Library Documentation: module demeter.stac.cds in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.cds</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.cds</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/cds.py">demeter/stac/cds.py</a></td></tr></table>
+    <p><span class="code">Copernicus&nbsp;Data&nbsp;Space&nbsp;Ecosystem&nbsp;credentials,&nbsp;IW&nbsp;filtering,&nbsp;and&nbsp;S3&nbsp;raster&nbsp;access.<br>
+&nbsp;<br>
+Anonymous&nbsp;Sentinel-1&nbsp;discovery&nbsp;and&nbsp;free-account&nbsp;credentialed&nbsp;pixel&nbsp;access&nbsp;are<br>
+distinct&nbsp;operations.&nbsp;These&nbsp;helpers&nbsp;expose&nbsp;CDSE&nbsp;endpoint&nbsp;options,&nbsp;scope&nbsp;the&nbsp;AWS<br>
+credential&nbsp;environment&nbsp;to&nbsp;a&nbsp;read,&nbsp;and&nbsp;recognize&nbsp;IW&nbsp;GRD&nbsp;metadata.&nbsp;No&nbsp;secrets<br>
+are&nbsp;returned&nbsp;as&nbsp;output&nbsp;metadata.&nbsp;This&nbsp;is&nbsp;access&nbsp;plumbing,&nbsp;not&nbsp;Clay&nbsp;inference:<br>
+raw&nbsp;GRD&nbsp;amplitude&nbsp;still&nbsp;needs&nbsp;a&nbsp;separately&nbsp;validated&nbsp;SAR&nbsp;preprocessing&nbsp;contract<br>
+before&nbsp;it&nbsp;can&nbsp;become&nbsp;a&nbsp;model&nbsp;input&nbsp;in&nbsp;the&nbsp;later&nbsp;SAR&nbsp;integration&nbsp;sprint.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.cds - Copernicus Data Space Ecosystem credentials, IW filtering, and S3 raster access.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    ccrreeddeennttiiaallss__aavvaaiillaabbllee() -> bool
-        Return True when both CDSE S3 credential environment variables are set.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-credentials_available"><strong>credentials_available</strong></a>() -&gt; bool</dt><dd><span class="code">Return&nbsp;True&nbsp;when&nbsp;both&nbsp;CDSE&nbsp;S3&nbsp;credential&nbsp;environment&nbsp;variables&nbsp;are&nbsp;set.<br>
+&nbsp;<br>
+Catalog&nbsp;search&nbsp;is&nbsp;anonymous&nbsp;and&nbsp;works&nbsp;without&nbsp;credentials;&nbsp;bounded&nbsp;raster<br>
+reads&nbsp;over&nbsp;the&nbsp;eodata&nbsp;S3&nbsp;endpoint&nbsp;require&nbsp;a&nbsp;free&nbsp;registered&nbsp;account.</span></dd></dl>
+ <dl><dt><a name="-is_iw_grd"><strong>is_iw_grd</strong></a>(item) -&gt; bool</dt><dd><span class="code">Return&nbsp;True&nbsp;for&nbsp;Sentinel-1&nbsp;IW&nbsp;GRD&nbsp;items&nbsp;using&nbsp;CDSE&nbsp;STAC&nbsp;properties.</span></dd></dl>
+ <dl><dt><a name="-s3_credentials"><strong>s3_credentials</strong></a>()</dt><dd><span class="code">Expose&nbsp;the&nbsp;CDSE&nbsp;keys&nbsp;as&nbsp;AWS_*&nbsp;env&nbsp;vars&nbsp;for&nbsp;the&nbsp;duration&nbsp;of&nbsp;a&nbsp;read.<br>
+&nbsp;<br>
+GDAL&nbsp;derives&nbsp;credentials&nbsp;from&nbsp;process&nbsp;environment&nbsp;variables&nbsp;(rasterio.Env<br>
+refuses&nbsp;AWS&nbsp;credential&nbsp;keys);&nbsp;they&nbsp;are&nbsp;restored&nbsp;afterwards.</span></dd></dl>
+ <dl><dt><a name="-s3_env"><strong>s3_env</strong></a>() -&gt; dict</dt><dd><span class="code">GDAL&nbsp;config&nbsp;options&nbsp;for&nbsp;the&nbsp;CDSE&nbsp;eodata&nbsp;S3&nbsp;endpoint&nbsp;(no&nbsp;credentials).</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        Catalog search is anonymous and works without credentials; bounded raster
-        reads over the eodata S3 endpoint require a free registered account.
-
-    iiss__iiww__ggrrdd(item) -> bool
-        Return True for Sentinel-1 IW GRD items using CDSE STAC properties.
-
-    ss33__ccrreeddeennttiiaallss()
-        Expose the CDSE keys as AWS_* env vars for the duration of a read.
-
-        GDAL derives credentials from process environment variables (rasterio.Env
-        refuses AWS credential keys); they are restored afterwards.
-
-    ss33__eennvv() -> dict
-        GDAL config options for the CDSE eodata S3 endpoint (no credentials).
-
-DDAATTAA
-    AACCCCEESSSS__KKEEYY__EENNVV = 'CDSE_S3_ACCESS_KEY'
-    CCDDSSEE__SS33__EENNDDPPOOIINNTT = 'eodata.dataspace.copernicus.eu'
-    SSEECCRREETT__KKEEYY__EENNVV = 'CDSE_S3_SECRET_KEY'
-
-FFIILLEE
-    demeter/stac/cds.py
-
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ACCESS_KEY_ENV</strong> = 'CDSE_S3_ACCESS_KEY'<br>
+<strong>CDSE_S3_ENDPOINT</strong> = 'eodata.dataspace.copernicus.eu'<br>
+<strong>SECRET_KEY_ENV</strong> = 'CDSE_S3_SECRET_KEY'</td></tr></table>
+</body></html>

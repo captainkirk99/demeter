@@ -1,4 +1,14 @@
-"""Conservative timing bounds and explicit monitoring-coverage accounting."""
+"""Conservative timing bounds and explicit monitoring-coverage accounting.
+
+Read polling state to distinguish acquisition time, first-seen availability,
+left censoring, outages and MODIS composite observation windows. The seven-hour
+campaign gate applies to the original six routes, with CDSE reported separately.
+This is catalog-publication evidence, not Clay inference timing or alert latency.
+No imagery, checkpoint or embedding is consumed; the report explains how much
+usable discovery evidence exists before any downstream model processing.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import hashlib
 import json
@@ -11,16 +21,24 @@ from demeter.stac.schema import PAIRS, parse_time, timestamp, utc_now
 from demeter.stac.watch import open_state
 
 INTERVAL = 900
-CAMPAIGN_SECONDS = 7 * 24 * 3600
+CAMPAIGN_SECONDS = 7 * 3600
+CAMPAIGN_PAIRS = tuple(pair for pair in PAIRS if pair[0] != 'copernicus-dataspace')
 
 
 def _stats(values):
+    """Return count, median and nearest-rank p95 seconds, or nulls without samples."""
     values = sorted(values)
     return {'samples': len(values), 'median_seconds': statistics.median(values) if values else None,
             'p95_seconds': values[math.ceil(0.95 * len(values)) - 1] if values else None}
 
 
 def _coverage(polls):
+    """Measure distinct occupied 15-minute slots over a seven-hour complete span.
+
+    Duplicate polls cannot fill extra slots. Return gaps and trailing failures
+    separately; at least 90% coverage and fewer than three trailing failures
+    are required for this route's campaign_complete flag.
+    """
     complete = sorted({parse_time(p['completed_at']) for p in polls if p['complete']})
     qualifying = None
     for start in complete:
@@ -53,6 +71,11 @@ def _coverage(polls):
 
 
 def _timing(row, polls, composite):
+    """Derive conservative publication bounds from first-seen and prior absence.
+
+    Keep baseline/partial observations censored and timestamp anomalies out of
+    statistics. Composite products use observation end, not an invented pass.
+    """
     metadata = json.loads(row['metadata_json'])
     output = {
         'item_id': row['item_id'], 'first_seen_at': row['first_seen_at'],
@@ -98,8 +121,9 @@ def _timing(row, polls, composite):
 def build_report(state_path: Path) -> dict:
     """Report per-route first-seen bounds; never equate composite lag to pass latency.
 
-    Coverage requires a seven-day window with >=90% occupied 15-minute slots,
-    separately for all routes. Three trailing failed polls flag persistent failure.
+    Coverage requires a seven-hour window with >=90% occupied 15-minute slots
+    for the original six routes; CDSE is reported but not a completion gate.
+    Three trailing failed polls flag persistent failure.
     No-sample statistics are null rather than a claimed zero latency.
     """
     db = open_state(state_path)
@@ -119,6 +143,7 @@ def build_report(state_path: Path) -> dict:
                   if not item['anomaly'] and item['upper_lag_seconds'] is not None]
         results.append({
             'provider': provider, 'collection': collection,
+            'required_for_campaign': (provider, collection) in CAMPAIGN_PAIRS,
             'metric': 'composite_observation_end_to_first_seen' if composite else 'acquisition_to_first_seen',
             **_coverage(route_polls), 'total_items': len(items),
             'baseline_items': sum(i['baseline'] for i in items),
@@ -131,6 +156,7 @@ def build_report(state_path: Path) -> dict:
         digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     return {
         'schema_version': 1, 'generated_at': timestamp(utc_now()), 'state_sha256': digest,
-        'expected_interval_seconds': INTERVAL, 'required_days': 7,
-        'campaign_complete': all(r['campaign_complete'] for r in results), 'results': results,
+        'expected_interval_seconds': INTERVAL, 'required_hours': 7,
+        'campaign_complete': all(r['campaign_complete'] for r in results if r['required_for_campaign']),
+        'results': results,
     }

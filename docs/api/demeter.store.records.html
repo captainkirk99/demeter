@@ -1,53 +1,77 @@
-Python Library Documentation: module demeter.store.records in demeter.store
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.store.records</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.store.html" class="white">store</a>.records</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/store/records.py">demeter/store/records.py</a></td></tr></table>
+    <p><span class="code">Validation,&nbsp;ingest,&nbsp;and&nbsp;chronological&nbsp;queries&nbsp;for&nbsp;embedding&nbsp;observations.<br>
+&nbsp;<br>
+Successful&nbsp;demeter-embed&nbsp;JSON&nbsp;records&nbsp;become&nbsp;immutable&nbsp;observations&nbsp;containing<br>
+Clay's&nbsp;unnormalized&nbsp;1024-value&nbsp;CLS&nbsp;vector&nbsp;and&nbsp;its&nbsp;acquisition/input/model<br>
+provenance.&nbsp;This&nbsp;module&nbsp;validates&nbsp;the&nbsp;supported&nbsp;contract,&nbsp;encodes&nbsp;little-endian<br>
+float32&nbsp;blobs,&nbsp;rejects&nbsp;conflicting&nbsp;re-ingest,&nbsp;and&nbsp;retrieves&nbsp;chronological&nbsp;data.<br>
+It&nbsp;never&nbsp;loads&nbsp;Clay&nbsp;or&nbsp;normalizes,&nbsp;pools,&nbsp;classifies,&nbsp;or&nbsp;compares&nbsp;embeddings;<br>
+those&nbsp;responsibilities&nbsp;belong&nbsp;to&nbsp;the&nbsp;embedding&nbsp;adapter&nbsp;and&nbsp;planned&nbsp;detector.<br>
+The&nbsp;implementation&nbsp;uses&nbsp;only&nbsp;the&nbsp;standard&nbsp;library,&nbsp;not&nbsp;NumPy&nbsp;or&nbsp;PyTorch.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.store.records - Validation, ingest, and chronological queries for embedding observations.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="array.html">array</a><br>
+<a href="hashlib.html">hashlib</a><br>
+</td><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+<a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    ddeeccooddee__eemmbbeeddddiinngg(blob: bytes) -> list[float]
-        Unpack a stored little-endian float32 embedding blob.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-decode_embedding"><strong>decode_embedding</strong></a>(blob: bytes) -&gt; list[float]</dt><dd><span class="code">Unpack&nbsp;a&nbsp;stored&nbsp;little-endian&nbsp;float32&nbsp;embedding&nbsp;blob.</span></dd></dl>
+ <dl><dt><a name="-encode_embedding"><strong>encode_embedding</strong></a>(values) -&gt; bytes</dt><dd><span class="code">Pack&nbsp;exactly&nbsp;1024&nbsp;finite&nbsp;float32&nbsp;values&nbsp;as&nbsp;little-endian&nbsp;bytes.</span></dd></dl>
+ <dl><dt><a name="-get_embedding"><strong>get_embedding</strong></a>(conn: sqlite3.Connection, observation_id: int) -&gt; list[float]</dt><dd><span class="code">Decode&nbsp;the&nbsp;stored&nbsp;vector&nbsp;for&nbsp;one&nbsp;observation;&nbsp;missing&nbsp;ids&nbsp;fail.</span></dd></dl>
+ <dl><dt><a name="-ingest_record"><strong>ingest_record</strong></a>(conn: sqlite3.Connection, record: dict, *, field_id: str) -&gt; dict</dt><dd><span class="code">Insert&nbsp;one&nbsp;validated&nbsp;observation;&nbsp;identical&nbsp;re-ingest&nbsp;is&nbsp;a&nbsp;no-op.<br>
+&nbsp;<br>
+The&nbsp;uniqueness&nbsp;key&nbsp;is&nbsp;(field_id,&nbsp;platform,&nbsp;item_id,&nbsp;preprocessing_version).<br>
+A&nbsp;conflicting&nbsp;record&nbsp;under&nbsp;the&nbsp;same&nbsp;key&nbsp;is&nbsp;rejected,&nbsp;never&nbsp;upserted.</span></dd></dl>
+ <dl><dt><a name="-list_observations"><strong>list_observations</strong></a>(
+    conn: sqlite3.Connection,
+    *,
+    field_id: str,
+    start=None,
+    end=None,
+    preprocessing_version: str | None = None
+) -&gt; list[dict]</dt><dd><span class="code">Return&nbsp;chronological&nbsp;observation&nbsp;metadata&nbsp;without&nbsp;embedding&nbsp;blobs.</span></dd></dl>
+ <dl><dt><a name="-record_sha256"><strong>record_sha256</strong></a>(record: dict) -&gt; str</dt><dd><span class="code">Hash&nbsp;the&nbsp;canonical&nbsp;JSON&nbsp;form&nbsp;of&nbsp;an&nbsp;ingested&nbsp;record&nbsp;for&nbsp;conflict&nbsp;checks.</span></dd></dl>
+ <dl><dt><a name="-sensor_for"><strong>sensor_for</strong></a>(collection: str) -&gt; str</dt><dd><span class="code">Map&nbsp;a&nbsp;STAC&nbsp;collection&nbsp;to&nbsp;a&nbsp;stored&nbsp;sensor&nbsp;label;&nbsp;unknown&nbsp;collections&nbsp;fail.</span></dd></dl>
+ <dl><dt><a name="-validate_record"><strong>validate_record</strong></a>(record: dict) -&gt; dict</dt><dd><span class="code">Validate&nbsp;a&nbsp;schema-1&nbsp;successful&nbsp;embedding&nbsp;output&nbsp;into&nbsp;column&nbsp;values.<br>
+&nbsp;<br>
+Only&nbsp;``status&nbsp;==&nbsp;'ok'``&nbsp;run&nbsp;records&nbsp;become&nbsp;observations;&nbsp;new&nbsp;preprocessing<br>
+or&nbsp;conditioning&nbsp;contracts&nbsp;need&nbsp;a&nbsp;new&nbsp;ingest&nbsp;path,&nbsp;not&nbsp;silent&nbsp;acceptance.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-    eennccooddee__eemmbbeeddddiinngg(values) -> bytes
-        Pack exactly 1024 finite float32 values as little-endian bytes.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>COLLECTION_SENSORS</strong> = {'sentinel-2-c1-l2a': 'sentinel-2'}<br>
+<strong>EMBEDDING_DIMENSION</strong> = 1024<br>
+<strong>EXPECTED_CONDITIONING</strong> = 'omitted-zero-v1'<br>
+<strong>EXPECTED_PREPROCESSING</strong> = 's2-c1-clay15-v1'<br>
+<strong>LIST_COLUMNS</strong> = ('observation_id', 'field_id', 'acquisition_time', 'platform', 'item_id', 'valid_fraction', 'preprocessing_version')</td></tr></table><h2>Internal helpers</h2><dl><dt><a name="-_require_json"><strong>_require_json</strong></a>(value, name)</dt><dd><span class="code">Serialize&nbsp;a&nbsp;required&nbsp;provenance&nbsp;list/dict;&nbsp;reject&nbsp;non-container&nbsp;values.<br>
+&nbsp;<br>
+name&nbsp;identifies&nbsp;the&nbsp;caller's&nbsp;field;&nbsp;errors&nbsp;intentionally&nbsp;expose&nbsp;only&nbsp;the<br>
+shared&nbsp;invalid_record&nbsp;code&nbsp;rather&nbsp;than&nbsp;its&nbsp;potentially&nbsp;sensitive&nbsp;content.</span></dd></dl>
 
-    ggeett__eemmbbeeddddiinngg(conn: sqlite3.Connection, observation_id: int) -> list[float]
-        Decode the stored vector for one observation; missing ids fail.
-
-    iinnggeesstt__rreeccoorrdd(conn: sqlite3.Connection, record: dict, *, field_id: str) -> dict
-        Insert one validated observation; identical re-ingest is a no-op.
-
-        The uniqueness key is (field_id, platform, item_id, preprocessing_version).
-        A conflicting record under the same key is rejected, never upserted.
-
-    lliisstt__oobbsseerrvvaattiioonnss(
-        conn: sqlite3.Connection,
-        *,
-        field_id: str,
-        start=None,
-        end=None,
-        preprocessing_version: str | None = None
-    ) -> list[dict]
-        Return chronological observation metadata without embedding blobs.
-
-    rreeccoorrdd__sshhaa225566(record: dict) -> str
-        Hash the canonical JSON form of an ingested record for conflict checks.
-
-    sseennssoorr__ffoorr(collection: str) -> str
-        Map a STAC collection to a stored sensor label; unknown collections fail.
-
-    vvaalliiddaattee__rreeccoorrdd(record: dict) -> dict
-        Validate a schema-1 successful embedding output into column values.
-
-        Only ``status == 'ok'`` run records become observations; new preprocessing
-        or conditioning contracts need a new ingest path, not silent acceptance.
-
-DDAATTAA
-    CCOOLLLLEECCTTIIOONN__SSEENNSSOORRSS = {'sentinel-2-c1-l2a': 'sentinel-2'}
-    EEMMBBEEDDDDIINNGG__DDIIMMEENNSSIIOONN = 1024
-    EEXXPPEECCTTEEDD__CCOONNDDIITTIIOONNIINNGG = 'omitted-zero-v1'
-    EEXXPPEECCTTEEDD__PPRREEPPRROOCCEESSSSIINNGG = 's2-c1-clay15-v1'
-    LLIISSTT__CCOOLLUUMMNNSS = ('observation_id', 'field_id', 'acquisition_time', 'pla...
-
-FFIILLEE
-    demeter/store/records.py
-
+</body></html>

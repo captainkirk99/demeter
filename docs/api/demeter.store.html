@@ -1,19 +1,35 @@
-Python Library Documentation: package demeter.store in demeter
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.store</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.store</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/store/__init__.py">demeter/store/__init__.py</a></td></tr></table>
+    <p><span class="code">Durable&nbsp;observation&nbsp;storage&nbsp;for&nbsp;embedding&nbsp;results,&nbsp;stdlib&nbsp;SQLite&nbsp;only.<br>
+&nbsp;<br>
+The&nbsp;store&nbsp;persists&nbsp;usable&nbsp;``demeter-embed&nbsp;run``&nbsp;schema-1&nbsp;records&nbsp;as&nbsp;versioned<br>
+observation&nbsp;rows&nbsp;so&nbsp;later&nbsp;time-series&nbsp;work&nbsp;can&nbsp;recover&nbsp;acquisition&nbsp;time,<br>
+sensor,&nbsp;scene&nbsp;identity,&nbsp;preprocessing&nbsp;contract,&nbsp;and&nbsp;quality&nbsp;evidence.&nbsp;It&nbsp;is<br>
+experiment&nbsp;storage,&nbsp;not&nbsp;a&nbsp;vector&nbsp;index,&nbsp;field&nbsp;registry,&nbsp;or&nbsp;alert&nbsp;state.<br>
+&nbsp;<br>
+Clay&nbsp;has&nbsp;already&nbsp;run&nbsp;before&nbsp;ingest:&nbsp;this&nbsp;package&nbsp;stores&nbsp;its&nbsp;CLS&nbsp;values&nbsp;unchanged<br>
+except&nbsp;for&nbsp;the&nbsp;specified&nbsp;float32&nbsp;binary&nbsp;encoding,&nbsp;and&nbsp;never&nbsp;imports&nbsp;or&nbsp;loads&nbsp;the<br>
+encoder.&nbsp;Provenance&nbsp;lets&nbsp;a&nbsp;later&nbsp;detector&nbsp;decide&nbsp;which&nbsp;observations&nbsp;can&nbsp;safely<br>
+be&nbsp;compared;&nbsp;storage&nbsp;itself&nbsp;does&nbsp;not&nbsp;produce&nbsp;crop-health&nbsp;or&nbsp;event&nbsp;scores.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Package Contents</strong></td></tr>
 
-NNAAMMEE
-    demeter.store - Durable observation storage for embedding results, stdlib SQLite only.
-
-DDEESSCCRRIIPPTTIIOONN
-    The store persists usable ``demeter-embed run`` schema-1 records as versioned
-    observation rows so later time-series work can recover acquisition time,
-    sensor, scene identity, preprocessing contract, and quality evidence. It is
-    experiment storage, not a vector index, field registry, or alert state.
-
-PPAACCKKAAGGEE  CCOONNTTEENNTTSS
-    cli
-    db
-    records
-
-FFIILLEE
-    demeter/store/__init__.py
-
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="demeter.store.cli.html">cli</a><br>
+</td><td class="multicolumn"><a href="demeter.store.db.html">db</a><br>
+</td><td class="multicolumn"><a href="demeter.store.records.html">records</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table>
+</body></html>

@@ -97,13 +97,16 @@ end-to-end embedding pipeline, change detection, or alerting.
 
 - **v0.2 timing campaign:** a read-only check of `evidence/state.sqlite`
   still finds 19 complete polls spanning about 4.5 hours per original
-  route, not the required seven days at ≥90% completeness. No CDSE polls
-  are present; the seven-day gate applies to the original six routes.
+  route, not the required seven hours at ≥90% completeness. No CDSE polls
+  are present; the seven-hour gate applies to the original six routes.
   These are historical **Kansas** observations. Keep that database for
   historical reports; do not append California polls. New polling
   databases record their AOI, and `watch` refuses to resume an untagged
   or different-AOI database. Start a new Central Valley campaign/state
-  file; its seven-day coverage must be measured independently.
+  file; its seven-hour coverage must be measured independently. Ed shortened
+  the gate from seven days on 2026-12-11; 15-minute polling and ≥90%
+  completeness are unchanged. A fresh Central Valley campaign is running
+  locally; see [campaign details](docs/data.md#timing-campaign-amended-2026-12-11).
 - **v0.2 SAR chip path:** `s1-chip-check` imports after the PyArrow
   compatibility pin, but the reconstructed item still fails stacchip's
   projection-extension assertion. The stacchip-versus-separate-reader
@@ -156,7 +159,7 @@ Requires Python 3.12–3.13.
 pip install -e .
 demeter-stac search --start <ISO> --end <ISO> --output manifest.json
 demeter-stac probe --input manifest.json --output probe.json
-demeter-stac watch --state central-valley-state.sqlite --duration-hours 168 --interval-seconds 900
+demeter-stac watch --state central-valley-state.sqlite --duration-hours 7 --interval-seconds 900
 demeter-stac report --state central-valley-state.sqlite --output latency.json
 demeter-stac s1-chip-check --input manifest.json --output chipcheck.json
 demeter-store init --db observations.sqlite
@@ -173,6 +176,21 @@ Copernicus catalog still returns items, but raster reads report
 Pinned spike dependencies are in `requirements-spike.lock`. Offline
 tests: `pytest`. Live catalog checks run only via a manually triggered
 CI workflow.
+
+## Python documentation
+
+Every Python module and named function in `src/`, `tools/`, and `test/` must
+have a nonempty pydoc docstring, including private helpers, methods, and nested
+callbacks. Module docstrings explain the file's purpose, its pipeline inputs
+and outputs, and whether it actually runs Clay or only supports its inputs or
+results. Keep implemented behavior separate from planned detection and unfinished
+real-model acceptance. The offline documentation tests enforce docstring coverage.
+
+Generate the browser-readable module pages and Clay guide with
+`python tools/build_pydoc.py`; check freshness with
+`python tools/build_pydoc.py --check`. The [documentation main page](docs/api/index.html)
+links every application module and the [Clay guide](docs/clay_v0_4.md).
+Module pages include internal helpers and links to their actual source files.
 
 ## License
 

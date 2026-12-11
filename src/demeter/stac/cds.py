@@ -1,4 +1,14 @@
-"""Copernicus Data Space Ecosystem credentials, IW filtering, and S3 raster access."""
+"""Copernicus Data Space Ecosystem credentials, IW filtering, and S3 raster access.
+
+Anonymous Sentinel-1 discovery and free-account credentialed pixel access are
+distinct operations. These helpers expose CDSE endpoint options, scope the AWS
+credential environment to a read, and recognize IW GRD metadata. No secrets
+are returned as output metadata. This is access plumbing, not Clay inference:
+raw GRD amplitude still needs a separately validated SAR preprocessing contract
+before it can become a model input in the later SAR integration sprint.
+
+Author: Edward Hartnett, Intelligent Data Design, Inc.
+"""
 
 import os
 from contextlib import contextmanager

@@ -1,19 +1,100 @@
-Python Library Documentation: module demeter.stac.probe in demeter.stac
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: demeter.stac.probe</title>
+</head><body>
+<nav><a href="index.html">Documentation main page</a></nav>
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="demeter.html" class="white">demeter</a>.<a href="demeter.stac.html" class="white">stac</a>.probe</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="https://github.com/captainkirk99/demeter/blob/main/src/demeter/stac/probe.py">demeter/stac/probe.py</a></td></tr></table>
+    <p><span class="code">Read&nbsp;only&nbsp;tiny&nbsp;representative&nbsp;raster&nbsp;windows,&nbsp;with&nbsp;no&nbsp;paid-access&nbsp;fallback.<br>
+&nbsp;<br>
+For&nbsp;each&nbsp;configured&nbsp;route,&nbsp;probe&nbsp;the&nbsp;newest&nbsp;item&nbsp;with&nbsp;its&nbsp;required&nbsp;assets&nbsp;and<br>
+report&nbsp;whether&nbsp;bounded&nbsp;reflectance/quality&nbsp;or&nbsp;VV/VH&nbsp;reads&nbsp;are&nbsp;possible.&nbsp;Signing,<br>
+credentials,&nbsp;retry&nbsp;limits&nbsp;and&nbsp;log&nbsp;redaction&nbsp;stay&nbsp;inside&nbsp;the&nbsp;access&nbsp;operation.<br>
+The&nbsp;centered&nbsp;windows&nbsp;prove&nbsp;transport/decoding&nbsp;only:&nbsp;they&nbsp;are&nbsp;not&nbsp;AOI-centered,<br>
+quality-screened,&nbsp;calibrated&nbsp;Clay&nbsp;chips.&nbsp;No&nbsp;checkpoint&nbsp;is&nbsp;loaded&nbsp;and&nbsp;no&nbsp;feature<br>
+vector&nbsp;is&nbsp;computed&nbsp;here;&nbsp;embedding.chip&nbsp;owns&nbsp;the&nbsp;model-input&nbsp;contract.<br>
+&nbsp;<br>
+Author:&nbsp;Edward&nbsp;Hartnett,&nbsp;Intelligent&nbsp;Data&nbsp;Design,&nbsp;Inc.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
 
-NNAAMMEE
-    demeter.stac.probe - Read only tiny representative raster windows, with no paid-access fallback.
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="demeter.stac.cds.html">demeter.stac.cds</a><br>
+<a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="logging.html">logging</a><br>
+<a href="rasterio.html">rasterio</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
 
-FFUUNNCCTTIIOONNSS
-    pprroobbee__aasssseettss(manifest: dict) -> dict
-        Probe the newest complete reflectance/quality pair in every configured route.
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-probe_assets"><strong>probe_assets</strong></a>(manifest: dict) -&gt; dict</dt><dd><span class="code">Probe&nbsp;the&nbsp;newest&nbsp;complete&nbsp;reflectance/quality&nbsp;pair&nbsp;in&nbsp;every&nbsp;configured&nbsp;route.<br>
+&nbsp;<br>
+A&nbsp;centered&nbsp;window&nbsp;tests&nbsp;access&nbsp;only,&nbsp;not&nbsp;field&nbsp;overlap,&nbsp;usable&nbsp;pixels,&nbsp;QA<br>
+interpretation,&nbsp;reflectance&nbsp;conversion,&nbsp;or&nbsp;model-ready&nbsp;chipping.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
 
-        A centered window tests access only, not field overlap, usable pixels, QA
-        interpretation, reflectance conversion, or model-ready chipping.
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>GDAL_OPTIONS</strong> = {'AWS_NO_SIGN_REQUEST': 'YES', 'AWS_REGION': 'us-west-2', 'AWS_REQUEST_PAYER': '', 'CPL_CURL_VERBOSE': False, 'CPL_DEBUG': False, 'CPL_VSIL_CURL_ALLOWED_EXTENSIONS': '.tif,.TIF,.tiff', 'GDAL_DISABLE_READDIR_ON_OPEN': 'EMPTY_DIR', 'GDAL_HTTP_CONNECTTIMEOUT': 10, 'GDAL_HTTP_MAX_RETRY': 0, 'GDAL_HTTP_TIMEOUT': 10, ...}<br>
+<strong>PAIRS</strong> = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': 'vh', 'vv': 'vv'}, 'instrument_mode': 'IW', 'probe': ['vv', 'vh'], 'quality': []}, ('earth-search', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('earth-search', 'sentinel-2-c1-l2a'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'scl'], 'quality': ['scl']}, ('planetary-computer', 'landsat-c2-l2'): {'bands': {'blue': 'blue', 'green': 'green', 'nir': 'nir08', 'red': 'red', 'swir16': 'swir16', 'swir22': 'swir22'}, 'probe': ['red', 'qa_pixel'], 'quality': ['qa_pixel', 'qa_radsat']}, ('planetary-computer', 'modis-09A1-061'): {'bands': {'band1': 'sur_refl_b01', 'band2': 'sur_refl_b02', 'band3': 'sur_refl_b03', 'band4': 'sur_refl_b04', 'band5': 'sur_refl_b05', 'band6': 'sur_refl_b06', 'band7': 'sur_refl_b07'}, 'probe': ['sur_refl_b01', 'sur_refl_state_500m'], 'quality': ['sur_refl_qc_500m', 'sur_refl_state_500m', 'sur_refl_day_of_year']}, ('planetary-computer', 'modis-43A4-061'): {'bands': {'band1': 'Nadir_Reflectance_Band1', 'band2': 'Nadir_Reflectance_Band2', 'band3': 'Nadir_Reflectance_Band3', 'band4': 'Nadir_Reflectance_Band4', 'band5': 'Nadir_Reflectance_Band5', 'band6': 'Nadir_Reflectance_Band6', 'band7': 'Nadir_Reflectance_Band7'}, 'probe': ['Nadir_Reflectance_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band1'], 'quality': ['BRDF_Albedo_Band_Mandatory_Quality_Band1', 'BRDF_Albedo_Band_Mandatory_Quality_Band2', 'BRDF_Albedo_Band_Mandatory_Quality_Band3', 'BRDF_Albedo_Band_Mandatory_Quality_Band4', 'BRDF_Albedo_Band_Mandatory_Quality_Band5', 'BRDF_Albedo_Band_Mandatory_Quality_Band6', 'BRDF_Albedo_Band_Mandatory_Quality_Band7']}, ('planetary-computer', 'sentinel-2-l2a'): {'bands': {'blue': 'B02', 'green': 'B03', 'nir': 'B08', 'red': 'B04', 'swir16': 'B11', 'swir22': 'B12'}, 'probe': ['B04', 'SCL'], 'quality': ['SCL']}}</td></tr></table><h2>Internal helpers</h2><p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="_RedactLog">class <strong>_RedactLog</strong></a>(<a href="logging.html#Filter">logging.Filter</a>)</td></tr>
 
-DDAATTAA
-    GGDDAALL__OOPPTTIIOONNSS = {'AWS_NO_SIGN_REQUEST': 'YES', 'AWS_REGION': 'us-west-2...
-    PPAAIIRRSS = {('copernicus-dataspace', 'sentinel-1-grd'): {'bands': {'vh': ...
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">_RedactLog(name='')<br>
+&nbsp;<br>
+Scrub&nbsp;URLs&nbsp;and&nbsp;exception&nbsp;details&nbsp;out&nbsp;of&nbsp;rasterio&nbsp;log&nbsp;records.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="demeter.stac.probe.html#_RedactLog">_RedactLog</a></dd>
+<dd><a href="logging.html#Filter">logging.Filter</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="_RedactLog-filter"><strong>filter</strong></a>(self, record)</dt><dd><span class="code">Replace&nbsp;the&nbsp;message&nbsp;with&nbsp;its&nbsp;scrubbed&nbsp;form&nbsp;and&nbsp;drop&nbsp;exception&nbsp;info.</span></dd></dl>
 
-FFIILLEE
-    demeter/stac/probe.py
+<hr>
+Methods inherited from <a href="logging.html#Filter">logging.Filter</a>:<br>
+<dl><dt><a name="_RedactLog-__init__"><strong>__init__</strong></a>(self, name='')</dt><dd><span class="code">Initialize&nbsp;a&nbsp;filter.<br>
+&nbsp;<br>
+Initialize&nbsp;with&nbsp;the&nbsp;name&nbsp;of&nbsp;the&nbsp;logger&nbsp;which,&nbsp;together&nbsp;with&nbsp;its<br>
+children,&nbsp;will&nbsp;have&nbsp;its&nbsp;events&nbsp;allowed&nbsp;through&nbsp;the&nbsp;filter.&nbsp;If&nbsp;no<br>
+name&nbsp;is&nbsp;specified,&nbsp;allow&nbsp;every&nbsp;event.</span></dd></dl>
 
+<hr>
+Data descriptors inherited from <a href="logging.html#Filter">logging.Filter</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table>
+<dl><dt><a name="-_probe_one"><strong>_probe_one</strong></a>(provider: str, key: str, asset: dict) -&gt; dict</dt><dd><span class="code">Return&nbsp;sanitized&nbsp;access/read&nbsp;metadata&nbsp;for&nbsp;one&nbsp;asset&nbsp;using&nbsp;bounded&nbsp;retries.<br>
+&nbsp;<br>
+Sign&nbsp;PC&nbsp;assets&nbsp;only&nbsp;in&nbsp;memory&nbsp;and&nbsp;scope&nbsp;CDSE&nbsp;credentials&nbsp;to&nbsp;reads.&nbsp;Access<br>
+denial&nbsp;and&nbsp;requester-pays&nbsp;are&nbsp;reported&nbsp;explicitly,&nbsp;never&nbsp;bypassed.</span></dd></dl>
+
+<dl><dt><a name="-_read_window"><strong>_read_window</strong></a>(href: str, env: dict | None = None) -&gt; dict</dt><dd><span class="code">Read&nbsp;a&nbsp;centered&nbsp;band-1&nbsp;window&nbsp;of&nbsp;at&nbsp;most&nbsp;32&nbsp;by&nbsp;32&nbsp;pixels.<br>
+&nbsp;<br>
+``env``&nbsp;is&nbsp;merged&nbsp;over&nbsp;GDAL_OPTIONS&nbsp;so&nbsp;credentialed&nbsp;providers&nbsp;can&nbsp;supply<br>
+their&nbsp;own&nbsp;endpoint&nbsp;and&nbsp;keys&nbsp;without&nbsp;changing&nbsp;global&nbsp;state.</span></dd></dl>
+
+<dl><dt><a name="-_safe_raster_logs"><strong>_safe_raster_logs</strong></a>()</dt><dd><span class="code">Temporarily&nbsp;redact&nbsp;rasterio&nbsp;diagnostics&nbsp;so&nbsp;signed&nbsp;URLs&nbsp;cannot&nbsp;escape&nbsp;via&nbsp;logs.</span></dd></dl>
+
+<dl><dt><a name="-_sign"><strong>_sign</strong></a>(href: str) -&gt; str</dt><dd><span class="code">Sign&nbsp;an&nbsp;Azure&nbsp;asset&nbsp;in&nbsp;memory&nbsp;using&nbsp;bounded&nbsp;token&nbsp;transport;&nbsp;never&nbsp;persist&nbsp;it.</span></dd></dl>
+
+</body></html>

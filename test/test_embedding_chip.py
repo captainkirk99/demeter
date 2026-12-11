@@ -1,3 +1,5 @@
+"""Test Clay input preparation using synthetic local rasters, not live imagery."""
+
 # Author: Edward Hartnett, Intelligent Data Design, Inc.
 
 from datetime import UTC, datetime
@@ -12,6 +14,7 @@ from demeter.stac.transport import ServiceError
 
 
 def scene(tmp_path, monkeypatch, *, offset=-0.1, scl=4):
+    """Create aligned synthetic Sentinel-2 assets and redirect bounded reads locally."""
     item = {'id': 'public-synthetic', 'collection': chip.COLLECTION,
             'properties': {'datetime': '2026-06-01T12:00:00Z', 'platform': 'sentinel-2c'},
             'assets': {}}
@@ -35,6 +38,7 @@ def scene(tmp_path, monkeypatch, *, offset=-0.1, scl=4):
 
 
 def test_real_windows_radiometry_and_order(tmp_path, monkeypatch):
+    """Check actual Rasterio window alignment, numeric scaling and B08/B8A order."""
     item = scene(tmp_path, monkeypatch)
     result = chip.read_chip(item)
     assert result['pixels'].shape == (10, 256, 256)
@@ -48,6 +52,7 @@ def test_real_windows_radiometry_and_order(tmp_path, monkeypatch):
 
 
 def test_quality_rejection_and_missing_metadata(tmp_path, monkeypatch):
+    """Reject cloudy chips and missing offsets instead of inventing usable input."""
     item = scene(tmp_path, monkeypatch, scl=9)
     with pytest.raises(ServiceError, match='insufficient_valid_pixels'):
         chip.read_chip(item)
@@ -57,19 +62,23 @@ def test_quality_rejection_and_missing_metadata(tmp_path, monkeypatch):
 
 
 def test_zero_offset(tmp_path, monkeypatch):
+    """Honor zero-valued asset offsets rather than applying a hardcoded correction."""
     result = chip.read_chip(scene(tmp_path, monkeypatch, offset=0))
     np.testing.assert_allclose(result['pixels'][0], (3000 - 1105) / 1809, rtol=1e-6)
 
 
 def test_catalog_complete_order_and_candidate_rejection(monkeypatch):
+    """Try newest scenes first and carry rejected-candidate reasons forward."""
     class Search:
         def items(self):
+            """Provide a minimal deterministic catalog iterator for the test double."""
             return iter([{'id': 'a'}, {'id': 'b'}])
     monkeypatch.setattr(chip, '_query_items', lambda **kw: [
         {'id': 'a', 'properties': {'datetime': '2026-06-01T00:00:00Z'}},
         {'id': 'b', 'properties': {'datetime': '2026-06-02T00:00:00Z'}}])
     calls = []
     def read(item):
+        """Reject the newer synthetic item and accept the older candidate."""
         calls.append(item['id'])
         if item['id'] == 'b':
             raise ServiceError('insufficient_valid_pixels')
@@ -82,6 +91,7 @@ def test_catalog_complete_order_and_candidate_rejection(monkeypatch):
 
 
 def test_bad_time_and_untrusted_asset():
+    """Fail unsupported collections and naive time bounds before remote reading."""
     with pytest.raises(ValueError):
         chip.select_scene(start=datetime(2026, 1, 1), end=datetime(2026, 2, 1))
     with pytest.raises(ServiceError):
